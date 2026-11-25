@@ -2,6 +2,203 @@
 
 ## Resume check — November 24, 2026
 
+### Corrected reporting batch passes local checks; focused review active
+
+Second proposal now5 genuine residual groups; master read actualSCOPE and
+independently ran verifier/scanner unit tests exit0, gitdiffcheckexit0. AST
+comparison confirms scripts/verificar.py outside SCOPE assignment EXACTLY
+unchanged: allcheckcommands/timeouts/gateformula preserved. No fullverifier or
+commit yet; current6e19CIgreen remains immutable historicalcheckpoint.
+Same reviewer `ses_dee90f669ffecrjIJMsYoFW3PF` checks actual5strings and
+verification§32/PUBLISH/CONSTRAINTSdatedfacts. Specificwordingwatch: remaining
+ERRORreader gap must not reopen four capturedsuccessstates. No invented extra
+liveconfirmdismiss/latency/newpayload-ID/typedFirestore tests. Next receiveverdict
+beforecheckpoint; no newruntime/capture/AI or push.
+
+### Reporting proposal rejected before commit; factual correction active
+
+Implementer's first SCOPE rewrite wrongly reintroduced absent-hosted-attestation,
+reader-success absence, required positive/live confirmdismiss and extra quota/
+latency/newpayload-ID gates. Master REJECTED batch (uncommitted); these contradict
+corrected review/speczero-suggestion clarification and completed reader evidence.
+Same implementer gets ONE bounded correction to five genuine residual groups:
+newsealedartifactreview; console/CSP/banner release smoke; token/machine-record
+gaps; required error-reader/failed-accept-focus/partialphonebrowser record; final
+release/rollback/judge/submission/actualquotaheadroom conditions. No 7/8 count rule.
+Completedattestation/4readerstates/coretouchzoom/contrasts remain evidence.
+No CHECKS/gateformula/threshold change, no new livedemand/reroll. Relevanttests/
+selftest/diffcheck once then independentreview, no commit/fullverifier yet.
+
+### Synthetic redaction check inconclusive; no diagnostic retry
+
+One loopback fixture received maxOutputTokens as numeric2048 at server, but
+relay flow failed before capture.stop/postcapture projection. Postcapture type/
+value/marker UNMEASURED; redaction remains hypothesis. Local only1GET200/1POST204,
+no Auth/Firebase/AI, fixture8/8 passed; ownedtab/server closed. Report:
+`Temp/opencode/shiftrelay-token-redaction-fixture-20261125/REPORT.md`.
+Do not claim V1wire2048, fieldredaction or recoveredcausality. No second fixture/
+newliveAIcall assigned; stop this diagnosticpath. Residual-only reporting batch
+remains active and must preserve failed/unmeasuredpredicate accurately.
+
+### Corrected scope accepted; durable facts/reporting update and synthetic fixture active
+
+Reviewer corrected old§29misattribution: latestV1cloud1101byte equality/allowlist/
+system/schema/sentinel measurements stand; onlytokenpredicatefails. Scanreport
+inspection explicitlyACCEPTED for6e19; finalnewsealedstageapprovalseparate.
+Firestoreboundedpair meets writtenactiveenforcementdimension; typedgate is not
+an extra requirement. OwnerQ6interpretation recorded_project: historicalADR0006/
+hostedprovenance+officialFAQflagmapping accepted for namedruns, no newpayloadID
+or capturedservedmodelIDclaim. Remaininga11y/error/metadata/release limits stay.
+
+Implementer `ses_dee856eebffemq3O656Rt187HR` updates durableverification/PUBLISH/
+datedCONSTRAINTSresults and truthfulresidual-onlySCOPE+smalltests. No16check/
+gateformula/thresholdchanges/fullverifier/commit yet. Completedgroupsneednot be
+keptblockedmerelytopreserve7count; realresidualskept. Same-reviewerreview next.
+
+Parallel debugger `ses_dee85e88affeGhY8BlNqpfd973` tests numericmaxOutputTokens
+redaction through SAMErelay on ONEsyntheticloopbackPOST only, no AI/Auth/cloud/
+privatefiles. Safeprojection/freeze mandatory, no rawcaptureoutput/redactionbypass.
+Report `Temp/opencode/shiftrelay-token-redaction-fixture-20261125/`.
+Thiscanprovechannelbehavior, NOT retrospectivelyrecoveractualV1wirevalue.
+
+### Scope review requires correction for newest evidence and contract limits
+
+First seven-item mapping used old§29wrongpath run to call payload equality/sentinel
+unmeasured, ignoring latest filmed cloud result V1-67d1991d7c1f. Master requests
+same reviewer `ses_dee90f669ffecrjIJMsYoFW3PF` read newest safe result/report:
+1101byte equality/allowlist/system/schema/sentinel measured, FAILonlytokenpredicate.
+No new livecall or retrospective rewrite of original§29.
+Firestore typederror question already decided by master+acceptedindependentpair;
+do not invent new provider-specific negative test. Cloud literal SDKfield absence
+vs source-guard-inferredsource, requestedknown/servedUNKNOWN must stay precise.
+Hostedunmeasuredcontrastlist not automatically allmandatory: §25explicitly
+separates product-equivalent measurements/scope limits, hovernotnewthreshold.
+Next corrected residual-only map before code SCOPE update; checks/formula unchanged.
+No GateC waiver/eligibilityclaim/push/merge/deploy/upload/submission.
+
+### Rules-report correction done; stale gate-scope reconciliation active
+
+Corrected official-rules report SHA
+7fcbe8a900f781210ecb7ad9367c88fe8b0346e89ec525b1718f25fc986ac248:
+repo alreadyPUBLIC; feature6e19hasApacheLICENSE,main538ed9fnotyet. No visibility
+change needed. Publicrules read partial; no required captured model ID found,
+but Nano4integration still required and newpayloadidentity notestablished.
+Do not claim wholeeligibility or invent private-repo blocker.
+
+Reviewer `ses_dee90f669ffecrjIJMsYoFW3PF` maps scripts/verificar.pySCOPE7static
+strings to current evidence/written residuals, including safe redactedQ5report.
+Old clauses falsely say no Hosting/Rules/physical/zoom/reader evidence. No code
+edit/threshold/gatewaiver authorized; next inspect exact7mapping before a narrow
+truthful metadata update. Current6e19CIgreen/draftPR1 unchanged; no merge/deploy/
+upload/submission. No newmodel/readercapture/probe scope.
+
+### Draft PR #1 created; two bounded followups active
+
+https://github.com/JuanCastellanos1/Firebase-AIlogic-Hackathon/pull/1
+Draft=true/open, head6e19b6a/base538ed9f,31commits/96files. No merge/deployment.
+Body links exactCIgreen and unresolvedreleaseconditions. Same GitHub-sync
+`ses_deeed7e80ffeF7WzdkCmFxcBjF` may correct ONLY stalebodycommitcount29→31,
+preservingdraft/allconditions; no PRcheckpoll/newpush.
+
+Count correction completed and re-read:31commits, draft/open/head6e19/base538ed9f
+unchanged, all other body text preserved. No GitHub action remains active.
+Official public-rules browser read remains active; do not poll or duplicate it.
+
+Master separately authorizes existing user-approved extension UI for current
+PUBLICofficialrules/FAQ (prior text-fetchtool denied; do not retry that tool or
+cross login/legal walls). Implementer `ses_def30806affe8Hn7t3pMqV79eU` reads
+max2ownedtabs, safeprojection/publicrulequotes only, no credentials/formactions/
+terms/model/runtime. Report `Temp/opencode/shiftrelay-official-rules-browser-20261125/`.
+Next receive authoritativecriteria vs actualevidence/modelidentitygap; no eligibility
+claim from cachednotes. No furtherfeatures/video/capture planned.
+
+### Exact-commit CI SUCCESS; draft PR authorized, no merge
+
+GitHub run45559891849 completed SUCCESS at2026-11-25T06:27:04Z on exact
+6e19b6af18b47ecf59f7db8a0ed6af1a08efaa2f. Verifier job and17steps succeeded;
+fullverifier06:23:42–06:26:58Z. No olderSHA attribution.
+Master delegates github-sync `ses_deeed7e80ffeF7WzdkCmFxcBjF` to create ONE
+DRAFT PR feature→main after template/duplicate/head checks, truthfully listing
+remaining gate/eligibility/model/payload/rollback/availability limits. No newpush/
+merge/deploy/readyforreview/settings/publication/submission. Lateropnotes staylocal.
+Next receive PRURL/draftstate/exactSHAs, then targeted finalgate requirement
+resolution—not an inference that greenCI closes7scopegroups or eligibility.
+
+### User reports completion; exact CI conclusion being verified
+
+User says “the cli finished” in pending-CI context. Same GitHub-sync
+`ses_deeed7e80ffeF7WzdkCmFxcBjF` reads run45559891849 once, requiring exact
+head6e19b6a and actual completed conclusion/job statuses. No success inferred,
+no rerun/merge/deploy/publication. Next receive and record actual result.
+
+### Exact-SHA CI still pending; no live delegate active
+
+Single followup read of Verification45559891849 confirmed head6e19b6a,
+statusin_progress/conclusionnull, no completiontime. No greenclaim or automatic
+rerun. Link retained above. All delegates idle, no owned browser/recording active.
+Next safe GitHub action is a later single conclusion read (or human checks run);
+do not merge/deploy while pending. Eligibility/currentofficialsources/newlocal-
+payload identity and remainingreleaseconditions are separate unresolved items.
+LocaldirtyHANDOFF/budgetnotes remain outside reviewed/pushed6e19b6a; no newcommit.
+
+### Current eligibility source check blocked; CI one-read followup active
+
+Planner's six official-page retrievals were permission-denied; no current rules/
+FAQ/sponsor text fetched. Cached quotations are historical, not current eligibility
+verification. Do not claim eligible. Smallest unresolved model fact is mapping
+new downloaded payload to required Nano4-compatible integration; earlier ADR0006
+identity does not identify replacement bytes. Video accurately shows localoutput
+rejection and validcloud0suggestions; that does not establish consistent drafting.
+No new requirement for positive suggestions/cards invented from cached text.
+
+GitHub-sync `ses_deeed7e80ffeF7WzdkCmFxcBjF` now ONE read-only status lookup
+run45559891849/head6e19b6a, no watch/poll/rerun/push. Next receive conclusion or
+pending, then decide next actualreleaseblocker. No page-fetch permission workaround,
+modelcall, PR/merge/deploy/publication or submission assigned.
+
+### Feature push verified; exact-SHA CI pending
+
+GitHub-sync normal-pushed exact6e19b6af18b47ecf59f7db8a0ed6af1a08efaa2f once.
+Remote branch re-read matches; main unchanged538ed9f. Later HANDOFF/budget notes
+remain local unstaged. Verification run45559891849 (#3,push) headSHA6e19,
+started2026-11-25T06:20:39Z, statusin_progress/conclusionnull at lastread:
+https://github.com/JuanCastellanos1/Firebase-AIlogic-Hackathon/actions/runs/45559891849
+Native watch permission denied; no polling/bypass/rerun. Need later authorized
+single status read before claimingCIgreen. No PR/merge/deploy/publication.
+
+Planner `ses_deea09b67ffe80NRi4m7YwQe50` now reads current officialrules/FAQ/
+sponsorNano4sources to clarify eligibility/demofunctionality criteria only,
+no newmodeltest/submissionUI. Next receive authoritativequotes/preciseremaining
+fact, while CI remains pending. No automatic static7scopegroup waiver.
+
+### Fix reviewer approved 6e19b6a; feature push for CI delegated
+
+All three fix-review blockers closed at exact6e19b6a; no new code changes or tests
+required. Measured ordering corrected, historicalfailedordering still unknown.
+Master authorizes github-sync `ses_deeed7e80ffeF7WzdkCmFxcBjF` to normal-push
+ONLY exact6e19b6af18b47ecf59f7db8a0ed6af1a08efaa2f to existing featurebranch,
+verify remoteSHA and exactSHA Verification CI. No force/merge/tag/PRcreate/deploy.
+Later HANDOFF/budget operational edits stay LOCAL unstaged; no add/commit.
+Remote divergence/permission denial must stop, not trigger alternatewritebypass.
+Next receive pushedSHA/runid/status; CIgreen must name6e19, not old00c2b2e.
+GateCeligiblefalse7scopegroups unchanged; push is for CI, not finalgate/release.
+
+### Focus-fix checkpoint verified; final same-reviewer confirmation active
+
+Exact commit `6e19b6af18b47ecf59f7db8a0ed6af1a08efaa2f` saved the eight-path
+minimal fix/regression/debt/evidence batch. Master independently verified clean
+tree at inspection, HEAD=evidence.commit=review.sha, ok=true, dirty=false,
+tree_stable=true, all16checks exit0, finished2026-11-25T06:15:32Z.
+Full suite now22E2E passes. gate_c_eligible=false (seven scope groups); no final
+C/D claim. These later operational notes are outside that immutable checkpoint.
+Failed fe0 evidence and exact RED/GREEN sources preserved outside root.
+
+Same reviewer `ses_deeb66053ffe82hBe4FpqEf02y` checks prior three blockers
+against committed focusedpatch/evidence/§31.7/N6. Next receive approval before
+delegated normal feature-branch push for exact-SHA CI; no force/merge/deploy.
+Historical fe0 failed ordering remains unattributed; measured regression path
+is corrected, not a guarantee of no recurrence. No new test/voice/AI scope.
+
 ### Durable regression RED measured; fix checkpoint/full verification authorized
 
 Exact unchanged durable spec failed on pre-fix Handover at line66 focus assertion:

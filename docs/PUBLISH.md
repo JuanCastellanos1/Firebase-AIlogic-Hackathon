@@ -584,7 +584,7 @@ terms or enable billing as part of a recovery.
 | Public browser key API targets | 10: `firebase`, `logging`, `firebaseinstallations`, `firebaseappcheck`, `identitytoolkit`, `securetoken`, `firebaserules`, `datastore`, `firestore`, `firebasevertexai` | ADR 0004 |
 | Referrer restrictions | the two Hosting origins plus `localhost` / `127.0.0.1` (dev only, port 5173 variants) | ADR 0004 |
 | `generativelanguage.googleapis.com` on the public key | absent by design (AI Logic proxies with a Google-managed identity) | ADR 0004 |
-| Firestore App Check enforcement | **configured ENFORCED** on 2026-11-25 (`PATCH` 200 at `03:09:08.110Z`, readback `updateTime 2026-11-25T03:09:09.272095Z`); runtime evidence is one bounded paired read, **release condition still open** (dated note below) | `docs/verification.md` §30; `https://firebase.google.com/docs/app-check/enable-enforcement` |
+| Firestore App Check enforcement | **configured ENFORCED** on 2026-11-25 (`PATCH` 200 at `03:09:08.110Z`, readback `updateTime 2026-11-25T03:09:09.272095Z`); the bounded active-enforcement bar is **met** on the one paired read (`docs/verification.md` §30) and accepted by the owner, within one identity/document/method/window; that scope is a limit, not an additional requirement (dated note below) | `docs/verification.md` §30, §32; `https://firebase.google.com/docs/app-check/enable-enforcement` |
 | Debug token | secret, localhost only, registered `ShiftRelay local debug (localhost only)`, never in a build | ADR 0003, `docs/verification.md` §13.4 |
 
 New origins (a custom domain, a preview channel) need a reviewed change to the reCAPTCHA key, the API
@@ -605,9 +605,16 @@ generic `PERMISSION_DENIED` cannot be typed as App Check; the strict typed-error
 by design, and an independent reviewer's separate reading (the written contract does not require a
 typed error) is recorded as a bounded comparison only. Neither reading claims model identity, a
 token-predicate pass or any green payload comparison; the `docs/verification.md` §29 payload
-comparison remains unmeasured, including `generationConfig` `maxOutputTokens` 2048. De-escalation
-remains a new, separately approved mutation (`UNENFORCED`/`OFF`), documented and not exercised. The
-release condition therefore stays **open**.
+comparison remains unmeasured, including `generationConfig` `maxOutputTokens` 2048. **Dated
+supersession — November 25, 2026:** the owner accepted this bounded paired read as the
+active-enforcement dimension for release security, so the typed App Check error is not an additional
+requirement for that bounded dimension; the original artifact and the review reading are unchanged,
+and `docs/verification.md` §32 records the acceptance. The bounded bar is therefore **met**. The
+measurement stays within one identity, one document, one method and one window; the production
+re-authentication path, other platforms and propagation/longevity bound that claim but are not
+additional requirements, and no privacy, eligibility, release-gate or submission pass follows.
+De-escalation remains a new, separately approved mutation (`UNENFORCED`/`OFF`), documented and not
+exercised.
 
 ## 8. Private configuration (outside the repository)
 
@@ -901,8 +908,10 @@ Status as of November 20, 2026 (earlier wording kept where still true):
 4. Decide the private judge-credential channel; keep values out of the repo.
 5. Record the ≤3 minute demo on the real runtime; upload is a separate user approval.
    **November 24, 2026:** a real-runtime, captioned, voiced demo now exists and the user approved
-   the v005 asset; the v006 candidate is not approved. See §10's dated correction for both files,
-   their SHAs and the asset-approval/upload separation.
+   the v005 asset. **November 25, 2026:** the user also approved the v006 asset
+   (`dcbbdac0…`), which supersedes the earlier "v006 candidate is not approved" state; upload,
+   publication, terms and submission remain separate and unapproved. See §10's dated notes for
+   both files, their SHAs and the asset-approval/upload separation.
 6. Probe the ordinary Chrome profile for the flag/model; real device, screen-reader, zoom and user
    checks. **Updated November 20, 2026 (later):** desktop 200% zoom/keyboard, submit-time native
    validation, emulator touch, a **user-observed physical Android 16 phone walkthrough of the touch

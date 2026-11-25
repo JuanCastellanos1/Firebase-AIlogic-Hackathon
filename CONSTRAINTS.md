@@ -41,13 +41,25 @@ remain unchanged; no threshold is waived.
 
 Gate A passed with real rendered diagrams. At committed checkpoint6cbfded72d2b027b8e17845ca92b4af72d629c47 master regenerated evidence after commit:ok=true,dirty=false,SHA matches,14 implemented checks pass. Automated totals:91unit tests (including17AI-output and20reconciliation tests),31Rules emulator tests,20E2E tests,37tool tests; targetedAI/reconciliation commands rerun subsets, not additional unique tests. Typecheck/lint/build,realGitleaks source+dist scan,production dependency audit and2diagrams passed. No threshold above was lowered or waived.
 
+**Dated measured-results supersession — November 25, 2026 (no threshold change).** The newest
+retained cloud result (`V1-67d1991d7c1f`, `docs/verification.md` §32) measures preview/request
+equality at 1101 bytes, exact roots/key set/states/versions/caps, 0 sentinel occurrences in every
+measured outbound field, 0 storage/URL sentinel hits, one AI POST 200 and 0 Firestore commit POSTs;
+it fails only `gen_tokens_2048`, and that wire scalar is unmeasured with cause unknown. The Q5
+redacted scan for `6e19b6a` (pinned Gitleaks 8.30.1, no allowlist, 0 findings, exit 0) was accepted
+by the independent reviewer, the earlier `00c2b2e` sealed-stage approval is retained, and the final
+new sealed-artifact review remains pending. The owner accepted the §30 paired read, which meets the
+bounded Firestore active-enforcement bar, and the historical ADR 0006/FAQ provenance for the named
+Q6 runs. The six targets above and the gate behavior are unchanged; only these measured-result
+statements are superseded.
+
 | Contract | Current evidence and remaining limit |
 |---|---|
-| Q1 | Emulator E2E sentinel/consent/late-result checks pass. Real local-only inference was exercised in isolatedChrome; final live/hosted request-body/privacy repeat still required. |
+| Q1 | Emulator E2E sentinel/consent/late-result checks pass. Real local-only inference was exercised in isolatedChrome; final live/hosted request-body/privacy repeat still required. **November 25, 2026:** one hosted request now has measured 0 outbound sentinel occurrences and 0 storage/URL hits, with 0 task commits (`docs/verification.md` §32). |
 | Q2 |31Rules cases and real emulator races/idempotence checks pass. Production Rules access-budget caching and live denied-access checks remain unverified. |
 | Q3 | Implemented-code automated checks pass at named checkpoint; full AC01–AC14 delivery evidence is incomplete. No product-completion claim. |
-| Q4 | Automated axe serious/critical,keyboard and320px layout checks pass. Manual screen-reader,200%zoom and physicalAndroid touch evidence remain open. |
-| Q5 | Verified pinnedGitleaks8.30.1 reports no source/build leaks and npm productionaudit reports0vulnerabilities after scopedgRPC fix. Finalpublicartifact review and independentreview closure remain open. Private devconfiguration is stored outside repository, never excluded through a scan allowlist. |
-| Q6 | One genuine FirebaseAI Logic ONLY_ON_DEVICE localhost generation reported with sourceon_device. No genuine cloud or intended-hosted-origin completion yet; downloaded component namednano_v3_gpu_component, so exactNano4 compatibility remains unproven. |
+| Q4 | Automated axe serious/critical,keyboard and320px layout checks pass. Manual screen-reader,200%zoom and physicalAndroid touch evidence remain open. **November 25, 2026:** core Android touch, true 200% zoom, the four targeted reader success states, bounded invalid-input speech and the measured contrast sets are done; required status/error reader announcements, denied/stale/error accept focus and the partial physical-phone browser version remain unverified and unwaived. |
+| Q5 | Verified pinnedGitleaks8.30.1 reports no source/build leaks and npm productionaudit reports0vulnerabilities after scopedgRPC fix. **November 25, 2026:** the redacted scan for `6e19b6a` (no allowlist, 0 findings, exit 0) was accepted by the independent reviewer and the `00c2b2e` sealed-stage approval is retained; the final new sealed-artifact review remains pending. Finalpublicartifact review and independentreview closure remain open. Private devconfiguration is stored outside repository, never excluded through a scan allowlist. |
+| Q6 | One genuine FirebaseAI Logic ONLY_ON_DEVICE localhost generation reported with sourceon_device. No genuine cloud or intended-hosted-origin completion yet; downloaded component namednano_v3_gpu_component, so exactNano4 compatibility remains unproven. **November 25, 2026:** the owner accepted the historical ADR 0006/FAQ mapping for the named localhost/hosted runs; a new payload identity is unknown, which limits only future identity claims, and no served-model ID or literal SDK field is required. |
 
 Current source may be ahead of that checkpoint during live integration; re-run and inspect evidence before any new gate claim. Product usefulness/user timing claims require actual external evidence if made; the November 23 decision omits that research and forbids validated-impact claims rather than requiring participant sessions for delivery. Final accessibility/model claims still require actual evidence, not mocks or permission alone.

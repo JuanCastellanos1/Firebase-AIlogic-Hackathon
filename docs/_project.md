@@ -2,6 +2,17 @@
 
 ## User decisions — November 25, 2026 UTC
 
+### Master interpretation of Q6 compatibility evidence (no threshold change)
+
+The historical named localhost and hosted requests may cite ADR0006's observed
+model/source and the sponsor FAQ's documented “Gemma 4 for Built-in AI” enablement
+route as authoritative compatibility provenance. A captured provider-served
+identifier is not a written requirement. This accepts the documented provenance
+chain for those historical runs only; it does not identify newly downloaded
+payload bytes or imply successful draft cards in the current filmed run.
+The required genuine requests, privacy, enforcement and other Q6 conditions
+remain independent. No blanket eligibility or new-payload identity claim is made.
+
 - Firestore release-security milestone: policy configured ENFORCED with explicit
   approval; valid hosted smoke passed. Independent review accepted the recovered
   paired read (same identity/document/method, with App Check 200, without 403)

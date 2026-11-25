@@ -15,33 +15,31 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 VERIFIER = REPO_ROOT / "scripts" / "verificar.py"
 PY = [sys.executable]
 
-# The seven technical gaps that must stay byte-identical while scope changes are reviewed.
-# AC15 is absent by the approved November 23, 2026 decision: its master/reviewer product-decision
-# and existing draft-copy claims review is satisfied, so it is no longer unimplemented scope.
+# The residual-only gap list. Completed measurements now recorded in docs/verification.md are not
+# listed as blocked work; only genuinely unresolved items stay. AC15 is absent by the approved
+# November 23, 2026 product decision.
 EXPECTED_UNIMPLEMENTED = (
-    "Q5 reviewer closure: the pinned Gitleaks scan (working tree + dist, no project allowlist), "
-    "the production dependency audit and the new dist-guard now run locally, but reviewer sign-off "
-    "on the redacted report and on the pre-deploy public artifact set is still open",
-    "hosted delivery checks: the `hostedQA` mode is implemented and unit-tested, but no Hosting "
-    "build was deployed, the reserved /__/firebase/init.json endpoint is unproven for the modular "
-    "SDK and must be checked empirically after the gated deployment, and no hosted "
-    "reCAPTCHA-Enterprise-attested request exists",
-    "App Check enforcement is ENFORCED for `firebaseml.googleapis.com` and probe-proven (valid "
-    "token 200, missing or garbage token 401; docs/adr/0007-appcheck-enforcement.md), but hosted "
-    "reCAPTCHA-Enterprise attestation and Firestore App Check enforcement before public release "
-    "remain pending",
-    "in-app live cloud reconciliation: the signed-in live app reaches the Auth success path and "
-    "is denied at the membership read by the current closed Rules; the reviewed Ruleset "
-    "deployment (separately approved, not performed here) is required, and the cloud "
-    "reconciliation suggestion/confirm flow has only labelled-mock evidence",
-    "hosted local model ON_DEVICE request, quota/latency beyond one measured cloud call and the "
-    "separately consented hosted cloud comparison (AC13/Q6 remain open); the local model path is "
-    "proven on localhost for Nano 4 by docs/adr/0006-nano4-runtime-proof.md, while a hosted "
-    "local-model request and the hosted reCAPTCHA-attested cloud request are still absent",
-    "manual accessibility: screen-reader announcements, 200% zoom and actual Android Chrome touch "
-    "(automated axe serious/critical, keyboard and 320px checks only)",
-    "live Firebase Hosting deployment, public release and any further cloud provisioning remain "
-    "outside this cut and need their own confirmation",
+    "Q5 final new sealed artifact review: the redacted pinned-Gitleaks scan for `6e19b6a` (8.30.1, "
+    "no allowlist, 0 findings, exit 0) is accepted and the existing `00c2b2e` sealed-stage approval "
+    "is retained unchanged, but review of the final new sealed artifact set is still pending",
+    "hosted release smoke observation: authenticated and model-path console/CSP behavior plus "
+    "mode-banner confirmation on the deployed origin are not captured (docs/PUBLISH.md §5); the "
+    "Hosting/Rules deployment, `/__/firebase/init.json` and the hosted App Check-attested requests "
+    "are already recorded",
+    "AC13/Q6 record residuals: the `maxOutputTokens` predicate measured false and its wire value is "
+    "unmeasured; the V1 capture records no machine OS, browser, SDK or hardware. Historical named "
+    "localhost/hosted Nano 4 compatibility is owner-accepted; a new payload identity is unknown "
+    "only as a limit on future identity claims, with the requested model known, `in_cloud` "
+    "inferred from the source guard and the served model unknown",
+    "AC12/Q4 record residuals: required status/error reader announcements, denied/stale/error "
+    "accept focus and the partial physical-phone browser version remain unverified and unwaived; "
+    "core Android touch, true 200% zoom, the four targeted reader success states, bounded "
+    "invalid-input speech and the measured contrast sets are done",
+    "final release and judging: a reviewed sealed release, post-deploy verification, an approved "
+    "rollback drill, exact final-source CI and PR merge, public video URL/upload, submission and "
+    "legal approval, and private judge-credential entry remain pending; December 16 retention is "
+    "approved free-tier, while actual quota headroom is unknown and judging-window availability "
+    "needs a recheck",
 )
 
 EXPECTED_CHECKS = {
@@ -200,26 +198,50 @@ class VerifierTest(unittest.TestCase):
         for name in ("rules-tests", "e2e-tests", "lint", "build", "secret-scan"):
             self.assertIn(name, scope["included"])
         gaps = "\n".join(scope["unimplemented"]).lower()
-        for gap in (
-            "q5 reviewer closure",
-            "local model",
-            "cloud reconciliation",
-            "manual accessibility",
-            "live firebase",
-        ):
+        for gap in ("sealed artifact", "console/csp", "accept focus", "rollback", "submission"):
             self.assertIn(gap, gaps)
 
-    def test_ac15_is_no_longer_unimplemented_scope_and_seven_gaps_stay_exact(self) -> None:
+    def test_scope_is_residual_only_and_invented_requirements_are_gone(self) -> None:
         items = self.verificar.SCOPE["unimplemented"]
-        # AC15's product decision and the existing draft-copy claims review were approved at
-        # checkpoint af421ae, so that item is removed; the seven technical gaps stay byte-identical
-        # and the gate keeps failing closed on them.
         self.assertEqual(items, list(EXPECTED_UNIMPLEMENTED))
         lowered = "\n".join(items).lower()
+        # Completed work and unwritten requirements must not stay listed as blocked work.
+        for stale in (
+            "no hosting build was deployed",
+            "/__/firebase/init.json endpoint is unproven",
+            "denied at the membership read",
+            "firestore app check enforcement before public release",
+            "a hosted local-model request",
+            "live firebase hosting deployment",
+            "q5 reviewer closure",
+            "recaptcha-enterprise-attested",
+            "production attestation",
+            "live confirm/dismiss",
+            "positive suggestion",
+            "latency",
+            "unmeasured contrast",
+            "beyond the user-observed sign-in",
+        ):
+            self.assertNotIn(stale, lowered)
         for gone in ("ac15", "coordinator", "research", "recruitment"):
             self.assertNotIn(gone, lowered)
 
-    def test_seven_technical_gaps_keep_gate_c_closed(self) -> None:
+    def test_real_residuals_remain_listed(self) -> None:
+        gaps = "\n".join(self.verificar.SCOPE["unimplemented"]).lower()
+        for residual in (
+            "final new sealed artifact",
+            "mode-banner",
+            "maxoutputtokens",
+            "machine os",
+            "four targeted reader success states",
+            "denied/stale/error accept focus",
+            "physical-phone browser version",
+            "approved rollback drill",
+            "judge-credential",
+        ):
+            self.assertIn(residual, gaps)
+
+    def test_gate_formula_unchanged_when_unimplemented_exists(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             init_repo(root)
@@ -232,9 +254,11 @@ class VerifierTest(unittest.TestCase):
                 "full",
                 self.verificar.SCOPE,
             )
+        count = len(self.verificar.SCOPE["unimplemented"])
+        self.assertGreater(count, 0)
         self.assertTrue(evidence["ok"])
         self.assertFalse(evidence["gate_c_eligible"])
-        self.assertIn("7 scope items unimplemented", evidence["gate_c_reasons"])
+        self.assertIn(f"{count} scope items unimplemented", evidence["gate_c_reasons"])
 
     def test_passing_phase4_checks_never_claim_gate_c_or_product_scope(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

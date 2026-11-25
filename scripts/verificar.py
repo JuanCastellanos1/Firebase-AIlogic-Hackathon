@@ -171,30 +171,30 @@ SCOPE = {
     "phase": PHASE,
     "name": "phase5-runtime-modes-and-one-consented-live-cloud-request",
     "included": [check["name"] for check in CHECKS],
+    # Residual-only: completed measurements are recorded in docs/verification.md and are not repeated
+    # here as blocked work. The gate still fails closed on every item that remains.
     "unimplemented": [
-        "Q5 reviewer closure: the pinned Gitleaks scan (working tree + dist, no project allowlist), "
-        "the production dependency audit and the new dist-guard now run locally, but reviewer sign-off "
-        "on the redacted report and on the pre-deploy public artifact set is still open",
-        "hosted delivery checks: the `hostedQA` mode is implemented and unit-tested, but no Hosting "
-        "build was deployed, the reserved /__/firebase/init.json endpoint is unproven for the modular "
-        "SDK and must be checked empirically after the gated deployment, and no hosted "
-        "reCAPTCHA-Enterprise-attested request exists",
-        "App Check enforcement is ENFORCED for `firebaseml.googleapis.com` and probe-proven (valid "
-        "token 200, missing or garbage token 401; docs/adr/0007-appcheck-enforcement.md), but hosted "
-        "reCAPTCHA-Enterprise attestation and Firestore App Check enforcement before public release "
-        "remain pending",
-        "in-app live cloud reconciliation: the signed-in live app reaches the Auth success path and "
-        "is denied at the membership read by the current closed Rules; the reviewed Ruleset "
-        "deployment (separately approved, not performed here) is required, and the cloud "
-        "reconciliation suggestion/confirm flow has only labelled-mock evidence",
-        "hosted local model ON_DEVICE request, quota/latency beyond one measured cloud call and the "
-        "separately consented hosted cloud comparison (AC13/Q6 remain open); the local model path is "
-        "proven on localhost for Nano 4 by docs/adr/0006-nano4-runtime-proof.md, while a hosted "
-        "local-model request and the hosted reCAPTCHA-attested cloud request are still absent",
-        "manual accessibility: screen-reader announcements, 200% zoom and actual Android Chrome touch "
-        "(automated axe serious/critical, keyboard and 320px checks only)",
-        "live Firebase Hosting deployment, public release and any further cloud provisioning remain "
-        "outside this cut and need their own confirmation",
+        "Q5 final new sealed artifact review: the redacted pinned-Gitleaks scan for `6e19b6a` (8.30.1, "
+        "no allowlist, 0 findings, exit 0) is accepted and the existing `00c2b2e` sealed-stage approval "
+        "is retained unchanged, but review of the final new sealed artifact set is still pending",
+        "hosted release smoke observation: authenticated and model-path console/CSP behavior plus "
+        "mode-banner confirmation on the deployed origin are not captured (docs/PUBLISH.md §5); the "
+        "Hosting/Rules deployment, `/__/firebase/init.json` and the hosted App Check-attested requests "
+        "are already recorded",
+        "AC13/Q6 record residuals: the `maxOutputTokens` predicate measured false and its wire value is "
+        "unmeasured; the V1 capture records no machine OS, browser, SDK or hardware. Historical named "
+        "localhost/hosted Nano 4 compatibility is owner-accepted; a new payload identity is unknown "
+        "only as a limit on future identity claims, with the requested model known, `in_cloud` "
+        "inferred from the source guard and the served model unknown",
+        "AC12/Q4 record residuals: required status/error reader announcements, denied/stale/error "
+        "accept focus and the partial physical-phone browser version remain unverified and unwaived; "
+        "core Android touch, true 200% zoom, the four targeted reader success states, bounded "
+        "invalid-input speech and the measured contrast sets are done",
+        "final release and judging: a reviewed sealed release, post-deploy verification, an approved "
+        "rollback drill, exact final-source CI and PR merge, public video URL/upload, submission and "
+        "legal approval, and private judge-credential entry remain pending; December 16 retention is "
+        "approved free-tier, while actual quota headroom is unknown and judging-window availability "
+        "needs a recheck",
     ],
 }
 

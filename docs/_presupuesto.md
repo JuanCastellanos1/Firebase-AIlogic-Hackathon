@@ -1,5 +1,59 @@
 # ShiftRelay — Time and Scope Budget
 
+Corrected5residualgroups locallytested; masterASToutsideSCOPEunchanged proof.
+Allocate same-revieweractualbatchconfirmation only, no fullsuite/commit/runtime
+beforeverdict. Keep completedmeasurements and trulyunmetbar separate.
+
+Rejectfirstreportingbatch: staleattestation/readersuccessclaims+unwrittenlive
+confirmdismiss/latency/identitygates. One boundedcorrectionto5true residualgroups,
+no artificialgroupcount/no checksorbarlowering. No commit/fullsuite/runtime yet.
+
+Syntheticfixturebudgetconsumed: pre-servernumeric2048observed,postcaptureunmeasured.
+No redactionproof/no retry/newAIcall. Stopdiagnosticpath; retainunknownpredicate
+in active reportingmetadata batch. No extra test/polling/feature scope.
+
+Correctedscope: newestlivepayloadfacts/Q5scanacceptance/Firestoreboundedbar
+recognized; ownerhistoricalQ6compatibilityinterpretation recorded withoutthreshold
+change. Allocate reportingmetadata+durabledocs/smalltests batch and ONEsynthetic
+loopbackredactionfixture(noAI/auth/cloud). No fullsuite/commit/push before review.
+
+Request corrected read-onlyscope mapping: newestlivepayloadmeasurements cannot
+be erasedbyolder§29gap; typedFirestorebaralreadyresolved; no implicitallhosted/
+hoverretestfloor. No newlivecalls/scriptedits until precise residuals agreed.
+
+Rulesreportcorrected(publicrepo,partialeligibilitycheck). Allocate read-only
+7staticSCOPEclause/evidencereconciliation, NOT gatewaiver or lowerthresholds.
+Completedchecksnotreopenedfromstaleprose; genuinelyunmetwrittenrequirementsstayopen.
+
+DraftPR#1created(head6e19/base538ed9f),no merge. Allocate ONEcount29→31bodyfix
+and separatelyread-only currentpublicrules viaauthorizedextensionUI,max2tabs,
+no textfetchretry/login/legalwallbypass/forms/modelcalls/publication.
+
+Exact6e19b6aCIrun45559891849SUCCESS06:27:04Z. Allocate ONEdraftPR only with
+openrelease/eligibilitylimitations explicit, no merge/deploy/publication.
+No newtests/features/voicework or implicitGateC/Dwaiver.
+
+Single CI followup stillin_progress/head6e19b6a/conclusionnull. Allagentsidle;
+no automaticpolling/rerun/merge/deploy/publicationallocation. Await actualresult
+and separatelyresolveofficialeligibility/modelprovenance/releaseconditions.
+
+Officialrulesfetchpermission-denied, eligibilityremainsUNKNOWN; cachednotesnot
+currentproof/newpayloadidentityunresolved. Allocate ONE exactSHACIstatusread,
+no polling/rerun/push/permissionworkaround/modelcall. No newfeature/video scope.
+
+Feature6e19b6a pushednormally; exactSHACI45559891849 pending, watchdenied no
+pollingbypass. Allocate currentofficialeligibilitywording check only whilewaiting;
+no newmodelcall/feature/video scope or PR/merge/deployment/publication.
+
+Same-reviewerAPRUEBA6e19b6a/all3fixblockersclosed. Allocate delegatedNORMAL
+featurebranchpush exactcommit+exactSHACItracking, no force/merge/deploy.
+Lateropnotesexcluded; no extra code/voice/testpolish or gatewaiver.
+
+Checkpoint6e19b6a full16/16/22E2E green,cleanstableSHA masterverified06:15:32Z.
+Same-reviewerprior-blocker confirmation active; no optionalcode/testpolish.
+Only afterapproval delegate normalfeaturepushforCI, no force/merge/publication.
+Lateropnotes outsideimmutableevidence; broaderGateC/Dscope remainsopen.
+
 DurablebaselineRED measured at finalfocusassertion; candidate restored/hashchecked.
 Allocate local8filefixcheckpoint+ONEfullverification, preservefailedfe0evidence.
 No blindrerun/repaironfailure, no push untilsame-reviewerSHAconfirmation.

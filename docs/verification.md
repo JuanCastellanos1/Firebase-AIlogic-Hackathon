@@ -4256,3 +4256,123 @@ denied, stale and error accept paths remain unexercised. The raw RED artifacts
 (`error-context.md`, `test-failed-1.png`, `trace.zip`) were byte-copied and hashed only, never
 opened, read or parsed; the original failure directory under `.git/opencode/playwright/` was
 untouched.
+
+## 32. Durable verification record - newest V1 cloud result, bounded acceptances and residual-only scope (November 25, 2026)
+
+Scope: documentation and reporter metadata only. No runtime, network, browser, model, Rules,
+deployment or Git action was performed to produce this entry, and no earlier artifact, JSON, report
+or history was edited. The corrected mapping came from the independent reviewer, reading the retained
+root `Temp/opencode/shiftrelay-cloud-response-capture-ready-20261124/` (`REPORT.md`,
+`runs/V1-67d1991d7c1f.result.json`, `.awaiting.json`, `.readiness.json`, `.manifest.json`); master
+did not replay the run, the harness or the browser session.
+
+### 32.1 Corrected mapping of the newest measured result
+
+The earlier §29 entry recorded a genuinely different run: its collector selected the AI exchange by a
+path template the real SDK path does not match, so that run emitted `<unlisted-path>` and reported
+`ai_host_posts: 0` / `no_ai_post`. That record stands as written, is not retroactively rewritten, and
+is not a statement about the V1 run below. The retained V1 result is:
+
+| Measurement (`V1-67d1991d7c1f`, this artifact only) | Value |
+|---|---|
+| AI-host POSTs | **1**, `firebasevertexai.googleapis.com`, status **200**, `single_ai_post=true` |
+| preview text versus request text | equal: **1101** UTF-8 bytes on both sides, SHA-256 `916d0bd3a1f2475eac7521e3977cb7ab746de025e80dba987d4257b1a3b1e168` |
+| packet roots / task key set / states / versions / caps | exact / exact / ok / ok / ok (`first_difference_index=-1`) |
+| private sentinel occurrences | **0** in each measured field: packet JSON, system instruction, request text, body other field, URL, emitted document |
+| system instruction | rendered match, 785 bytes, `60f851cf…` |
+| browser storage and URL | `storage_local_hits=0`, `storage_session_hits=0`, `url_has_sentinel=false` |
+| response rendered | brief 95 characters, **0 suggestions**, `result_rendered=true` |
+| Firestore | 9 POSTs, **0** commit POSTs (`firestore_commit_posts=0`), no task write observed |
+| verdict | `fail`, sole reason `gen_tokens_2048` |
+
+Retained files read for this table: `runs/V1-67d1991d7c1f.result.json` (SHA-256 `7825ac58…`) and
+`REPORT.md` (SHA-256 `fc7e960f…`), both in the artifact root above.
+
+The single failing conjunct is `generationConfig.maxOutputTokens` 2048
+(`max_output_tokens_2048=false`, `present=true`, while `schema_keys_exact`,
+`response_mime_type_json` and `schema_matches_frozen_source` are true). The served wire scalar was
+deliberately not retained, so that value is **unmeasured and its cause is unknown**. A parallel
+redaction-characterisation fixture can describe that capture channel; it cannot recover this run's
+wire value, and nothing from it is claimed here.
+
+### 32.2 `in_cloud` is inferred; the served identity stays UNKNOWN
+
+The retained projection contains no literal `inferenceSource` field
+(`inference_source_field_projected=false`) and no served-model identifier
+(`served_model_projected=false`, `served_model="unknown"`, `model_display` is only the UI label).
+What the measurement supports is narrower: a response rendered through `generateInCloud`, whose guard
+`src/cloudReconcile.ts` lines 124-127 throws `not_in_cloud` when
+`result.response.inferenceSource !== "in_cloud"`. A rendered brief is therefore consistent with that
+client-side guard passing, so `in_cloud` is **inferred from source plus a rendered result**, not read
+from a captured field. "Requested `gemini-3.5-flash-lite`, served model unknown" is the only model
+statement this evidence supports.
+
+### 32.3 Machine identity from retained frozen metadata only
+
+The retained frozen records (`manifest.json`, `awaiting.json`, `readiness.json`) hold run counters,
+file hashes and sizes, and a sealed-stage asset record. They contain **no** OS build, browser version,
+device model, SDK version string or hardware identifier, and the result JSON contains none either.
+Those fields are recorded as **UNKNOWN** and remain a residual. They were not filled from the machine
+this entry was written on, and no historical value was substituted.
+
+### 32.4 Q5 - reviewer acceptance of the redacted scan (November 25, 2026)
+
+The independent reviewer explicitly accepted the redacted credential-scan inspection for
+`6e19b6af18b47ecf59f7db8a0ed6af1a08efaa2f`, as recorded in the `docs/HANDOFF.md` resume check. The
+accepted record `.git/opencode/secret-scan.json` names pinned Gitleaks **8.30.1**
+(`asset_sha256 d29144de…`, executable `17157e2e…`), `project_allowlist: false`, 119 files and
+2 909 411 bytes including untracked files and build output, `findings: []`, `exit: 0`. That closes
+the redacted-scan review item only; the earlier `00c2b2e` sealed-stage approval is retained
+unchanged, and review of a final new sealed artifact set built after that commit is still pending
+and is not given here.
+
+### 32.5 Firestore bounded enforcement - owner acceptance
+
+The owner accepted the §30 paired read as the bounded active-enforcement dimension for release
+security, and that bounded bar is **met**: same synthetic identity, same bearer, same document URL
+and same default `GET`, with only the `X-Firebase-AppCheck` header differing (control 200, omitted
+header 403). The original operator artifact stays `proofVerdict: "inconclusive"` and is not
+rewritten; under the accepted reading the typed App Check error is not an additional requirement for
+this bounded dimension. The measurement stays within one identity, one document, one method and one
+window; the production re-authentication path, other platforms and propagation/longevity bound that
+claim but are not additional requirements, and no privacy, eligibility, release-gate or submission
+pass follows. De-escalation remains a new, separately approved mutation.
+
+### 32.6 Q6 compatibility interpretation (historical named runs only)
+
+The owner accepted ADR 0006's observed model/source together with the official sponsor FAQ's
+"Gemma 4 for Built-in AI" enablement route as authoritative compatibility provenance for the
+historical named localhost and hosted runs. A captured provider-served identifier is not a written
+requirement and none is invented for those runs. This does not identify newly downloaded payload
+bytes and does not imply successful draft cards in the current filmed run; those are limits on what
+the acceptance supports, not new gates, and the independent genuine request, privacy, enforcement
+and other Q6 conditions are unchanged. The decision text in
+`docs/_project.md` is authoritative.
+
+### 32.7 Reporter scope reduced to true residuals
+
+`scripts/verificar.py` `SCOPE["unimplemented"]` was rewritten to five unresolved groups: (1) the
+final new sealed-artifact review, with the `6e19b6a` scan accepted and the `00c2b2e` approval
+retained; (2) the hosted release smoke observation - authenticated/model-path console/CSP behavior
+and mode-banner confirmation, with deployment, `init.json` and hosted App Check-attested requests
+already recorded; (3) AC13/Q6 record residuals - the `maxOutputTokens` predicate and the missing
+machine identity, with historical Nano 4 provenance owner-accepted; (4) AC12/Q4 record residuals -
+required status/error reader announcements, denied/stale/error accept focus and the partial phone
+browser version, with the four reader success states and measured contrast sets done; (5) final
+release/judging steps. Completed measurements no longer appear as blocked items, and no item is
+added merely to preserve an old count. The zero-suggestion hosted result, its 0 Firestore commit
+POSTs and the mock/unit/emulator confirm-dismiss coverage stay recorded as measured facts: a live
+confirm/dismiss is not a written requirement for a zero-suggestion result and is not a blocker. The
+16 checks, their commands, timeouts and reported order, `scope.included`, `scope_for`, the
+eligibility formula and every threshold are byte-unchanged. `tests/test_verificar.py` asserts the
+five-item list exactly, that completed or unwritten requirements (extra quota/latency sampling,
+positive suggestions, a claim that a hosted attested request is absent) are not listed, and that the
+gate still reports `<n> scope items unimplemented` from the list length.
+
+### 32.8 Limits
+
+One synthetic identity, one hosted call and one artifact root: no quota, latency, reliability,
+privacy certification or served-model claim follows. The token predicate remains unmeasured with an
+unknown cause, the measurement did not capture console output, and the run is not an AC13/Q6
+eligibility result. The §§29-31 records and every earlier dated record are unchanged, and
+`docs/PUBLISH.md` §7 states the accepted bounded enforcement dimension without extending it.
