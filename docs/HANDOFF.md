@@ -1,5 +1,179 @@
 # ShiftRelay — closure handoff (November 19, 2026)
 
+## Active resume — November 29, 2026
+
+- Phase 8 retained; final Gates C/D open. No completed framing/build gate reopened.
+- Initial state confirmed: HEAD `1319b94b80196782517e8620f5221f39e88da57b`,
+  branch `feat/hackathon-ideation`, only this file dirty. Fetch succeeded; feature
+  remote is `6e19b6a`, one commit behind; default branch is `main`.
+- Phase artifacts exist. Toolchain and browse/context7/github connections checked.
+  Historical evidence/review.sha still name `6e19b6a` (November 25), not HEAD.
+  No current checkpoint certification or fresh CI claim.
+- Implementer `ses_dd9aff9dfffe22JpCwTUw1iWfx` owns exactly the five wording
+  notes below and targeted tooling/self-test/diff checks. No commit/full verifier
+  or live activity assigned. Operational _project/_presupuesto notes are local.
+- Next exact step: receive its report, inspect the bounded diff and actual checks;
+  prepare one clean local checkpoint, run the full verifier on that SHA, refresh
+  review evidence only on success, then focused committed-SHA review before any
+  delegated feature push. Final release/merge/publication remain gated separately.
+- Reporting correction received and master-inspected: all five notes applied in
+  PUBLISH/verification/CONSTRAINTS/SCOPE, with the expected SCOPE test string
+  mirrored. Master independently ran 28 tooling tests (OK), verifier self-test
+  (OK) and diff check (exit 0). No behavior/check/threshold change.
+- Next checkpoint will include exactly those five files plus HANDOFF, _project
+  and _presupuesto (master-owned edits, not unknown concurrent work). Delegate
+  local commit and one full verifier; stop on failure, no blind rerun or push.
+  Resolve checkpoint identity/result from Git and evidence.json rather than
+  treating this pre-commit note as a verified-SHA claim.
+- Hygiene dry run listed only dist, node_modules, emulator log and Python caches;
+  nothing deleted. Never open raw logs or private credential files.
+- Open questions/limits remain in the November 25 closure below, unchanged.
+- Suggested skills: `verification-before-completion`, `git-workflow-and-versioning`,
+  `handoff`.
+
+```powershell
+git status --short
+git diff --check
+py -3 -m unittest tests.test_verificar tests.test_scan_secrets
+py -3 scripts/verificar.py --self-test
+# After a clean checkpoint only:
+py -3 scripts/verificar.py --report .git/opencode/evidence.json
+```
+
+## SESSION CLOSED — November 25, 2026, orderly WIP closure
+
+User explicitly confirmed orderly closure. One local WIP commit was created; no
+push, merge, deploy, upload, submission, visibility change, legal acceptance or
+branch deletion. All artifacts are preserved.
+
+### Repository state
+
+- Branch `feat/hackathon-ideation`; WIP commit
+  `1319b94b80196782517e8620f5221f39e88da57b` (`chore: wip reporting-scope-reconciliation`),
+  parent is the last certified checkpoint `6e19b6af18b47ecf59f7db8a0ed6af1a08efaa2f`.
+- This handoff update is intentionally uncommitted so it can name the WIP SHA;
+  `git status --short` is expected to show `M docs/HANDOFF.md` only.
+- Remote feature branch remains `6e19b6a` (last push); local is one commit ahead.
+  PR #1 remains open and draft at
+  https://github.com/JuanCastellanos1/Firebase-AIlogic-Hackathon/pull/1
+- Last exact-SHA CI: run `45559891849`, success, completed `2026-11-25T06:27:04Z`
+  on `6e19b6a`:
+  https://github.com/JuanCastellanos1/Firebase-AIlogic-Hackathon/actions/runs/45559891849
+
+### Phase and gates
+
+- Phase 8 delivery. Final Gates C/D remain **OPEN**; `gate_c_eligible=false`
+  because five residual groups are listed in `scripts/verificar.py` `SCOPE`.
+- `6e19b6a` is the certified checkpoint: local full verifier 16/16 exit 0,
+  22 E2E passed, clean/stable tree, matching `review.sha`, focused fix review
+  approved, and exact-SHA CI green.
+- `1319b94` is **not verified**: the reporting/scope batch passed targeted tests
+  and a same-reviewer read-only approval of the working-tree contents, but no
+  full verifier ran on the committed SHA and no review names that SHA. Do not
+  treat it as gate evidence.
+
+### Artifacts
+
+- Approved demo asset v006:
+  `Temp/opencode/shiftrelay-demo-publication-v006-20261124/shiftrelay-demo-v006.mp4`,
+  123.800 s, SHA-256
+  `dcbbdac0fda6c44190ae67cb7a9d02c1fbe5d5e42302803c4d02307c6b74a4d8`.
+  v005 remains the earlier approved asset (`dd1641b0…`). Approval is asset-only.
+- Raw real-runtime clips:
+  - local on-device generation, validator rejection, no cards:
+    `Temp/opencode/shiftrelay-local-ai-ready-capture-20261124/footage/clip-ai-local-ondevice-draft.mp4`
+    (22.28 s, `4a673111…`);
+  - hosted human consent and actual zero-suggestion response:
+    `Temp/opencode/shiftrelay-cloud-response-capture-ready-20261124/footage/shiftrelay-cloud-consent-response-silent.mp4`
+    (21.9 s, `a33b984c…`).
+- Durable evidence: `docs/verification.md` §32 (V1 measured payload facts,
+  inferred `in_cloud`, unknown machine fields, Q5 scan acceptance, Firestore
+  bounded acceptance, Q6 owner interpretation, five residual groups).
+- Preserved historical evidence copies:
+  `Temp/opencode/shiftrelay-focus-fix-checkpoint-evidence-20261125/` and
+  `Temp/opencode/shiftrelay-pre-release-evidence-checkpoint-20261125/`.
+- Draft PR #1 body links exact CI and lists open conditions; it is not ready for
+  merge and has no reviewers requested.
+
+### Decisions
+
+- v006 approved as the replacement demo; upload/publication/terms/submission
+  remain separate and unapproved.
+- Devpost “Testing instructions” field verified judge/organizer-only from the
+  existing draft; no credentials entered anywhere.
+- Hosted app and synthetic memberships retained through December 16, free-tier
+  only; no paid billing. Numeric quota headroom is unknown.
+- Q6 historical compatibility: ADR 0006 plus the official sponsor flag mapping are
+  accepted as provenance for the named historical localhost/hosted runs. Newly
+  downloaded payload identity stays unknown; no captured served-model identifier
+  is required; no eligibility claim follows.
+- App Check: AI Logic `ENFORCED`; Firestore policy `ENFORCED` with a valid hosted
+  client smoke and one bounded same-header read pair (with App Check 200, without
+  403). The operator’s stricter typed-error verdict stays `inconclusive` and its
+  artifact unchanged; the bounded enforcement bar is met, not universal proof.
+- Rejected reporting inventions: no live confirm/dismiss requirement, no extra
+  quota/latency sampling, no positive-suggestion requirement, no captured
+  served-model ID requirement, no blanket hosted-contrast/reader retest floor.
+
+### Open conditions and questions
+
+- Payload `maxOutputTokens` predicate measured false with the wire value
+  unmeasured; cause unknown. Redaction remains a hypothesis: the one synthetic
+  loopback fixture was inconclusive (pre-server numeric 2048 observed, post-capture
+  projection not measured). No retry or live AI call is authorized.
+- No successful local draft cards exist. The real filmed local generation was
+  rejected by the app for an invalid source span and was not retried; do not
+  present the approved demo as proving working drafting.
+- Current official rules text was read only partially in-browser; no current
+  eligibility conclusion is established. The repository is already public; the
+  license and current source live on the feature branch until a gated merge.
+- Accessibility residuals: required error-path reader announcements, the
+  denied/stale/error accept-focus limitation (unwaived), and partial physical-phone
+  browser metadata. Four targeted success reader states, core touch, true 200%
+  zoom and measured contrast sets are done.
+- Release residuals: final new sealed-artifact review, authenticated/model-path
+  console-CSP and mode-banner smoke, approved rollback drill, final-source CI and
+  PR merge, public video URL/upload, submission and legal approval, private judge
+  credential entry, actual quota headroom and a judging-window availability recheck.
+- Same-reviewer nonblocking wording notes for the next docs pass:
+  1. `docs/PUBLISH.md:607-608` still leaves the payload dimension “unmeasured”
+     and needs a short §32 cross-reference (most important: prevents an
+     unnecessary live call).
+  2. `scripts/verificar.py:189-190`, `docs/verification.md:4360`,
+     `CONSTRAINTS.md:61`: scope the reader phrase to “error-path and uncaptured
+     status” so it cannot read as reopening the four captured success states.
+  3. `docs/PUBLISH.md:923-924`: §14 item 6 reader clause is stale against §27/§32.
+  4. `docs/PUBLISH.md:128`: stale “8 unimplemented scope items”; the list now has 5.
+  5. `docs/verification.md:4295`: soften the unearned “can describe” fixture
+     capability phrase.
+
+### Exact next step
+
+Smallest safe continuation: apply the five wording notes in one docs-only pass,
+re-run `py -3 -m unittest tests.test_verificar tests.test_scan_secrets`,
+`py -3 scripts/verificar.py --self-test` and `git diff --check`. Then create one
+clean checkpoint commit, run the full verifier once on that exact clean SHA,
+obtain same-reviewer confirmation of the committed SHA, refresh
+`review.sha`/`review.patch`, and only then delegate a normal feature-branch push
+for exact-SHA CI. Merge, release, upload, submission and credentials remain
+separately approved actions.
+
+Do not make another live AI request on the basis of `PUBLISH.md` §7’s stale
+payload clause; `docs/verification.md` §32, `PUBLISH.md` §10 and `CONSTRAINTS.md`
+are the current measured record.
+
+### Commands
+
+```powershell
+git status --short
+git log -2 --format="%H %s"
+py -3 -c "import json,pathlib;d=json.loads(pathlib.Path('.git/opencode/evidence.json').read_text(encoding='utf-8-sig'));print(d['commit'],d['ok'],d['dirty'],d['tree_stable'],d['finished_at'])"
+py -3 scripts/verificar.py --report .git/opencode/evidence.json   # only for a later substantive checkpoint
+```
+
+Suggested skills on resume: `handoff`, `verification-before-completion`,
+`github-workflow-and-versioning` for the checkpoint/push path.
+
 ## Resume check — November 24, 2026
 
 ### Corrected reporting batch passes local checks; focused review active

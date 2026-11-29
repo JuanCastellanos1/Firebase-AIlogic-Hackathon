@@ -125,7 +125,7 @@ Accept as a candidate only if all of the following hold, and quote the run, not 
 2. `commit` equals the reviewed commit and `dirty=false` (a dirty run is not release evidence; the
    November 20, 2026 snapshots met both conditions for `a7711cd` and `88eaa15`, and Gate C was still
    `NOT ELIGIBLE` for the eight scope gaps, so a clean report is not release approval).
-3. `GATE_C` still reports the 8 unimplemented scope items — they are named, not waived
+3. `GATE_C` still reports the 5 unimplemented scope items — they are named, not waived
    (`scripts/verificar.py` `SCOPE.unimplemented`).
 4. Independent review of the full relevant code and of the sanitized evidence is recorded.
 5. The pinned secret scan is clean over the working tree **and** `dist/`, and `guard:dist` passes.
@@ -605,8 +605,10 @@ generic `PERMISSION_DENIED` cannot be typed as App Check; the strict typed-error
 by design, and an independent reviewer's separate reading (the written contract does not require a
 typed error) is recorded as a bounded comparison only. Neither reading claims model identity, a
 token-predicate pass or any green payload comparison; the `docs/verification.md` §29 payload
-comparison remains unmeasured, including `generationConfig` `maxOutputTokens` 2048. **Dated
-supersession — November 25, 2026:** the owner accepted this bounded paired read as the
+comparison remains unmeasured, including `generationConfig` `maxOutputTokens` 2048.
+`docs/verification.md` §32 is the current record: that 2048 value is the sole failing conjunct, its
+served wire scalar is unmeasured with an unknown cause, and nothing there authorizes another live
+call. **Dated supersession — November 25, 2026:** the owner accepted this bounded paired read as the
 active-enforcement dimension for release security, so the typed App Check error is not an additional
 requirement for that bounded dimension; the original artifact and the review reading are unchanged,
 and `docs/verification.md` §32 records the acceptance. The bounded bar is therefore **met**. The
@@ -920,8 +922,10 @@ Status as of November 20, 2026 (earlier wording kept where still true):
    sign-out) and **recorded ordinary-text contrast ratios** (31 states, 0 active failures, minimum
    4.608:1) now exist (bounded, §5.2 and `docs/verification.md` §18). Physical hardware is required by
    explicit user decision (`CONSTRAINTS.md` "Hardware clarification"), so the earlier unresolved
-   scope-wording note no longer applies. Still required by contract: full screen-reader announcements
-   (AC12 - only the three sign-in controls' names/roles/required state were user-observed), 200%
+   scope-wording note no longer applies. Still required by contract: error-path and uncaptured-status
+   screen-reader announcements (AC12 - the four targeted reader success states are captured in
+   `docs/verification.md` §27, and §32 lists the remaining error-path and uncaptured-status scope;
+   only the three sign-in controls' names/roles/required state were user-observed), 200%
    zoom/keyboard core actions after a mutation (**November 23 update:** core mutation states now have
    bounded local evidence, §5.3; states not sampled there remain required), and ordinary-text contrast
    >=4.5:1 for the unmeasured

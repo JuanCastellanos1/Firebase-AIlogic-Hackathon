@@ -4292,8 +4292,8 @@ The single failing conjunct is `generationConfig.maxOutputTokens` 2048
 (`max_output_tokens_2048=false`, `present=true`, while `schema_keys_exact`,
 `response_mime_type_json` and `schema_matches_frozen_source` are true). The served wire scalar was
 deliberately not retained, so that value is **unmeasured and its cause is unknown**. A parallel
-redaction-characterisation fixture can describe that capture channel; it cannot recover this run's
-wire value, and nothing from it is claimed here.
+redaction-characterisation fixture is inconclusive about that capture channel; it cannot recover this
+run's wire value, and nothing from it is claimed here.
 
 ### 32.2 `in_cloud` is inferred; the served identity stays UNKNOWN
 
@@ -4357,9 +4357,9 @@ retained; (2) the hosted release smoke observation - authenticated/model-path co
 and mode-banner confirmation, with deployment, `init.json` and hosted App Check-attested requests
 already recorded; (3) AC13/Q6 record residuals - the `maxOutputTokens` predicate and the missing
 machine identity, with historical Nano 4 provenance owner-accepted; (4) AC12/Q4 record residuals -
-required status/error reader announcements, denied/stale/error accept focus and the partial phone
-browser version, with the four reader success states and measured contrast sets done; (5) final
-release/judging steps. Completed measurements no longer appear as blocked items, and no item is
+required error-path and uncaptured-status reader announcements, denied/stale/error accept focus and
+the partial phone browser version, with the four reader success states and measured contrast sets
+done; (5) final release/judging steps. Completed measurements no longer appear as blocked items, and no item is
 added merely to preserve an old count. The zero-suggestion hosted result, its 0 Firestore commit
 POSTs and the mock/unit/emulator confirm-dismiss coverage stay recorded as measured facts: a live
 confirm/dismiss is not a written requirement for a zero-suggestion result and is not a blocker. The

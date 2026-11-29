@@ -1,5 +1,18 @@
 # ShiftRelay — Project State
 
+## Resume — November 29, 2026
+
+Explicit resume retains Phase 8 and completed Gates 0/A/B; final C/D remain open.
+Fetch succeeded: local `1319b94` is one commit ahead of the feature remote
+`6e19b6a`, with only the preserved HANDOFF edit dirty at initial inspection.
+Required phase artifacts exist. Python 3.15.2, Node 24.14.0, npm 11.9.0,
+Git 2.55.0 and OpenCode 2.3.0 are available; browse/context7/github connected.
+Existing evidence and review.sha match historical `6e19b6a`, not current HEAD;
+they cannot certify this continuation. The handoff's five bounded reporting
+wording corrections are delegated before targeted checks and checkpoint review.
+No new live AI/Auth/cloud execution, publication or release permission is inferred.
+Deadline, scope, free-tier-only limits and retained approvals are unchanged.
+
 ## User decisions — November 25, 2026 UTC
 
 ### Master interpretation of Q6 compatibility evidence (no threshold change)

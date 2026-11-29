@@ -186,10 +186,11 @@ SCOPE = {
         "localhost/hosted Nano 4 compatibility is owner-accepted; a new payload identity is unknown "
         "only as a limit on future identity claims, with the requested model known, `in_cloud` "
         "inferred from the source guard and the served model unknown",
-        "AC12/Q4 record residuals: required status/error reader announcements, denied/stale/error "
-        "accept focus and the partial physical-phone browser version remain unverified and unwaived; "
-        "core Android touch, true 200% zoom, the four targeted reader success states, bounded "
-        "invalid-input speech and the measured contrast sets are done",
+        "AC12/Q4 record residuals: required error-path and uncaptured-status reader "
+        "announcements, denied/stale/error accept focus and the partial physical-phone browser "
+        "version remain unverified and unwaived; core Android touch, true 200% zoom, the four "
+        "targeted reader success states, bounded invalid-input speech and the measured contrast "
+        "sets are done",
         "final release and judging: a reviewed sealed release, post-deploy verification, an approved "
         "rollback drill, exact final-source CI and PR merge, public video URL/upload, submission and "
         "legal approval, and private judge-credential entry remain pending; December 16 retention is "

@@ -1,5 +1,18 @@
 # ShiftRelay — Time and Scope Budget
 
+## Resume allocation — November 29, 2026
+
+Retain completed gates and original deadline; do not repeat framing/build.
+Allocate one bounded pass for the five handoff wording notes, targeted tooling
+tests/self-test/diff check, then a clean checkpoint/full verifier/focused review.
+Historical `6e19b6a` evidence does not cover current `1319b94` or dirty edits.
+No live AI/Auth/cloud, extra capture, paid resources or quality-floor reduction.
+Actual labor remains unmeasured. Final Gates C/D remain open.
+
+Five wording notes inspected; master reran 28 targeted tests, self-test and diff
+check successfully. Allocate one eight-path local checkpoint and one full verifier,
+then focused committed-SHA review. No push/release or repeat-on-failure budget.
+
 Corrected5residualgroups locallytested; masterASToutsideSCOPEunchanged proof.
 Allocate same-revieweractualbatchconfirmation only, no fullsuite/commit/runtime
 beforeverdict. Keep completedmeasurements and trulyunmetbar separate.
