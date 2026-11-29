@@ -5,6 +5,7 @@ Usage:
   py -3 scripts/verificar.py
   py -3 scripts/verificar.py --list
   py -3 scripts/verificar.py --report .git/opencode/evidence.json
+  py -3 scripts/verificar.py --annotate --report .git/opencode/evidence.json
   py -3 scripts/verificar.py --self-test
 
 Adapted from the global workflow template. The check list is explicit and limited to what
@@ -167,6 +168,12 @@ CHECKS = [
     {"name": "contract-fixture", "command": [*PY, "-c", FIXTURE_CHECK], "timeout": 120},
 ]
 
+CHECK_NAMES = frozenset(check["name"] for check in CHECKS)
+GENERIC_ANNOTATION = "::error title=verifier::verification did not pass (details in job log)"
+# A subprocess return code is a POSIX signal or a Windows 32-bit exit status.
+EXIT_MIN = -(2**31)
+EXIT_MAX = 2**32 - 1
+
 SCOPE = {
     "phase": PHASE,
     "name": "phase5-runtime-modes-and-one-consented-live-cloud-request",
@@ -217,6 +224,33 @@ def scope_for(scope: dict, executed: list[str]) -> dict:
         "planned": planned,
         "complete": sorted(executed) == sorted(planned),
     }
+
+
+def annotation_lines(data: object) -> list[str]:
+    """GitHub error annotations for the failed checks in an evidence report.
+
+    Only fixed CHECKS names and integer exit codes leave the report. Output, commands, paths,
+    statuses, blockers and hashes stay out; any unknown or malformed record collapses to one
+    generic line so a tampered report cannot publish its own text.
+    """
+    if not isinstance(data, dict) or not isinstance(data.get("checks"), list):
+        return [GENERIC_ANNOTATION]
+    lines: list[str] = []
+    for record in data["checks"]:
+        if not isinstance(record, dict):
+            return [GENERIC_ANNOTATION]
+        name, code = record.get("name"), record.get("exit")
+        if not isinstance(name, str) or name not in CHECK_NAMES:
+            return [GENERIC_ANNOTATION]
+        # bool is an int subclass; a boolean exit is malformed, not exit 0/1.
+        if type(code) is not int or not EXIT_MIN <= code <= EXIT_MAX:
+            return [GENERIC_ANNOTATION]
+        if code != 0:
+            lines.append(f"::error title=verifier check failed::{name} (exit {code})")
+    if lines or (data.get("ok") is True and data["checks"]):
+        return lines
+    # A missing report, blockers, a changed tree or an empty check list must never look green.
+    return [GENERIC_ANNOTATION]
 
 
 def run_command(command: list[str], cwd: Path, timeout: int) -> tuple[int, str, int]:
@@ -429,10 +463,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", action="append", default=[])
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--annotate", action="store_true")
     args = parser.parse_args(argv)
 
     if args.self_test:
         return self_test()
+
+    if args.annotate:
+        try:
+            data = json.loads(Path(args.report).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            data = None
+        for line in annotation_lines(data):
+            print(line)
+        return 0
 
     if args.list:
         for check in CHECKS:

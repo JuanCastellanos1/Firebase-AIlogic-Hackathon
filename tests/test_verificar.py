@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -416,6 +418,162 @@ class VerifierTest(unittest.TestCase):
         self.assertEqual(partial["included"], ["contract-fixture", "contract-fixture"])
         self.assertFalse(empty["complete"])
         self.assertEqual(empty["included"], [])
+
+    def annotation_run(self, report: Path) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [*PY, str(VERIFIER), "--annotate", "--report", str(report)],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            cwd=REPO_ROOT,
+        )
+
+    def test_annotation_mode_names_only_failed_known_checks_and_exit_codes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "evidence.json"
+            report.write_text(
+                json.dumps(
+                    {
+                        "ok": False,
+                        "checks": [
+                            {
+                                "name": "typecheck",
+                                "exit": 2,
+                                "command": "npm run typecheck",
+                                "stdout_sha256": "a" * 64,
+                            },
+                            {"name": "lint", "exit": 0, "command": "npm run lint"},
+                            {"name": "unit", "exit": 1, "command": "npm run test:unit"},
+                            # A Windows crash status is a 32-bit integer, not a malformed record.
+                            {"name": "e2e-tests", "exit": 0xC0000135},
+                        ],
+                        "cwd": "C:/private/repo",
+                        "status": [" M secret.txt"],
+                        "blockers": ["missing required file: docs/PRIVATE.md"],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            result = self.annotation_run(report)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stderr, "")
+        self.assertEqual(
+            result.stdout.splitlines(),
+            [
+                "::error title=verifier check failed::typecheck (exit 2)",
+                "::error title=verifier check failed::unit (exit 1)",
+                f"::error title=verifier check failed::e2e-tests (exit {0xC0000135})",
+            ],
+        )
+        for leaked in (
+            "npm run",
+            "C:/private",
+            "missing required file",
+            "secret.txt",
+            "stdout_sha256",
+        ):
+            self.assertNotIn(leaked, result.stdout + result.stderr)
+
+    def test_annotation_mode_is_silent_for_a_green_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "evidence.json"
+            report.write_text(
+                json.dumps(
+                    {
+                        "ok": True,
+                        "checks": [
+                            {"name": "typecheck", "exit": 0},
+                            {"name": "lint", "exit": 0},
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            result = self.annotation_run(report)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_annotation_mode_is_generic_for_missing_blocked_or_changed_tree(self) -> None:
+        generic = "::error title=verifier::verification did not pass (details in job log)"
+        cases = (
+            None,
+            {"ok": False, "checks": []},
+            {"ok": False, "checks": [{"name": "typecheck", "exit": 0}]},
+            {
+                "ok": False,
+                "checks": [{"name": "typecheck", "exit": 0}],
+                "blockers": ["missing tool: node"],
+            },
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "evidence.json"
+            for payload in cases:
+                if payload is None:
+                    report.unlink(missing_ok=True)
+                else:
+                    report.write_text(json.dumps(payload), encoding="utf-8")
+                result = self.annotation_run(report)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
+                self.assertEqual(result.stdout.splitlines(), [generic], payload)
+                self.assertNotIn("missing tool", result.stdout + result.stderr)
+
+    def test_annotation_mode_rejects_malformed_and_credential_shaped_records(self) -> None:
+        generic = "::error title=verifier::verification did not pass (details in job log)"
+        credential_shaped = "ghp_" + "a" * 36
+        cases = (
+            {"ok": False, "checks": [{"name": credential_shaped, "exit": 1}]},
+            {"ok": False, "checks": [{"name": "typecheck", "exit": True}]},
+            {"ok": False, "checks": [{"name": "typecheck", "exit": "1"}]},
+            {"ok": False, "checks": [{"name": "typecheck"}]},
+            {"ok": False, "checks": [{"name": None, "exit": 1}]},
+            {"ok": False, "checks": ["typecheck"]},
+            {"ok": False, "checks": [{"name": "typecheck", "exit": 1.0}]},
+            {"ok": False, "checks": "typecheck"},
+            [],
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "evidence.json"
+            for payload in cases:
+                report.write_text(json.dumps(payload), encoding="utf-8")
+                result = self.annotation_run(report)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
+                self.assertEqual(result.stdout.splitlines(), [generic], payload)
+                self.assertNotIn(credential_shaped, result.stdout + result.stderr)
+
+    def test_annotation_mode_never_runs_checks_and_keeps_the_failure_exit_code(self) -> None:
+        failing = {
+            "ok": False,
+            "phase": 5,
+            "scope": {"name": "test", "included": [], "planned": []},
+            "checks": [{"name": "typecheck", "exit": 9}],
+            "gate_c_eligible": False,
+            "gate_c_reasons": [],
+            "commit": "unborn",
+            "dirty": True,
+            "blockers": [],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            report = Path(tmp) / "evidence.json"
+            report.write_text(json.dumps(failing), encoding="utf-8")
+            annotated = io.StringIO()
+            with mock.patch.object(
+                self.verificar, "build_evidence", side_effect=AssertionError("checks ran")
+            ), mock.patch.object(
+                self.verificar, "prerequisites", side_effect=AssertionError("prerequisites ran")
+            ), contextlib.redirect_stdout(annotated):
+                annotate_code = self.verificar.main(["--annotate", "--report", str(report)])
+            with mock.patch.object(
+                self.verificar, "prerequisites", return_value=[]
+            ), mock.patch.object(self.verificar, "build_evidence", return_value=failing):
+                verifier_code = self.verificar.main(["--report", str(report)])
+        self.assertEqual(annotate_code, 0)
+        self.assertEqual(
+            annotated.getvalue().splitlines(),
+            ["::error title=verifier check failed::typecheck (exit 9)"],
+        )
+        self.assertEqual(verifier_code, 1)
 
 
 if __name__ == "__main__":

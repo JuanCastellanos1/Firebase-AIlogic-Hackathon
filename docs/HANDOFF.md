@@ -8,6 +8,31 @@
 
 ### Autonomous preparation stopped at a real permission boundary
 
+### Resumed on user request — safe CI attribution
+
+User asked why work was not on GitHub and explicitly requested continuation.
+Reviewed code/evidence is already on featurebranch/draftPR#1 at69ed923; only
+local operational WIP522f789 is unpublished. Main remains gated/unmerged.
+Initial resume tree clean, branch/remote/lasttwoSHAs checked.
+
+GitHub catalog was rechecked: no Actions artifact/log retrieval tool exists.
+No denied gh operation or alternative credential route was retried. Master
+assigned implementer `ses_dd8618799ffe00wSvd5Ll4dMcK` a minimal diagnostic
+change: NEXT CIrun emits only fixed check-name/integer-exit annotations while
+preserving all checks, failure exits and gate formulas. TDD safety cases must
+reject malformed/credential-shaped names; no raw output or historicalartifact
+recovery. This diagnoses the next run, not retrospectively the unknown69 failure.
+Next inspect actualdiff/tests, commit/fullverify/review then delegatednormalpush
+for exactSHA CI; use safeannotations to identify the failedcheck if it recurs.
+
+Diagnostic implementation received and actualdiff inspected: --annotate reads
+only the report, emits fixedCHECKS names/guarded integer exits, rejects malformed
+records to a generic message, and never invokes checks. Separate always() CIstep
+keeps the full-verifier step's failure unchanged. Master independently ran
+25verifier tests, self-test and diffcheck successfully. Next one exactseven-path
+diagnostic commit/full verifier, then independent cumulative69ed923..newSHA
+review before normaldelegatedpush. No inference of69 CIcause yet.
+
 The requested existing-ghCLI diagnostic was rejected by the execution permission
 layer at `gh --version`, before command execution. Agent reported two identical
 denials; the first should have stopped that route. No gh version/auth/download

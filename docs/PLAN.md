@@ -525,3 +525,28 @@ failure forms, denied/stale/error focus and reader announcements remain unverifi
 no physical-device verification (the previously completed physical core-touch evidence is
 unchanged); the broad AC12/Q4 residual is open. No threshold, fixture, requirement or gate was
 lowered or waived, and the diff still needs review before commit.
+
+## Dated addition - CI verifier failure annotations (November 29, 2026)
+
+Diagnostic-only observability for the next CI run; no historical failure cause is inferred and no
+recovery or bypass was attempted.
+
+- `scripts/verificar.py` - new `--annotate` mode reads the `--report` JSON and prints GitHub
+  `::error` annotations for failed checks. Only names in the fixed 16-entry `CHECKS` list and
+  integer exit codes are emitted; unknown, malformed or credential-shaped records, a missing
+  report, blockers, an empty check list or a changed tree collapse to one generic annotation.
+  Raw output, commands, paths, statuses, blockers and hashes never leave the report. The 16
+  commands, timeouts, order, `ok`/tree/`gate_c`/scope formulas, scanner behavior and the normal
+  exit code are unchanged; ordinary local output is unchanged unless the flag is passed.
+- `tests/test_verificar.py` - five tests: exact failed-name/exit annotations with no leaked
+  fields, silence on a green report, generic annotations for missing/blocked/changed-tree
+  reports, generic rejection of malformed and credential-shaped records, and proof that
+  `--annotate` runs no checks while the verifier still returns 1 on failure.
+- `.github/workflows/verification.yml` - one `if: always()` step after the verifier invokes
+  `--annotate` on the report it wrote. It is diagnostic only and cannot turn a failed verifier
+  green.
+- `docs/verification.md` §34 - RED/GREEN and limit record.
+
+Verification: `py -3 -m unittest tests.test_verificar -v` went RED on exactly the five new tests
+(`FAILED (failures=4, errors=1)`), then GREEN `Ran 25 tests ... OK`; `--self-test` OK and
+`git diff --check` exit 0. No full verifier run, commit or push in this cut.

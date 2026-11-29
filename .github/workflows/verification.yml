@@ -108,6 +108,13 @@ jobs:
       - name: Run full verifier
         run: py -3 scripts/verificar.py --report .git/opencode/evidence.json
 
+      # Diagnostic only: turns the report above into annotations naming failed checks and their
+      # integer exit codes. A missing/malformed report or a blocked/changed-tree run gets one
+      # generic error, never a pass; the verifier's own exit code and output are unchanged.
+      - name: Annotate failed verifier checks
+        if: always()
+        run: py -3 scripts/verificar.py --annotate --report .git/opencode/evidence.json
+
       # Sanitized outputs only: the verifier report has exit codes and output hashes, the scanner
       # report is redacted by Gitleaks, the diagram report has paths and hashes. No debug logs,
       # traces, screenshots, private config or credentials.

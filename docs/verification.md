@@ -4591,3 +4591,50 @@ was refreshed by the emulator wrapper and left unread/undeleted.
   announcements (queue refresh failure, workspace `error` phase, cloud `status-confirmed`,
   stale-consent/layout), and the partial physical-phone browser version. No blanket retest of completed
   states is implied.
+
+## 34. CI verifier failure annotations (November 29, 2026)
+
+Scope: diagnostic emission only, added after the existing Phase 7/8 verification work. It does
+not infer, reproduce or repair any historical CI failure and does not read any historical
+artifact; the `gh` permission boundary was respected and no GitHub API, artifact download,
+credential, cloud, Auth or private file was touched.
+
+`scripts/verificar.py --annotate --report PATH` reads an evidence report and prints GitHub
+`::error` annotations. Only a name in the fixed 16-entry `CHECKS` list and an integer exit code
+are emitted. Unknown, malformed or credential-shaped records, a missing/unreadable report, an
+empty check list, blockers or a changed tree produce one generic annotation; no command, output,
+path, status, blocker or hash is printed. A green report prints nothing. The mode runs no checks,
+returns 0 as a diagnostic step and does not alter the verifier's original exit code.
+
+RED (new tests first, current HEAD with local WIP):
+
+    py -3 -m unittest tests.test_verificar -v
+    ... 25 tests ...
+    FAILED (failures=4, errors=1)
+
+The failures were exactly the five new annotation tests; the CLI reported `unrecognized
+arguments: --annotate` and the unit test raised `SystemExit: 2`.
+
+GREEN (same command after the implementation):
+
+    Ran 25 tests in 10.050s
+    OK
+
+`py -3 scripts/verificar.py --self-test` printed `self-test OK` (exit 0) and `git diff --check`
+exited 0.
+
+Observed annotation output for a synthetic failing report:
+
+    ::error title=verifier check failed::typecheck (exit 2)
+    ::error title=verifier check failed::unit (exit 1)
+
+Repeated for a report without `ok`, an empty/blocked check list, a changed-tree report, a missing
+report and malformed or credential-shaped records, the output was only:
+
+    ::error title=verifier::verification did not pass (details in job log)
+
+Limits: no full verifier, CI run, commit or push in this cut. The annotations are public; the
+implementation deliberately omits the job log and report body. The workflow step is diagnostic
+and cannot make a failed verifier pass. No check, timeout, order, gate formula, threshold or scope
+item was changed. Exact failed-check attribution becomes available on the next CI run; this
+record is not evidence about why any earlier run failed.

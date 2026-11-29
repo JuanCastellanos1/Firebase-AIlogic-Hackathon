@@ -2,6 +2,14 @@
 
 ## Resume allocation — November 29, 2026
 
+User requested continuation after localWIP522f789. Reviewedwork is already on
+GitHubfeature69ed923, mainunmerged. Allocate one minimal TDD safeCIannotation
+diagnostic (fixedchecknames/exits only) + freshreview/CI, not rawlog/artifact
+credentialworkarounds or blindrerun. Unknown69CIcause staysunknown until evidence.
+Master inspected diagnosticdiff and independentlypassed25tests/selftest/diffcheck.
+Allocate one seven-path commit/onefullverifier plus focused cumulative review,
+then exactSHA CI. No changes to16checkcommands/timeouts/thresholds/gateformula.
+
 Hand-inV2 packaged and independently checked: approvedmediaunchanged, pinnedscan0,
 ZIPCRC/inventory/entryhashes verified. No further asset/copy polish allocated.
 Only final exactSHA CI result/operational save remains in this bounded preparation;
