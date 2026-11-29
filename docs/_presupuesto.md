@@ -1,5 +1,76 @@
 # ShiftRelay — Time and Scope Budget
 
+## Current stop allocation — November 29, 2026
+
+Hosted smoke execution spent at browser-disconnected preflight,0Auth/capture.
+No automatic retry; report "permit not consumed" rejected. Newly created10KB
+orchestration is outside reviewed runner approval and must not execute without
+review. End helper expansion/runtime. Record bounded stop once, inspect combined
+durable docs, preserve checkpoint as appropriate. Reader third-run and AI human
+consent/user browser connection are real decision boundaries, not waived by urgency.
+
+## Urgent release rebaseline — November 29, 2026
+
+User asks for autonomous working-app/main readiness while away and says deadline
+is today. Drop optional work. Allocate one safety-gated local reader-carrier run,
+one minimal offline hosted-smoke classifier/selfcheck and exact written merge
+prerequisite reconciliation in parallel. Then one combined substantive checkpoint/
+full-verifier/review/CI cycle if ready, not repeated status-only certification.
+Merge approval is conditional on gates, not waiver. No fresh AI-call/human-consent,
+paid-resource, legal/publication/submission or retry allocation inferred.
+Planner confirms actual token/reader/metadata/hosted-smoke blockers remain;
+conditional merge approval cannot close them. Reserve no speculative SCOPE clearing
+or metadata backfill. Await the two concrete implementer results; no repeated planning.
+Reader execution consumed at prep: exit1, no NVDA/carriers observed. Do not replenish
+runtime automatically. Allocate one source-only offline diagnosis of the concrete
+setup stop, then a supported reviewed correction decision; no blind retry or app fix.
+Smoke offline58/58 independently reproduced. Allocate one bounded safety review and
+blocker-only correction if needed; stop search/tooling expansion. No live smoke
+budget before safety/coverage review, no AI call or duplicate asset-probe loop.
+Reader diagnosis found an impossible share-confirmation copy guard. Allocate
+minimal outside-root harness correction + real offline RED/GREEN/freeze/discovery,
+then review before one possible supported replacement. Historical prep cause
+remains unattributed; no production fix or third-attempt budget granted.
+Smoke review accepts source but rejects3 impossible plan steps. Allocate docs-only
+erratum + same-reviewer confirmation, no classifier-source expansion, new tooling
+or live run before GO. Silence/unknown must not become a lowered evidence floor.
+Reader r2 offline18/18/freeze28 mismatch0 independently reproduced. Reserve one
+bounded engineering review; only GO can justify one replacement runtime. No
+production changes, repeated original failure test or uncontrolled retry budget.
+Smoke final blocker-only source cut authorized: replace permissive framing fallback
+with exact whole-document parser plus adversarial fixtures and safe transport
+boundary. No live capture until independently verified and re-reviewed; no additional
+framework/search/features. Previous docs-only fixes stay closed.
+Reader r2 independent GO/no blockers: master allocates ONE second/final supported
+replacement runtime after immediate freeze check. No third run, restart or blind
+retry budget; stop and report actual carriers/cleanup if incomplete.
+Strict parser reported97/97, but executable transport missing. Allocate minimum
+synthetic-child transport safety proof before combined review; no browser-first
+testing, live capture, tooling framework or raw-stderr persistence budget.
+Reader second/final run consumed: held_read_not_armed before NVDA,0carriers.
+End runtime allocation; record results once in verification/PUBLISH. A third
+attempt requires user decision, not deadline-driven retry or quality waiver.
+Smoke executable transport now shipped, master independently140/140 offline passed.
+Reserve final bounded parser/runner safety re-review, then ONE read-only old-deploy
+smoke only if GO. No more helper expansion or retry on live capability failure.
+Final smoke GO and master hash3/3 verified: allocate ONE existing-deployment
+read-only Auth smoke, preflight+fresh identity first, no retries/task writes/AI.
+Typed stop consumes budget. Reader remains stopped, third requires user decision.
+
+## Active resume allocation — November 29, 2026, HEAD 9e36f97
+
+Retain completed gates, deadline and free-tier-only limits. Allocate one bounded
+read-only served-identity verification (entry plus at most five fully pinned public
+assets, no retries) and offline retained preflight/recovery integrity checks.
+Receive and inspect evidence before deciding further execution. No feature work,
+repeated completed QA, status-only full verifier, AI/Auth call, merge or deployment
+budget granted. Historical d3316d5 evidence is not current-HEAD certification.
+Actual labor remains unmeasured; final Gates C/D stay open.
+Bounded identity task consumed: six GETs, all matched, no retries. Offline checks
+reported green; master verified three report/probe hashes. End identity checking;
+no live-token or reader execution budget replenished. Next requires scoped permission,
+not another asset probe or full-suite run for these notes.
+
 ## Resume allocation — November 29, 2026
 
 User requested continuation after localWIP522f789. Reviewedwork is already on

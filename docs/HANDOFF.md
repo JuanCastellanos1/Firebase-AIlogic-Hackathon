@@ -1,5 +1,238 @@
 # ShiftRelay — closure handoff (November 19, 2026)
 
+## Current stop — November 29, 2026, user-action boundaries
+
+**Not ready / not merged.** User approved main merge conditional on gates, not a
+quality waiver. Current app source remains reviewed47e941c; served assets remain
+old00c2b2e (fresh6GET hashes matched19:40:05Z). Final C/D remain OPEN.
+
+- Reader: two local attempts consumed,0NVDA/0carriers; final r2 stopped at
+  held_read_not_armed. Three required carriers stay unmeasured. Third runtime
+  requires USER decision, supported readiness correction and review.
+- Hosted smoke: ONE execution consumed at environment_no_browser beforeAuth.
+  Relay running but extension disconnected,0browsers,0tab/Auth/capture/credentials.
+  No automatic retry; user must open/pair the correct browser, then master decides
+  fresh bounded permission. Agent's original "permit not consumed" was rejected.
+- Safe parser/capture runner passed master140/140+independent review. Newly added
+  `shiftrelay-auth-console-smoke-20261129-r1/run-smoke.mjs` orchestration (10KB)
+  is NOT covered by that review and must not be auto-run; creation exceeded the
+  no-helper-expansion assignment. It needs source/test review before live use.
+- Live token predicate still historicalfalse/wireunknown; fresh single-call permit
+  and actual human packet consent remain necessary. No AI request made this session.
+- No push, merge, deployment, publication, terms acceptance or submission performed.
+  Phone exact-browser metadata/runtime records and required mode evidence remain open.
+
+Exact next step: receive the pending smoke docs/report corrections from
+`ses_dd749eb02ffe1rtAJnoqXNtuc0`, inspect actual additive diff, then preserve one
+bounded documentation checkpoint if authorized/permitted. Do not start another
+browser/reader/AI attempt. On user return explain these blockers rather than
+presenting the candidate as ready. Existing approved demo/hand-in package retained.
+
+Smoke corrections received; master read verification§38 and inspected combined
+reader/PUBLISH diff. Corrected consumed execution and unreviewed orchestration are
+durably recorded; no executable changes in repo. Preserve exactly5 owned docs in
+one local documentation checkpoint, then ONE full verifier on its clean SHA; stop
+on failure, no retry. No push/main merge/deploy assigned by this checkpoint.
+Resolve actual checkpoint SHA/result from Git/evidence, not this precommit note.
+
+## Urgent autonomous delivery request — November 29, 2026
+
+User is leaving the PC and requests a working app on main, hackathon-ready on return,
+stating today is the deadline. Prioritize required release work, no optional polish.
+Treat this as explicit merge approval CONDITIONAL on required review/evidence/CI;
+not a gate waiver, legal acceptance, upload or hackathon-submission approval.
+Master never pushes; any approved push remains delegated.
+No AI request is assigned: fresh single-call permission and human packet consent
+remain unresolved, and the absent user's consent cannot be supplied by an agent.
+
+Active, non-overlapping assignments:
+- Reader implementer `ses_dd74a8835ffeyyNtPejGd8xalZ`: inspect retained prepared
+  carrier safety/freeze and at most ONE consolidated local safe-wrapper execution
+  for three missing capabilities, synthetic data/actual NVDA only; stop on failure.
+  No retry, cloud/Auth/AI, install, raw capture output or repo edits.
+- Planner `ses_dd74a6210ffeASbqbGxNypgzh4`: read-only exact written MERGE versus
+  submission prerequisite reconciliation; no invented tests or quality waiver.
+- Smoke implementer `ses_dd749eb02ffe1rtAJnoqXNtuc0`: OFFLINE minimal retained-helper
+  fail-closed console/CSP classifier plus fixture proof and served-identity hard gate.
+  No live Auth/browser/network execution before master inspection/review.
+
+Next: receive actual artifacts/results, inspect and route only blockers. Record
+bounded reader findings and review smoke safety before any runtime decision.
+Then combine substantive records into one clean checkpoint/full verifier/review
+and delegated exact-SHA CI when justified. Stop rather than merge if actual
+required gates remain unmet. Current three dirty docs are master-authored.
+
+Planner returned NO MERGE / FINAL RELEASE YET: token equality is a written
+contract requirement (INTERFACES:444), not optional metadata. Remaining required
+reader/focus capabilities, device/runtime metadata and safe authenticated hosted
+console/CSP/banner evidence are not closed. Historical machine fields must not be
+backfilled from today's machine. Submission/legal/publication/judging-window
+actions are separate from merge; do not make them circular pre-merge conditions.
+Current verifier SCOPE still blocks eligibility; any stage-accurate reconciliation
+requires actual evidence, regression tests and independent review, no formula
+change or silent list clearing. Existing sealed-artifact/recovery evidence stands.
+The two implementers remain assigned; receive their event-driven results next.
+
+Reader result received and sanitized execution report inspected: ONE safe-wrapper
+run 19:11:47–19:13:01Z exited 1, typed app_not_ready/prep, before NVDA (0 launches,
+0 attempted/observed carriers). All three carriers remain unmeasured. Preflight
+18/18 and freeze 0 drift did not establish runtime readiness; no retry assigned.
+Capture audit reports no unexpected artifacts/error-context retained and cleanup
+zero owned processes/ports. No cause inferred from the routing hypothesis.
+Artifact: `Temp/opencode/shiftrelay-reader-carriers-20261129-r1-execution/report.json`.
+Debugger `ses_dd743dc84ffeC8E38HNhkjYIUF` now owns source-only offline prep-stop
+diagnosis and minimum correction/attribution proposal, NO runtime or patch.
+Smoke implementer remains active. Receive both reports before further decisions.
+
+Smoke classifier r1 received under
+`Temp/opencode/shiftrelay-console-classifier-20261129-r1/`; master independently
+ran selfcheck.mjs: 58/58 exit0. This is offline fixture proof only, not execution
+approval. Reviewer `ses_dd742f0c4ffen4b02HiUDpdEOA` assesses raw-data escape,
+coverage/liveness/overflow and identity-gate correctness before any live smoke.
+Existing safe patterns were network-only, not a ready console helper. Implementer
+is finalizing the report and stopping its owned broad search; no further expansion.
+Ordinary approved synthetic Auth smoke does not require AI packet consent; an AI
+send does. Identity record integrity is not freshness or current-source deployment.
+
+Reader offline diagnosis returned: harness clicks Share handover then waits
+`published task` copy emitted only by Check server; share emits `open task`.
+This is a certain harness blocker, NOT attribution of the historical prep stop
+(generic catch could mask an earlier failure). Source report:
+`Temp/opencode/shiftrelay-reader-carriers-20261129-r1-diagnosis/`.
+Same reader implementer now owns OFFLINE r2 preserved-copy one-token correction,
+source-bound RED/GREEN asserts and minimal fixed-enum prep attribution if needed,
+with frozen/syntax/discovery checks. NO replacement runtime assigned before review.
+Do not patch production app or weaken existing visibility waits.
+
+Smoke reviewer GO on frozen classifier source/offline proof, NO-GO live plan:
+deployed app has no promised mode-banner target or deterministic clean-boot log,
+and lastSeq has no safe emitted channel. Same implementer owns docs-only minimum
+erratum using real reviewed DOM counts, start+DOM liveness, explicit silent/unknown
+outcome and count/cap coverage limits. This must not relabel DOM workspace readiness
+as mode evidence or console silence as a full CSP pass. Same-reviewer confirmation
+required before runtime; no live Auth/AI/network assigned.
+
+Reader r2 received: preserved r1, one-token share copy correction plus fixed-enum
+prep/navigation/uncaught attribution and offline source-bound/fake-wait assertions.
+Master independently ran r2 offline-check.cjs: exit0,18/18,failures[],28 frozen
+targets, mismatch0; harness300b5212…, freeze1dd80018…, appaa5ba607… unchanged.
+`repoClean=true` is the harness's scoped check, not literal Git cleanliness;
+three master operational docs remain dirty.
+Reviewer `ses_dd73a5090ffe5SCSZbHSeAEOx2` owns bounded correction/safety GO/NO-GO
+before ONE possible replacement runtime. No replacement assigned yet.
+Artifact: `Temp/opencode/shiftrelay-reader-carriers-20261129-r2-offline/`.
+
+Smoke docs re-review closed3 prior blockers but found actual framing enforcement
+missing: bracket-slice fallback can return clean on forbidden surrounding text.
+Master did NOT adopt the proposed delimiter-count PowerShell pre-gate as a grammar
+proof. Same implementer now explicitly owns minimal strict-parser source+regression
+cut: exact one tab-prefix + entire remaining JSON array, no fallback/trailing
+material, fixed sanitized errors; executable memory-only transport must suppress
+raw CLI stderr and stop on nonzero exit. Offline RED/GREEN and same-reviewer safety
+confirmation before live Auth. Preserve liveness/silence/count/mode evidence limits.
+
+Reader reviewer GO/no blockers for ONE r2 corrected run. Master separately
+authorized the second/final runtime to same implementer, with immediate offline
+freeze check, exact safe wrapper, capture prevention, unique r2 record, no retry,
+owned graceful cleanup. If setup/runtime fails, stop; no third run or speculative
+repair. Six nonblocking notes are report provenance/encoding/freeze limitations
+and inherited NVDA-viewer-missing cleanup risk; preserve honest outcome and report
+cleanup incomplete if owned graceful quit is unavailable, never broad-kill.
+Reader execution active: receive sanitized final outcome next, don't poll.
+
+Smoke strict parser r3 received: 97/97 agent-reported after real58/97 RED,
+whole prefixed JSON parsing, no bracket fallback. Not yet re-reviewed/master-replayed.
+Transport was still a prose-only spawn/stderr contract; master requires actual
+minimum runner proof using synthetic child processes (feasible offline), not live
+capture as its first test. Same implementer owns memory-only bounded capture with
+suppressed stderr and fixed exits, tests for failure/timeout/overflow/secret-shaped
+stderr; no live CLI/Auth/network assigned. Record honest in-place artifact revision
+lineage; earlier source hashes alone are not retained baseline files.
+
+Reader final replacement returned and master inspected report.json: exit1 at
+held_read_not_armed/prep,19:30:52–19:31:23Z,0 reader/carriers. Cloud and queue
+preparation flags true; workspace hold not armed. Source-order explanation is a
+bounded harness-readiness issue, not app defect or historical-r1 attribution.
+Capture audit clean in report,0 owned processes/ports after cleanup,freeze0.
+Artifact: `Temp/opencode/shiftrelay-reader-carriers-20261129-r2-execution/`.
+STOP reader runtime: two attempts spent; a third requires USER decision, no
+automatic repair/retry. Same implementer records only bounded results in
+verification.md/PUBLISH.md; no SCOPE/threshold/code changes assigned.
+
+Durable reader record received and master actual-diff inspected:
+verification§37 + PUBLISH§13,143 additive lines after precision corrections
+(runner metadata schema not asserted; no app defect established, not absence proved).
+Master diff check before final wording corrections exited0; implementer final
+diff check also0. No completed successes reopened, no SCOPE/contract change.
+Current five dirty paths are exactly HANDOFF/_project/_presupuesto/PUBLISH/
+verification. Reader implementer idle, no third runtime. Await smoke transport
+offline proof, then review and decide one substantive combined checkpoint;
+no full-suite run solely to certify ongoing status notes.
+
+Smoke runner r4 received: strict-parser+capture-console.mjs subprocess transport
+implemented with fixed CLI/validated tab, memory-only stdout, suppressed stderr,
+timeout/buffer bounds and sanitized fixed failures. Master independently replayed
+140/140 offline checks exit0 (synthetic children only). No live CLI/Auth/network.
+Same reviewer now checks actual parser+runner together before one possible bounded
+old-deployment smoke; no live action assigned before GO. Earlier r2/r3 artifact
+source files were edited in place, baseline hashes only retained; no false claim
+of preserved predecessor file copies. Repository still5 owned dirty docs.
+
+Smoke final reviewer GO/no blockers; master140/140 replay already done and
+independent parser/runner/selfcheck hash comparison3/3 matched. Master authorized
+ONE read-only old-deployment Auth smoke to same implementer: local CLI capability
+and safety preflight BEFORE Auth; one fresh6GET identity; own tab console start
+before navigation; existing secure stdin synthetic sign-in; reviewed DOM counts;
+one projected capture, stop/signout/close. No writes/AI/network dump/debug flag.
+Any capability/safety/setup failure consumes execution, no retry or argv repair.
+Mode requirement remains unmet; silent console is unknown, not full CSP pass.
+Receive sanitized result next; no polling, no final/current-source gate claim.
+
+## Active resume — November 29, 2026, from closure commit 9e36f97
+
+- User explicitly requested resume. Initial tree clean; branch `feat/hackathon-ideation`,
+  HEAD `9e36f97`, origin feature `d3316d5` after successful fetch (1 ahead, 0 behind).
+  Default branch remains `main`. The intervening commit changes operational docs only.
+- Phase 8 retained; Gates 0/A/B are not reopened, final C/D remain open.
+  Required framing/build/delivery artifacts exist. Python 3.15.2, Node 24.14.0,
+  npm 11.9.0, Git 2.55.0 and OpenCode 2.3.0 checked; three MCP servers connected.
+- Evidence and review.sha match historical `d3316d5`, finished 15:33:32Z,
+  ok/clean/stable, gate_c_eligible=false. They do NOT certify current HEAD or these
+  subsequent notes. No full verifier repeated solely for operational documentation.
+- Hygiene dry run listed dist, node_modules, emulator log and Python caches; nothing
+  deleted or raw logs opened. `git diff --check` exited 0 before these notes.
+- Implementer `ses_dd74e44feffe46a4v9zz7WXDjw` owns one read-only served-identity
+  check: retained full approved pins, offline recovery integrity and token/reader
+  selfchecks, then at most one public entry GET plus five pinned same-origin GETs.
+  No retries, Auth, browser, private configuration, AI, task writes or cloud mutation.
+  Sanitized new report lives outside the repository under approved Temp/opencode.
+- **Exact next step:** receive that agent's REPORT/JSON, inspect actual pin provenance,
+  counts and matches (or typed stop). Do not poll or duplicate its work. Only after
+  approved served identity and reviewed safety may a fresh single-call permit and
+  human packet consent be requested; neither is granted by this resume.
+- Result received and identity.json inspected: six public GETs returned 200 and matched
+  retained full pins (entry plus five assets); deployed provenance is `00c2b2e`,
+  NOT current reviewed app source `47e941c`. Offline recovery inventory/hash check
+  5/5, token selfcheck 34/34 and reader selfcheck 18/18 exit 0 reported. Master
+  independently checked REPORT/probe/probe-result hashes, 3/3 matched identity.json.
+  Artifact: `Temp/opencode/shiftrelay-resume-identity-20261129-r1/`.
+- Next action now needs a fresh bounded live-token permit plus human consent; no call
+  assigned. Prepared reader execution is also not assigned by these offline checks.
+  Agent's `repoClean=true` is an earlier selfcheck snapshot, not current-tree status:
+  exactly three operational docs are dirty, authored by master in this session
+  (not an unknown external session). Current diff check exit 0, CRLF warnings only.
+- Reader carriers remain prepared, not executed. Exact phone browser version and
+  hosted safe console/CSP/banner smoke remain unresolved. No merge/release claim.
+- Suggested skills: `verification-before-completion`, `handoff`; use
+  `git-workflow-and-versioning` before any later checkpoint action.
+
+```powershell
+git status --short
+git log -3 --oneline
+git rev-list --left-right --count HEAD...origin/feat/hackathon-ideation
+# Receive and inspect the assigned sanitized report; no live AI call authorized.
+```
+
 ## SESSION CLOSED — November 29, 2026, orderly closure at explicit user confirmation
 
 One local WIP documentation commit preserves the final operational records. No push, merge,

@@ -900,6 +900,37 @@ remain done. Still open, narrower than before: denied-accept and thrown-network 
 their focus forms, other uncaptured status announcements, and the partial physical-phone browser
 version. No submission, gate, eligibility or release conclusion follows.
 
+**Dated evidence note — November 29, 2026 (two reader-carrier attempts, zero readers, zero carriers).**
+The three remaining status/error announcements (queue refresh failure, workspace `error` phase, cloud
+`status-confirmed`) were targeted by a prepared local harness in two authorized executions; both
+stopped before any reader launch, so **no new announcement is measured** and those carriers stay
+unmeasured. App provenance was unchanged throughout: app sources combined `aa5ba607…` (the reviewed
+`47e941c` app bytes) at docs HEAD `9e36f97`.
+
+- **r1** (`Temp/opencode/shiftrelay-reader-carriers-20261129-r1-execution/`) exited 1 at
+  `19:11:47Z–19:13:01Z`, `partial` / `app_not_ready` / `prep`, every prep flag false, 0 reader launches;
+  record `3b09bad38f6145a38574aee060bf099f662069bae6a4e49d0f85b3128928c593`. The offline diagnosis
+  (`…-r1-diagnosis/REPORT.md` `d030dcde…`) established that its share confirmation waited for copy only
+  the separate `Check server` path emits, and that the historical stop is not exactly attributable.
+- **r2** (one-token `open task` copy correction plus fixed prep-step attribution and two source-binding
+  offline assertions; harness `300b5212…`, checker `b74a07fc…`, freeze `1dd80018…`, 28 targets) passed
+  offline 18/18 with freeze mismatch 0, RED proving the unchanged r1 failed the new binding, and
+  reviewer `ses_dd73a5090ffe5SCSZbHSeAEOx2` GO with master replay 18/18/0 — engineering preflight only,
+  not an accessibility pass. The final execution exited 1 at `19:30:52Z–19:31:23Z`,
+  `held_read_not_armed` / `prep`, 0 reader launches, record
+  `0b16286caeb84015e14b4ac8b105e02dc1c56569b0b697c5086e998016783fd9`; cloud and queue preparation had
+  succeeded. That stop is a bounded harness ordering precondition (the wrapped read is checked before
+  the app's post-membership read) and does not establish a production defect; step attribution is not
+  universal.
+
+Capture prevention and cleanup held in both runs (no trace/screenshot/video, error context not retained
+or opened, NVDA never launched, emulators and dev server stopped, ports 0, repository unchanged);
+`docs/verification.md` §37 records the full artifact table and limits. Both attempts are spent: a third
+execution needs an explicit user decision, and the identified follow-up (a source-grounded bounded
+readiness wait before the held-read precondition) is not executed. The `§27` reader states, `§33`
+stale-accept state, physical-Android touch, 200% zoom and contrast records stand; AC12/Q4, WCAG and
+every gate are unmoved.
+
 ## 14. Open items before submission
 
 Status as of November 20, 2026 (earlier wording kept where still true):
@@ -963,6 +994,18 @@ Status as of November 20, 2026 (earlier wording kept where still true):
    requirement is added by this update.
 7. Remove `firestore-debug.log`; confirm clean tree (`git clean -ndx`) before staging. Still applies to
    any future stage; the November 20, 2026 stage itself was sealed and verified.
+
+8. **Hosted authenticated console/CSP smoke - still unrun (November 29, 2026).** The one authorized
+   preflight for the old deployment `00c2b2e` stopped before Auth: fresh served-asset pins matched 6/6
+   at `2026-11-29T19:40:05Z` (`allStatus200`, `allMatched`, 5/5 pins, deployed `00c2b2e`, app source
+   of record `47e941c`, distinct), but no browser was connected to the relay (extension disconnected,
+   0 browsers, pairing required), so there was no tab, capture, navigation, sign-in or read. The
+   execution is **consumed before Auth** and is not replenished by those absent steps; no retry
+   applies. Record: `docs/verification.md` section 38. Still open: authenticated console/CSP
+   behaviour, the runtime-mode banner, and the fact that the served deployment is `00c2b2e`, not the
+   reviewed app source `47e941c`. The run-local orchestration helper used for that preflight is
+   unreviewed and never executed end to end; it is not an approved command and is not auto-runnable
+   on resume. Next user action: open/pair the correct browser; a fresh runtime decision is required.
 
 ## 15. Sources
 

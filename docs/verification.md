@@ -4732,3 +4732,151 @@ Limits: the match depends on the pinned non-ANSI `list` footer shape; an ANSI-pr
 footer falls back to the declaration line. Only the first known failure section and its first
 same-spec footer are read. The historical failed assertion line and any queue/focus/app cause remain
 unidentified.
+
+## 37. Three-carrier reader attempts: two local executions, zero readers, zero carriers (November 29, 2026)
+
+Scope: durable record of two authorized local synthetic executions of the prepared three-carrier
+reader harness for the still-unmeasured announcements — Handover queue refresh failure, workspace
+`error` phase and cloud `status-confirmed` — using the preserved portable NVDA Speech Viewer text
+channel and the safe emulator wrapper. Both stopped before any reader launch, so **no new announcement
+is measured**. Docs only: no source, app test, harness, `SCOPE`, `CONSTRAINTS`, check or threshold
+change; no gate movement. The four `§27` success states, the `§33` stale-accept error state and the
+physical-touch, 200% zoom and contrast records are unchanged and not reopened.
+
+App provenance unchanged in both attempts: HEAD `9e36f97` (operational-documents commit) with app
+sources combined `aa5ba60702798739f23c120a9b7c31b0c5221ad87f92f1a0e4bf29876c76ef4a`, i.e. the same app
+bytes as the reviewed `47e941c` content.
+
+### 37.1 r1: consumed execution, stop in cloud preparation
+
+| Item | Value |
+|---|---|
+| Window / exit | `19:11:47Z`–`19:13:01Z`, exit **1**, `1 failed (32.2s)` |
+| Record | `partial` / `app_not_ready` / `prep`; all prep flags false |
+| Reader / carriers | **0 launches**, `states={}` |
+| Offline preflight | 18/18 self-checks, freeze mismatch **0/0**, 27 frozen targets, wrapper shape clean, repo sources unmodified |
+| Identity | harness `3589352897bd85434d1dbd87183080698ae11812a379d1da74affe0280c53684`, config `82978e4908df4c9c04b8a600af5ceee7fb932005790689ce58e0d6ad05604a1c`, freeze `ea0a63c5131506b0a77c8416aecae9376949a8475b757fd49521dc34b38f0e20` |
+
+Offline diagnosis (`…-r1-diagnosis/REPORT.md` `d030dcde…`, `diagnosis.json` `336c9e2b…`) established one
+unsatisfiable guard: the harness pressed `Share handover` but waited for the `Server confirmed … published
+task` copy that only the separate `Check server` path emits, while `share()` emits `… open task`. That
+guard can never pass. Whether the executed run actually reached it, or stopped at an earlier bounded
+wait or an uncaught error, is **not attributable** from the sanitized record (`stop()` labelled all of
+them `app_not_ready`/`prep`), and is not claimed.
+
+### 37.2 r2: offline correction and its real RED/GREEN
+
+The r2 copy changed one copy token in the share wait (`published task` → `open task`, 20 s
+`state:"visible"` and the two-card flow unchanged) and added fixed-enum prep-step attribution
+(`prep-email`, `prep-ready`, `prep-review-panel`, `prep-share-confirmed`, plus typed navigation and
+uncaught labels) with no framework and no raw text. Two source-binding offline assertions bind the
+harness wait to the app's committed `share()` branch, plus three fake-locator checks for the wait
+helper.
+
+- **RED** — the r2 checker run against the unchanged r1 harness: exit 1, failures
+  `harness:shareWaitsShareCopy` and `harness:waitHelper`, everything else green (18/18, freeze 0).
+- **GREEN** — r2: exit 0, 0 failures, 18/18, freeze mismatch 0, 28 frozen targets.
+- Reviewer `ses_dd73a5090ffe5SCSZbHSeAEOx2` returned GO with no blockers; master independently replayed
+  18/18 and freeze 0. This is **engineering preflight only**, not an accessibility or gate result.
+- Identity: harness `300b521287774a28c45a5e5f682246161969a4905c9396a0c68796a1376f4666`, checker
+  `b74a07fcbac6223b797fd99c70826891d7cf9338ff220720d77d9028fc567acb`, config unchanged, freeze
+  (28 targets) `1dd80018428fe8081302b6fecb7ffec1afb4eff8ce0d095f3a34e7bab817cccb`.
+
+### 37.3 r2: final replacement execution, stop at the held-read precondition
+
+| Item | Value |
+|---|---|
+| Window / exit | `19:30:52Z`–`19:31:23Z`, exit **1**, `1 failed (14.6s)`; attempts/retries/restarts 1/0/0 |
+| Record | `partial` / **`held_read_not_armed`** / `prep`; `prepReadyAt` and `readerLaunchedAt` `none` |
+| Prep facts | cloud publish, cloud incoming sign-in, source selection, local preview and mock suggestion ready all **true**; `queueReady` **true**; `workspaceHeldBeforeReader` **false** |
+| Reader / carriers | **0 launches**, `states={}`, no speech, no nonce, no DOM focus |
+| Frozen identity | mismatch **0 before / 0 after**, 28 targets, HEAD `9e36f97`, sources `aa5ba607…` |
+
+The stop is inside `prepareWorkspaceContext`: the harness requires the wrapped `readTasks` to have been
+called once before the reader exists, and reads that control immediately after the sign-in loading text
+appears. The app calls `readTasks` only after `readMembership` resolves (`src/App.tsx:178-190`). No 20 s
+expiry occurred (whole test 14.6 s) and the wrapper was served/appended twice (queue and workspace). That
+source-order explanation is **bounded to this record**: it is a harness ordering precondition, not a
+production defect, and it does not measure ordering beyond the retained fields. Step attribution is also
+not universal — later prep waits (packet render, in-page shaping, suggestions heading, mock-received
+count) can still emit a generic `app_not_ready`/`prep` after the flags are set.
+
+Side observation: per-context browser request routing, a previously open hypothesis, did **not** prevent
+the app from becoming ready; cloud and queue preparation completed under it.
+
+### 37.4 Capture prevention, cleanup and artifacts
+
+Both runs: `PLAYWRIGHT_NO_COPY_PROMPT=1` gate found (`playwright/lib/index.js:663`), trace/screenshot/
+video off, `preserveOutput:"never"`, one worker, zero retries; audit `auditRan=true`,
+`evidenceFilesBeforeWrite=0`, `unexpectedArtifacts=0`, `pwOutputFiles=0`. Playwright printed an error
+context path; the file was **not retained on disk** and was never opened; only `.last-run.json`
+(96 B runner metadata) and the fixed-enum record plus one fixed-format log line were persisted.
+
+Cleanup both runs: NVDA never launched (0 processes, graceful `-q` not needed), emulators and Vite dev
+server stopped by the wrapper, listeners 5173/8080/9099/4400/4500/9150 all 0, Chrome/Java/Node 0, repo
+tracked tree unchanged (three master-owned docs dirty), `firestore-debug.log` refreshed and left
+unread/undeleted, no files deleted, no unrelated process touched.
+
+| Artifact | SHA-256 |
+|---|---|
+| r1 `REPORT.md` | `8523aa8d508f29967aaaef15e9e50b372ecb2ab327092c2acdf9f132fa257120` |
+| r1 `report.json` | `56fb4923fe4a1839ebcd2d5f4d64e6dc188e0a11265a7a0729262bd6fd61ae9b` |
+| r1 `evidence/reader-carriers.json` | `3b09bad38f6145a38574aee060bf099f662069bae6a4e49d0f85b3128928c593` |
+| r1 `evidence/harness.log` | `9c467f5e2f1725fd92651c3b82ef2d1b86e5b9fd17801bf025929fce168f5721` |
+| r1 diagnosis `REPORT.md` / `diagnosis.json` | `d030dcde84ecde010e157eaaba6c10d2d5001b3fe65c56f34cd86d16d601402e` / `336c9e2b7fec5331afa5ba8b9af7ca110b1b81bb573482fffeb743b7cf3d2324` |
+| r2 offline `REPORT.md` / `correction.json` | `b42a534bb619fff696a66f4a8a1970902ea6934ce8fbfc724e530f2cadf301aa` / `7f152990f0b60950461818e80788f131fe80590aea53a3eea1e599f4fc22d2bc` |
+| r2 RED / GREEN outputs | `32131a6a19d194567be013d38bc8f4de8e3d80882a86deb7e5d1eb86ad1f98f6` / `052b096d99fd6fa7f23ac414d6e4deb7c139d2eff9205b063386230bd85ee789` |
+| r2 spec / checker patches | `bd45306fa4d91ba02276992edb176736f88ec25d1a45c6dc92a0ac8c331ed6cb` / `fa993d10562c5e109a320a4cbdc4a2ffb7727429b52c46bc56eded1b9ab84c40` |
+| r2 execution `REPORT.md` / `report.json` | `b2a0c0d3215ded7351fa06f2868b2599796e92d59f1680c004459a2a5210a2f9` / `658f9475cf9cfc8cebcc3f69b1c8746c099ee18c80d97c2b40391cdf982a699d` |
+| r2 `evidence/reader-carriers.json` / `harness.log` | `0b16286caeb84015e14b4ac8b105e02dc1c56569b0b697c5086e998016783fd9` / `9f41dc41c4647594a55e2f59b6a4772a760bc16b6b532d988af9e1b10f31c62b` |
+
+Roots (outside the repository): `Temp/opencode/shiftrelay-reader-carriers-20261129-r1/`,
+`…-r1-execution/`, `…-r1-diagnosis/`, `…-r2/`, `…-r2-offline/`, `…-r2-execution/`.
+
+### 37.5 What this does not establish
+
+- Zero reader output and zero carriers: the queue refresh failure, workspace `error` and cloud
+  `status-confirmed` announcements remain **unmeasured**, and no AC12/Q4, WCAG, gate, release or
+  eligibility conclusion follows from either attempt.
+- No app defect is established by these attempts, and no measured ordering proof beyond the retained
+  fields; no restored-control speech, nonce capture or DOM focus fact exists for these carriers.
+- Both authorized attempts are spent. A third execution needs an explicit user decision under the
+  two-attempt rule; the identified follow-up — a source-grounded bounded readiness wait before the
+  held-read precondition — is **not executed**, and no speculative repair or harness change is made
+  here.
+
+## 38. Hosted console/CSP smoke preflight - typed stop before Auth (November 29, 2026)
+
+- Authorization: ONE bounded read-only smoke against the old deployment `00c2b2e` under PLAN section 6.
+  The authorization states that a setup failure consumes the execution; it is recorded that way below.
+- Preflight passed: reviewed source hashes matched; offline selfcheck `140/140`, exit 0; the fixed CLI
+  is present (6493184 bytes, SHA-256 `6a7a837f...fdb13`); `browse console --help` confirms the
+  positional `<tab> <action>` form and `--limit`, so `--json` is not required and the reviewed argv
+  stands; the reviewed stdin credential route is present and was not executed.
+- Fresh served-asset identity: 6 same-origin GETs (1 entry + 5 pinned), no auth, no query, no
+  redirect, no retry, at `2026-11-29T19:40:05Z`. `allStatus200=true`, `allMatched=true`, 5/5 approved
+  pins unchanged, deployed provenance `00c2b2e`, app source of record `47e941c`, distinct. Gate
+  `ok=true`, `pins=5`, `matched=5`, `failed=[]`. The retained record was not reused as freshness.
+- Stop: the relay was running but the extension was disconnected (`connected=false`), 0 browsers
+  connected, protocol incompatible and reconnecting, pairing required, 0 agent tabs. No owned tab can
+  exist, so `console start`, navigation, sign-in and the single read were unreachable.
+- Effect: **execution consumed before Auth** - 0 tabs, 0 console captures, 0 navigations, 0 sign-ins,
+  0 reads, 0 credential access, 0 retries. The absence of those steps does not replenish the permit;
+  a further run needs a fresh master authorization after the user connects/pairs the correct browser.
+- Review status: `run-smoke.mjs` is a run-local orchestration helper, unreviewed by the reviewer and
+  never executed end to end (only its non-spawning `--preflight` path ran). The 140-check offline
+  approval covers `capture-console.mjs` and the classifier only; it does not cover this orchestration,
+  which is therefore not an approved exact future command and is not auto-runnable on resume.
+- Artifacts (outside the repository), sanitized:
+  `Temp/opencode/shiftrelay-auth-console-smoke-20261129-r1/` - `REPORT.md`
+  `0e74b7414a90610fd50445926bb41f5897379da9002efabf0912f0ed3a786d9b`, `smoke.json`
+  `5744f03393bb46945e8e139b141fc70cf791e6ae6aebe174d65b4e9f5d5f7003`, `identity-probe.json`
+  `0abea6949a80f3ceccfab9ea7f906b56d53a4fb0f53118b7b31d685a13e61b52`, `identity.json`
+  `1a087e8407ab505a2fbb09f769ef45b4695e436fbf592a2ca4ba4d1b7d4236b5`, `probe.mjs` copy
+  `28e8084445a7b4a5ea68d93dbfde5263c897ec6d0441f3d26a6726c3b7a14c5e` (reviewed probe source
+  `338b99eed0b7f3531477019ee419ff16c1b64c7f8fd191c416d8c797730b0303` unchanged),
+  `compose-fresh-identity.mjs` `06b5aaa5d06544beb054b59aded867ee818870c27475fe549bce1a1ed1f25276`,
+  `run-smoke.mjs` `3abb9597e447fd61642e9271ff76dee922ce0957e266498522fc9a0d97bf25b7`.
+- Still unmet: hosted authenticated console/CSP behaviour, the runtime-mode banner, and any served
+  identity for the current reviewed source `47e941c`. No gate, release or eligibility claim follows,
+  and the reader evidence in section 37 is unchanged.

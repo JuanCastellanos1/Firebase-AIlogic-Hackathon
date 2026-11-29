@@ -1,5 +1,48 @@
 # ShiftRelay — Project State
 
+## Current release stop — November 29, 2026
+
+No merge/release: reader two-attempt budget exhausted before any reader; required
+three carriers still unmeasured. Hosted smoke execution stopped beforeAuth because
+browser extension disconnected/0browsers; assigned no-retry execution consumed,
+no credentials/capture. User connection and fresh decision required. Safe140-test
+capture runner review does NOT cover newly created smoke orchestration script.
+Live token equality/human consent and device/runtime/mode evidence remain open.
+Served old00c2b2e pinned assets still match; this is not current47e941c validation.
+Main remains unchanged; no publication/legal/submission action was authorized.
+
+## Urgent delivery direction — November 29, 2026
+
+User requests autonomous completion while away, working app on main and
+hackathon-ready on return, describing today as the deadline. Prioritize release
+blockers immediately. Explicit main-merge approval is retained conditional on
+required gates/CI; no safety/quality waiver or submission/legal/publication approval.
+Original recorded cutoff remains below; latest urgency does not establish a new
+exact time. Local reader execution (one safe consolidated run), offline hosted-smoke
+classifier preparation and read-only merge-prerequisite reconciliation are active.
+See HANDOFF for exact owners. No AI request or substitute human consent assigned.
+Reader r1/r2 both stopped in preparation before NVDA; three required carriers remain
+unmeasured. Second/final r2 reached cloud/queue readiness then held_read_not_armed.
+No third execution without user decision; no accessibility/final-gate pass.
+
+## Active resume checkpoint — November 29, 2026
+
+User requested continuation from the current directory. Initial clean HEAD `9e36f97`
+is one operational-documentation commit ahead of fetched origin feature `d3316d5`;
+default branch main and existing scope/deadline/approvals remain unchanged.
+Phase 8 continues; Gates 0/A/B retained, final C/D open. Core phase artifacts and
+toolchain/MCP connections checked. Historical evidence/review.sha certify d3316d5,
+not HEAD or later operational notes. No status-only full verifier rerun.
+One bounded read-only served-asset identity verification is delegated, using retained
+approved full pins and at most six public same-origin GETs, plus offline retained
+preflight/recovery checks. See HANDOFF's newest section for owner and next step.
+No new AI/Auth/runtime permit, merge, deployment or publication is inferred.
+Received identity report: entry + five approved deployed assets matched (six GETs,
+all 200), provenance `00c2b2e`, not reviewed current `47e941c`. Recovery 5/5 and
+offline token 34/34 / reader 18/18 reported successful; master verified the three
+report/probe artifact hashes. This establishes a bounded served-identity prerequisite,
+not token equality, current-source deployment, application behavior or final gates.
+
 ## Resume — November 29, 2026
 
 **Requirements verification clarification:** an executed destructive recovery
