@@ -550,3 +550,30 @@ recovery or bypass was attempted.
 Verification: `py -3 -m unittest tests.test_verificar -v` went RED on exactly the five new tests
 (`FAILED (failures=4, errors=1)`), then GREEN `Ran 25 tests ... OK`; `--self-test` OK and
 `git diff --check` exit 0. No full verifier run, commit or push in this cut.
+
+## Dated addition - CI E2E failure location projection (November 29, 2026)
+
+Diagnostic-only projection for the next CI run. The master annotation reports `e2e-tests` exit 1
+for the `aa190d2` PR; the failing test and cause remain unknown and are not inferred here.
+
+- `scripts/verificar.py` - `e2e_failure_annotation()` reads the E2E output that `build_evidence`
+  already captured. Only when `GITHUB_ACTIONS == "true"`, the check is `e2e-tests` and its exit is
+  nonzero, it emits one GitHub `::error file=...,line=...` annotation from the first strict
+  Playwright `list` failure header. The file must be one of the fixed 9 `e2e/*.spec.ts` names; the
+  line and column must be positive bounded integers; the header must be followed by the reporter's
+  blank line. Only `file` and `line` plus the fixed title/message leave the process: test title,
+  error, stack, body, sentinel and raw trace are never copied. Unknown, traversal, malformed or
+  newline-injected headers emit no location annotation; the existing fixed check annotation is
+  unchanged.
+- No report field or schema changed. The check record keeps only `name`, `command`, `exit`,
+  `duration_ms`, `stdout_sha256`; the 16 commands, timeouts, order, exit/gate/scope formulas and
+  scanner behavior are unchanged. No workflow change was needed.
+- `tests/test_verificar.py` - seven tests: known header projection (both separators), unknown/
+  traversal/malformed/newline/credential-shaped exclusion, CI/failure gating, build-evidence
+  annotation plus unchanged report schema, normal output outside CI, 9-file allowlist drift, and
+  unchanged existing check annotation.
+- `docs/verification.md` §35 - actual RED/GREEN and limits.
+
+Verification: `py -3 -m unittest tests.test_verificar -v` went RED on the new projection cases
+(`Ran 32 tests ... FAILED (failures=1, errors=16)`) and GREEN `Ran 32 tests ... OK`;
+`--self-test` OK and `git diff --check` exit 0. No full verifier, CI rerun, commit or push.

@@ -4638,3 +4638,45 @@ implementation deliberately omits the job log and report body. The workflow step
 and cannot make a failed verifier pass. No check, timeout, order, gate formula, threshold or scope
 item was changed. Exact failed-check attribution becomes available on the next CI run; this
 record is not evidence about why any earlier run failed.
+
+## 35. CI E2E failure location projection (November 29, 2026)
+
+Scope: diagnostic projection only. The master annotation reports `e2e-tests` exit 1 for the
+`aa190d2` PR; the exact failing test and cause are unknown. No local E2E rerun, CI rerun, product
+change, retry, browser, cloud, AI, install, GitHub API or artifact read was performed, and no
+historical cause is inferred.
+
+`node_modules/playwright/lib/runner/index.js` (`formatFailure` -> `formatTestHeader`) shows the
+pinned `list` failure header as two spaces, the failure index, `file:line:column`, then ` › `.
+`build_evidence` already holds the captured E2E output. `e2e_failure_annotation()` reads the first
+such header only when `GITHUB_ACTIONS == "true"`, `name == "e2e-tests"` and `exit != 0`. It accepts
+only the fixed 9 `e2e/*.spec.ts` names and positive bounded line/column integers, requires the
+reporter's blank line after the header, normalizes the separator, and emits only `file` and `line`
+plus the fixed title/message. Unknown, traversal, malformed or newline-injected headers produce no
+location annotation; the existing check annotation still emits. The report check record is
+unchanged.
+
+RED (new tests first):
+
+    py -3 -m unittest tests.test_verificar -v
+    ...
+    Ran 32 tests in 11.462s
+    FAILED (failures=1, errors=16)
+
+GREEN:
+
+    Ran 32 tests in 11.458s
+    OK
+
+The one GREEN correction was a test-fixture issue: the "no delimiter" case still appended
+` › title`, so it was a valid header; the test now checks that raw header separately.
+
+Projected annotation from the unit fixture:
+
+    ::error file=e2e/focus-regression.spec.ts,line=69,title=verifier e2e failure::e2e-tests failed at e2e/focus-regression.spec.ts:69
+
+Limit: the projection depends on the pinned `list` header shape. A changed reporter format, a
+project prefix, ANSI prefix or a non-blank line after the header yields no location annotation
+(safe fallback); the existing fixed check annotation remains. Only the first header is attributed,
+so multiple failing specs still produce one location annotation. The PR failure cause remains
+unknown.

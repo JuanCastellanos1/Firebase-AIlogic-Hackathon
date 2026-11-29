@@ -9,6 +9,19 @@ credentialworkarounds or blindrerun. Unknown69CIcause staysunknown until evidenc
 Master inspected diagnosticdiff and independentlypassed25tests/selftest/diffcheck.
 Allocate one seven-path commit/onefullverifier plus focused cumulative review,
 then exactSHA CI. No changes to16checkcommands/timeouts/thresholds/gateformula.
+aa190d2 full16/16 clean/stable and focusedreviewapproved, zero blockers.
+Allocate delegatednormalpush/exactSHA CI then actualfailureattribution ifneeded;
+defer nonblocking diagnosticmalformedreport hardening, no cosmeticfixloop.
+aa190d2 pushpassed/PRfailed. Master safepublicannotation proves E2E exit1;
+agentprojectionzero-match wasincorrect. Allocate one minimal knownspecfile/line
+diagnostic + tests, not guessedfocusrepair or broad CI retry. No rawlogs/ghroute.
+Source-grounded Playwright failureheader permits knownfile+boundedline projection.
+Keep strict evidencecheckschema unchanged: emit directly duringfailedE2E check
+in GitHubActions only, no extra recordfields/newreporter/dependency. NextCI
+attribution budget is diagnostic change, not retry-until-green/productrepair.
+Master inspected minimalprojection and independentlypassed32tests/selftest.
+Allocate one seven-path checkpoint/fullverify/focusedreview and exactSHA CI;
+preserve schema/gates, stopunexpectedfailure instead of rerun.
 
 Hand-inV2 packaged and independently checked: approvedmediaunchanged, pinnedscan0,
 ZIPCRC/inventory/entryhashes verified. No further asset/copy polish allocated.

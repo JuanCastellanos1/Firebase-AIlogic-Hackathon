@@ -33,6 +33,42 @@ keeps the full-verifier step's failure unchanged. Master independently ran
 diagnostic commit/full verifier, then independent cumulative69ed923..newSHA
 review before normaldelegatedpush. No inference of69 CIcause yet.
 
+Safe diagnostic checkpoint `aa190d24e8467f8530d7cc13fd953fce3b31d8b1`
+now has master-validated16/16 clean/stable evidence finished14:18:11Z and
+independent reviewer `ses_dd8530279ffeR2XPbVb4k16adr` APPROVED, no blockers.
+GitHub-sync `ses_dd9a4fc8bffeYnWZq4197dlI93` owns exact-SHA normalpush/CI
+and draftPR update; no gh/artifact credential route assigned. It includes local
+operational WIP522f789 in reviewed history. Receive remote/run IDs, then one
+later event-driven conclusion read. On failure read only safe new check
+annotations to identify the inner check before source diagnosis; no blind rerun.
+Nonblocking diagnostic shape caveats grouped in DEBT; no finalC/D claim.
+
+aa190d2 pushed/remoteverified; pushCI46272722744 SUCCESS14:30:15Z, PRCI
+46272729854 FAILURE14:30:03Z. Master independently read public checkannotations:
+fixed annotation identifies **e2e-tests exit1**. Separate annotationstep succeeded.
+GitHub-sync's earlier zero-match title projection was incorrect; master direct
+JSON parsing found the exact expected title/message. Same agent corrects PR.
+Exact test and cause remain unknown; no "flaky" inference.
+Debugger `ses_dd845b033ffeshO1rXyRMKA4J1` now source-only scopes minimum safe
+known-specfile/numeric-line attribution from failed E2E output, without raw logs,
+trace/page content or credential access. Next accept narrow attribution approach,
+TDD it and use next exactSHA CI failure to identify the test before productfix.
+
+Debugger source-grounded numbered Playwright failureheader; implementer
+`ses_dd8618799ffe00wSvd5Ll4dMcK` adds minimal CI-only knownspecfile/positive
+boundedline annotation from alreadycaptured failedE2E output. No extra check
+record fields (strict evidence schema preserved), no title/error/stack/rawtrace,
+no new reporter/dependency. Existing fixedcheck annotation stays fallback.
+TDD malicious/unknownheader rejection, local-output compatibility and exactsuite
+allowlist drift. No fullverifier/commit yet; receiveactualdiff/tests first.
+
+Location diagnostic actualdiff inspected; master independently passed32 verifier
+tests, self-test and diffcheck. Only failedE2E in GITHUB_ACTIONS emits first known
+spec+positive bounded declarationline. No evidencefields/commands/exits/gates
+changed. Unknown/malformedheader safely falls back to fixedcheck annotation.
+Next seven-path checkpoint/fullverify then focusedreview/exactSHA CI; no product
+fix until a failing spec is actually identified. CIcause still unknown.
+
 The requested existing-ghCLI diagnostic was rejected by the execution permission
 layer at `gh --version`, before command execution. Agent reported two identical
 denials; the first should have stopped that route. No gh version/auth/download

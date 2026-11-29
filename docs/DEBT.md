@@ -15,6 +15,13 @@ Reviewed source: `dbd217cdb4e38606dc6d39285e0fcfc3f5caec78`, November 19, 2026. 
 
 ## November 20 fix-review reconciliation
 
+November29 — safeCIannotation checkpointaa190d2 approved, no blockers. N8
+diagnostic-only follow-ups: a failed-check plus changed-tree report emits named
+checks rather than an additional generic line; silence trusts self-generated ok;
+pathological JSON recursion is not caught; add mixed-shape/explicittreefalse/
+oktrue-nonzero testcases when next modifying annotation parsing. These do not
+change verifier exits/gates and do not explain historical69ed923 CI failures.
+
 November29 — N6 permission discipline: gh diagnostic rejected beforeexecution;
 same agent repeated the identical denied presence check once. No command/auth/
 artifact ran. First permission denial must stop the route; never reassign the

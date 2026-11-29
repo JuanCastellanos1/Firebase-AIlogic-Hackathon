@@ -173,6 +173,28 @@ GENERIC_ANNOTATION = "::error title=verifier::verification did not pass (details
 # A subprocess return code is a POSIX signal or a Windows 32-bit exit status.
 EXIT_MIN = -(2**31)
 EXIT_MAX = 2**32 - 1
+# The list reporter prints `  1) e2e/foo.spec.ts:LINE:COLUMN › title`. Only these files may
+# become a location annotation; the title/error/stack are never read.
+E2E_SPEC_FILES = frozenset(
+    {
+        "e2e/accessibility.spec.ts",
+        "e2e/conflicts.spec.ts",
+        "e2e/focus-regression.spec.ts",
+        "e2e/handover.spec.ts",
+        "e2e/local-draft.spec.ts",
+        "e2e/offline.spec.ts",
+        "e2e/privacy.spec.ts",
+        "e2e/reconciliation.spec.ts",
+        "e2e/runtime-modes.spec.ts",
+    }
+)
+E2E_FAILURE_HEADER = re.compile(
+    r"^  [1-9][0-9]{0,3}\) "
+    r"(?P<file>e2e[\\/][A-Za-z0-9-]+\.spec\.ts):"
+    r"(?P<line>[1-9][0-9]{0,4}):"
+    r"[1-9][0-9]{0,4} \u203A "
+)
+E2E_FAILURE_TITLE = "verifier e2e failure"
 
 SCOPE = {
     "phase": PHASE,
@@ -251,6 +273,39 @@ def annotation_lines(data: object) -> list[str]:
         return lines
     # A missing report, blockers, a changed tree or an empty check list must never look green.
     return [GENERIC_ANNOTATION]
+
+
+def e2e_failure_annotation(name: str, exit_code: int, output: str) -> str | None:
+    """Project one failed CI E2E list-reporter header to a safe file+line annotation.
+
+    The first header-shaped line is authoritative. Its next line must be blank (the list reporter
+    always separates the header from error detail), which rejects a newline injected through a test
+    title. Nothing after the fixed file:line:column prefix is copied.
+    """
+    if (
+        os.environ.get("GITHUB_ACTIONS") != "true"
+        or name != "e2e-tests"
+        or type(exit_code) is not int
+        or exit_code == 0
+        or not isinstance(output, str)
+    ):
+        return None
+    lines = output.splitlines()
+    for index, line in enumerate(lines):
+        match = E2E_FAILURE_HEADER.match(line)
+        if not match:
+            continue
+        if index + 1 >= len(lines) or lines[index + 1].strip():
+            return None
+        path = match.group("file").replace("\\", "/")
+        if path not in E2E_SPEC_FILES:
+            return None
+        number = int(match.group("line"))
+        return (
+            f"::error file={path},line={number},title={E2E_FAILURE_TITLE}::"
+            f"e2e-tests failed at {path}:{number}"
+        )
+    return None
 
 
 def run_command(command: list[str], cwd: Path, timeout: int) -> tuple[int, str, int]:
@@ -379,6 +434,9 @@ def build_evidence(
             )
             print(f"--- {check['name']} (exit {record['exit']}) ---")
             print(output.rstrip())
+            annotation = e2e_failure_annotation(check["name"], record["exit"], output)
+            if annotation:
+                print(annotation)
             print(f"CHECK {check['name']}: {'PASS' if record['exit'] == 0 else 'FAIL'}")
             results.append(record)
     else:

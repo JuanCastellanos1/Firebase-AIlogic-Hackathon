@@ -6,6 +6,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -574,6 +575,212 @@ class VerifierTest(unittest.TestCase):
             ["::error title=verifier check failed::typecheck (exit 9)"],
         )
         self.assertEqual(verifier_code, 1)
+
+    def test_e2e_failure_annotation_projects_only_known_file_and_line(self) -> None:
+        expected = (
+            "::error file=e2e/focus-regression.spec.ts,line=69,title=verifier e2e failure::"
+            "e2e-tests failed at e2e/focus-regression.spec.ts:69"
+        )
+        for separator in ("/", "\\"):
+            with self.subTest(separator=separator):
+                output = (
+                    f"  1) e2e{separator}focus-regression.spec.ts:69:1 \u203A "
+                    "rejected accept returns focus\n\n    Error: boom\n"
+                )
+                with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+                    annotation = self.verificar.e2e_failure_annotation(
+                        "e2e-tests", 1, output
+                    )
+                self.assertEqual(annotation, expected)
+
+    def test_e2e_failure_annotation_rejects_unknown_traversal_and_malformed(self) -> None:
+        credential = "ghp_" + "a" * 36
+        rejected = (
+            "  1) e2e/unknown.spec.ts:12:3",
+            "  1) ..\\e2e\\focus-regression.spec.ts:12:3",
+            "  1) e2e/../e2e/focus-regression.spec.ts:12:3",
+            "  1) C:\\repo\\e2e\\focus-regression.spec.ts:12:3",
+            "  1) e2e/focus-regression.spec.ts:0:1",
+            "  1) e2e/focus-regression.spec.ts:123456:1",
+            "  1) e2e/focus-regression.spec.ts:69:0",
+            "  0) e2e/focus-regression.spec.ts:69:1",
+            "  1) e2e/focus-regression.spec.ts:69",
+            "  1)e2e/focus-regression.spec.ts:69:1",
+        )
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            for header in rejected:
+                with self.subTest(header=header):
+                    output = f"{header} \u203A title\n\n    Error: boom\n"
+                    self.assertIsNone(
+                        self.verificar.e2e_failure_annotation("e2e-tests", 1, output)
+                    )
+            self.assertIsNone(
+                self.verificar.e2e_failure_annotation(
+                    "e2e-tests",
+                    1,
+                    "  1) e2e/focus-regression.spec.ts:69:1\n\n    Error: boom\n",
+                )
+            )
+            injected = (
+                "  1) e2e/focus-regression.spec.ts:69:1 \u203A visible\n"
+                "  2) e2e/accessibility.spec.ts:21:3 \u203A injected\n"
+                "\n    Error: boom\n"
+            )
+            self.assertIsNone(
+                self.verificar.e2e_failure_annotation("e2e-tests", 1, injected)
+            )
+            safe = self.verificar.e2e_failure_annotation(
+                "e2e-tests",
+                1,
+                f"  1) e2e/focus-regression.spec.ts:69:1 \u203A {credential}\n\n"
+                "    Error: sentinel-value\n",
+            )
+        self.assertIsNotNone(safe)
+        self.assertNotIn(credential, safe)
+        self.assertNotIn("sentinel-value", safe)
+
+    def test_e2e_failure_annotation_requires_github_actions_failed_e2e(self) -> None:
+        output = (
+            "  1) e2e/focus-regression.spec.ts:69:1 \u203A title\n\n"
+            "    Error: boom\n"
+        )
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("GITHUB_ACTIONS", None)
+            self.assertIsNone(
+                self.verificar.e2e_failure_annotation("e2e-tests", 1, output)
+            )
+        cases = (
+            ({"GITHUB_ACTIONS": "false"}, "e2e-tests", 1),
+            ({"GITHUB_ACTIONS": "true"}, "unit", 1),
+            ({"GITHUB_ACTIONS": "true"}, "e2e-tests", 0),
+            ({"GITHUB_ACTIONS": "true"}, "e2e-tests", True),
+        )
+        for env, name, code in cases:
+            with self.subTest(env=env, name=name, code=code):
+                with mock.patch.dict(os.environ, env):
+                    self.assertIsNone(
+                        self.verificar.e2e_failure_annotation(name, code, output)
+                    )
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            self.assertIsNotNone(
+                self.verificar.e2e_failure_annotation("e2e-tests", 1, output)
+            )
+
+    def test_build_evidence_emits_e2e_annotation_but_keeps_report_schema(self) -> None:
+        credential = "ghp_" + "a" * 36
+        output = (
+            "  1) e2e/focus-regression.spec.ts:69:1 \u203A private "
+            f"{credential}\n\n    Error: sentinel-value\n"
+            "    at C:/private/path/file.ts:1:1\n"
+        )
+        record = {
+            "name": "e2e-tests",
+            "command": "npm run test:e2e",
+            "exit": 1,
+            "duration_ms": 5,
+            "stdout_sha256": "0" * 64,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init_repo(root)
+            (root / "a.txt").write_text("a\n", encoding="utf-8")
+            commit_all(root)
+            captured = io.StringIO()
+            with mock.patch.dict(
+                os.environ, {"GITHUB_ACTIONS": "true"}
+            ), mock.patch.object(
+                self.verificar, "run_check", return_value=(record, output)
+            ), contextlib.redirect_stdout(captured):
+                evidence = self.verificar.build_evidence(
+                    root,
+                    [
+                        {
+                            "name": "e2e-tests",
+                            "command": ["npm", "run", "test:e2e"],
+                            "timeout": 60,
+                        }
+                    ],
+                    60,
+                    "full",
+                    self.verificar.SCOPE,
+                )
+        expected = (
+            "::error file=e2e/focus-regression.spec.ts,line=69,title=verifier e2e failure::"
+            "e2e-tests failed at e2e/focus-regression.spec.ts:69"
+        )
+        annotations = [
+            line
+            for line in captured.getvalue().splitlines()
+            if line.startswith("::error file=")
+        ]
+        self.assertEqual(annotations, [expected])
+        self.assertNotIn(credential, annotations[0])
+        self.assertNotIn("sentinel-value", annotations[0])
+        self.assertNotIn("C:/private", annotations[0])
+        self.assertIn("CHECK e2e-tests: FAIL", captured.getvalue())
+        self.assertEqual(
+            set(evidence["checks"][0]),
+            {"name", "command", "exit", "duration_ms", "stdout_sha256"},
+        )
+        serialized = json.dumps(evidence)
+        self.assertNotIn(credential, serialized)
+        self.assertNotIn("sentinel-value", serialized)
+        self.assertNotIn("failure_location", serialized)
+
+    def test_build_evidence_emits_no_e2e_location_annotation_outside_ci(self) -> None:
+        output = (
+            "  1) e2e/focus-regression.spec.ts:69:1 \u203A title\n\n"
+            "    Error: boom\n"
+        )
+        record = {
+            "name": "e2e-tests",
+            "command": "npm run test:e2e",
+            "exit": 1,
+            "duration_ms": 5,
+            "stdout_sha256": "0" * 64,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init_repo(root)
+            (root / "a.txt").write_text("a\n", encoding="utf-8")
+            commit_all(root)
+            captured = io.StringIO()
+            with mock.patch.dict(
+                os.environ, {"GITHUB_ACTIONS": "false"}
+            ), mock.patch.object(
+                self.verificar, "run_check", return_value=(record, output)
+            ), contextlib.redirect_stdout(captured):
+                self.verificar.build_evidence(
+                    root,
+                    [
+                        {
+                            "name": "e2e-tests",
+                            "command": ["npm", "run", "test:e2e"],
+                            "timeout": 60,
+                        }
+                    ],
+                    60,
+                    "full",
+                    self.verificar.SCOPE,
+                )
+        stdout = captured.getvalue()
+        self.assertNotIn("::error file=", stdout)
+        self.assertIn("--- e2e-tests (exit 1) ---", stdout)
+        self.assertIn("CHECK e2e-tests: FAIL", stdout)
+
+    def test_e2e_spec_allowlist_matches_current_suite(self) -> None:
+        actual = {
+            f"e2e/{path.name}" for path in (REPO_ROOT / "e2e").glob("*.spec.ts")
+        }
+        self.assertEqual(set(self.verificar.E2E_SPEC_FILES), actual)
+
+    def test_existing_check_annotation_still_covers_failed_e2e(self) -> None:
+        self.assertEqual(
+            self.verificar.annotation_lines(
+                {"ok": False, "checks": [{"name": "e2e-tests", "exit": 1}]}
+            ),
+            ["::error title=verifier check failed::e2e-tests (exit 1)"],
+        )
 
 
 if __name__ == "__main__":
