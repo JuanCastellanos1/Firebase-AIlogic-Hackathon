@@ -35,6 +35,12 @@ Metadata subsequently showed RED/first-candidate failure artifacts were overwrit
 by later commands; no unique per-run copy existed. Console outcomes remain but raw
 failure artifacts cannot be audited. Preserve unique artifacts before any future
 execution; no retrospective reconstruction or stronger evidence claim.
+Focused reviewer approved exact47e941c with no blockers after full16/16,
+23E2E verification. N6 retains stale-epoch target return after re-login and
+resolve/reopen failure forms; current fix is surviving-trigger rejection only.
+Real-app stale rejection/actual error-reader evidence remains separate. Keep
+disabled-button causal wording bounded and clarify pre-commit HEAD snapshots on
+the next substantive docs pass. No new debt groups or final gate approval.
 
 November 25 — N6 focus-retention correction: a later tasks or feedback commit can
 focus a retained target if the own enabled trigger did not render at the matching

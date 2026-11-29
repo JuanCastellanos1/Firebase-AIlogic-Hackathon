@@ -4485,3 +4485,109 @@ privacy certification or served-model claim follows. The token predicate remains
 unknown cause, the measurement did not capture console output, and the run is not an AC13/Q6
 eligibility result. The §§29-31 records and every earlier dated record are unchanged, and
 `docs/PUBLISH.md` §7 states the accepted bounded enforcement dimension without extending it.
+
+## 33. Stale-accept error announcement captured; r2 packaging failure recorded (November 29, 2026)
+
+Scope: one local synthetic stale-accept rejection on the saved app bytes, read once through the
+preserved portable NVDA Speech Viewer text channel (automatic channel only), plus a bounded DOM
+assertion of the app's error alert. Docs-only record: no source, scope, test, threshold, gate or
+SCOPE change, and no full verifier. This is one error state, not AC12/Q4 closure, not a WCAG,
+acoustic, privacy or usability result, and not a Rules/network-rejection proof.
+
+### 33.1 Two bounded attempts: one failed at configuration load, one observed
+
+Both used the approved wrapper `scripts/firebase_safe.py emulators:exec --project demo-shiftrelay
+--only auth,firestore` with one `playwright test --config` command, `retries: 0`, one worker, one
+reader launch budget and `preserveOutput: "never"`. No ad hoc launcher was substituted.
+
+| Attempt | Sanitized outside-root root | Exit | Result |
+|---|---|---|---|
+| r2 (first authorized execution) | `Temp/opencode/shiftrelay-nvda-error-accept-20261129-r2/` | **1** | `MODULE_NOT_FOUND: Cannot find module '@playwright/test'` while loading `pw.config.cjs` (line 2), before test discovery; **0 browsers, 0 pages, 0 reader launches, 0 tests**; wrapper started and stopped `auth`/`firestore`; UTC `08:31:04`–`08:31:15` |
+| r3 (replacement) | `Temp/opencode/shiftrelay-nvda-error-accept-20261129-r3/` | **0** | `1 passed (31.3s)` (test body 27.5 s), one reader launch; UTC `08:33:28`–`08:34:10` |
+
+The r2 failure is a harness packaging omission, not app behavior: Node resolves the config's imports
+from its own directory, and the harness root had no `node_modules`. r3 copies the reviewed r2 harness
+with only the root path and revision label changed and adds a **directory junction**
+`r3\node_modules` → `C:\Users\acer\Documents\Firebase-AIlogic-Hackathon\node_modules` (verified by
+`LinkType`/`Target` metadata only); no dependency was installed, copied or changed. r1 is
+byte-unchanged; r2's prepared files are unchanged and its failure report was added; all older artifact
+roots are untouched. The r2 attempt consumed its authorization; no automatic repair or rerun occurred.
+
+r3 pre-list checks: offline checker exit 0 with 16/16 self-checks and `freezeMismatch=0`;
+`node --check` 0/0/0; `playwright test --list` exit 0 with `Total: 1 test in 1 file`
+(`stale-accept.spec.cjs:812:1 › ShiftRelay stale accept error reader run (synthetic)`), UTC
+`08:33:19`–`08:33:21`; pre-launch `nvda.exe` count 0 and listeners 5173/8080/9099/4400/4500/9150 all 0
+at `08:33:25`.
+
+### 33.2 Prepared state and ordering
+
+The state existed before the reader: outgoing published one card by the manual path (server-confirmed
+`1 open task`), incoming B loaded open **v1**, incoming A loaded the same v1 and accepted by keyboard
+(server-confirmed v2, owner trigger rendered), and B still held its unrefreshed open **v1** (re-asserted
+after A's accept). Recorded booleans: `signInOutgoing`, `manualHandover`, `shareConfirmed`,
+`signInIncomingB`, `incomingBSawOpenV1`, `signInIncomingA`, `incomingASawOpenV1`, `acceptByUiA`,
+`incomingAOwnerConfirmed`, `incomingBStaleOpenV1` all true; `taskWrittenByOwnerBypass=false`.
+Prep ready `08:33:52.673Z`; reader launch issued `08:33:52.846Z` (173 ms later). Only the local
+emulator membership provisioning used the administrative path.
+
+### 33.3 One state, three separate facts
+
+| Fact | Recorded | Note |
+|---|---|---|
+| Automatic reader speech (`auto`) | `captured=true`, `reads=1`, phrase IDs `["staleAcceptStatus"]` | `staleAcceptStatus` maps to the static `src/session.ts:172` copy for `stale_version`/`stale_target`: "Conflict: this task changed since you loaded it. Refresh to see the current owner." Matched as a normalized word sequence in the **new suffix** after a fresh baseline (920 chars); liveness nonce SHA-16 `93d70e10…` proven in that suffix. No explicit status-read fallback or status-focus injection was used; nonce-liveness and ordinary keyboard-control focus are separate harness actions. |
+| DOM error proof (`errorState`) | `alertVisible=true`, `conflictTextMatched=true` | Bounded `role="alert"` visibility wait plus an in-process comparison with the same static string; only these booleans were persisted, no alert or page text. |
+| DOM focus (`domFocus`) | `acceptTrigger` | DOM `activeElement` enum only. **No restored-control speech is claimed**: control phrase IDs were deliberately removed, so a focused accept button's name is not part of this evidence. |
+
+Reader identity: `windowCandidates=1`, explicit window id `w-23463110` (session-specific), title
+length 27 with SHA-16 `a2a6f7a5123d5328` = the known Speech Viewer title, `launches=1`,
+`startupReads=1`. Automatic capture arrived on the first observation read after B's keyboard `Enter`.
+
+### 33.4 Frozen identity and prevention
+
+| Item | Value |
+|---|---|
+| HEAD | `47e941c8f1b66b9540790d22197037b7f5179d35` |
+| app sources (21) combined | `aa5ba60702798739f23c120a9b7c31b0c5221ad87f92f1a0e4bf29876c76ef4a` |
+| harness / config | `b23bb807fbfd385bbae3b06ac2fe730a6afc7f7e93ad12832a55c0e42383965e` / `a8b9e62f4a051efa6a300d1b4a5b4ea5fc29408f7e5ec7e6ab2ec0c178cfc1b3` |
+| freeze manifest (27 targets) | `a8a715eca6e486a4493ce97808fc3fbbff12557cb23abda1517a49efdca12f14`; mismatches **0 before / 0 after** |
+| reader / config | CLI 1.3.1 (`a7ef5e53…`, envelope 2.6), `nvda.exe` `b3442f22…`, isolated `nvda.ini` `1ae42458…` |
+| Playwright | 1.65.1, lib `90336f50…` |
+
+`PLAYWRIGHT_NO_COPY_PROMPT=1` is the first statement of the harness and the first line of the config;
+the pinned snapshot gate was found at `playwright/lib/index.js:663` with the variable set. Trace,
+screenshot and video were off, `preserveOutput: "never"`, one worker, zero retries. The harness audit
+ran in `finally`: `evidenceFilesBeforeWrite=0`, `unexpectedArtifacts=0`, `pwOutputFiles=0` at audit
+time; the only later Playwright file is `.last-run.json` (45 bytes, `91d1c430…`, title/status). No raw
+reader buffer, page content, request/response, header, trace, screenshot, video or HAR was persisted or
+read, and nothing was deleted.
+
+### 33.5 Sanitized records and cleanup
+
+| Record | SHA-256 |
+|---|---|
+| `r3/REPORT.md` | `d69d10b556abf16ea28dded1556c1976845264ce8aaea5af2433b2e2eb666c3a` |
+| `r3/evidence/stale-accept.json` | `a339665c943b26dcf242f4929c508d198340da4e4e0218ed1f1d7a094ad5f7e4` |
+| `r2/REPORT.md` (failure) | `87e58bd13f9235b07623b5eaf6a4b03fa1d488bc7bacab4f46c87ede3e1feaaf` |
+
+Cleanup: NVDA preflight 0 → one launch → `-q` issued with a single owned window → 0 processes; Chrome
+closed by the fixture; emulators/dev server stopped by the wrapper; listeners 5173/8080/9099/4400/4500/
+9150 all 0; no unrelated `node`/`java` process killed. Repository unchanged by the runs (HEAD
+`47e941c`; only the pre-existing doc modifications were present). The ignored `firestore-debug.log`
+was refreshed by the emulator wrapper and left unread/undeleted.
+
+### 33.6 What this does not establish, and what remains
+
+- One synthetic pair, one state, one machine, one locale, one reader build, text channel only: no
+  acoustic, intelligibility, timing, interruption or usability claim. Speech Viewer text is what NVDA
+  produced, not what a listener heard.
+- The rejection is the frozen client-side `stale_version` path (`src/validation.ts:415`, checked inside
+  the transaction before any write). The run does not prove a Firestore Rules or network rejection, does
+  not sample the denied or thrown-network error forms, and does not measure restored-control speech.
+- No WCAG, AC12/Q4, privacy, release-gate or eligibility verdict follows; no hosted/cloud/Android state
+  was involved. The four targeted reader success states (§27) and the core physical-Android touch
+  evidence remain done and are not reopened.
+- Remaining reader/focus limits stay as previously recorded, narrowed to what is still unmeasured:
+  denied-accept and thrown-network error announcements and their focus forms, other uncaptured status
+  announcements (queue refresh failure, workspace `error` phase, cloud `status-confirmed`,
+  stale-consent/layout), and the partial physical-phone browser version. No blanket retest of completed
+  states is implied.

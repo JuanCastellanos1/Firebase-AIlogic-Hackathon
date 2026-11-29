@@ -2,6 +2,16 @@
 
 ## Resume — November 29, 2026
 
+Reviewed fix `47e941c8f1b66b9540790d22197037b7f5179d35` passed local full16/16
+and both exact-SHA CI runs: PR46242599289 success08:30:41Z and
+push46242593381 success08:31:18Z. PR#1 remains draft/open/unmerged.
+One local stale-accept automatic NVDA error announcement and separate DOMalert/
+focus facts are now measured on that app source; verification §33 records the
+failed packaging attempt and successful final replacement, not whole AC12.
+No new live AI call, final release, merge, video publication or submission.
+Next prepare a sealed candidate artifact for independent review while preserving
+the genuinely unresolved model, reader/device and release/judging conditions.
+
 Explicit resume retains Phase 8 and completed Gates 0/A/B; final C/D remain open.
 Fetch succeeded: local `1319b94` is one commit ahead of the feature remote
 `6e19b6a`, with only the preserved HANDOFF edit dirty at initial inspection.

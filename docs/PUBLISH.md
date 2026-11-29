@@ -883,6 +883,23 @@ research is not a waiver of AC01–AC14, Q1–Q6, actual reader-speech and hardw
 runtime/provenance, consent, or in-product human review/confirm actions, all unchanged.
 `docs/verification.md` §17.2 row 8 and §22 record the same decision and limits.
 
+**Dated evidence note — November 29, 2026 (one stale-accept error state, no gate change).** On saved
+HEAD `47e941c` (app sources combined `aa5ba607…`), one local synthetic stale-accept rejection was
+measured once through the preserved portable NVDA text channel: the automatic announcement
+(`staleAcceptStatus`, the `stale_version` conflict copy) was captured on the first observation read in
+a new nonce-proven suffix, the app's `role="alert"` was asserted visible with matching text (booleans
+only), and DOM focus was recorded separately as `acceptTrigger`
+(`docs/verification.md` §33; sanitized `Temp/opencode/shiftrelay-nvda-error-accept-20261129-r3/REPORT.md`
+`d69d10b5…`, `evidence/stale-accept.json` `a339665c…`, exit 0, `1 passed (31.3s)`). No restored-control
+speech is claimed, and no acoustic, WCAG, AC12/Q4 or Firestore-Rules/network-rejection proof follows:
+the rejection is the client-side `stale_version` check before any write. An earlier r2 attempt failed
+at configuration load with 0 browsers/reader (`MODULE_NOT_FOUND '@playwright/test'`) and consumed its
+authorization; r3 added only a directory junction for module resolution and was pre-checked with one
+test discovered. The four targeted reader success states (§27) and the physical-Android touch evidence
+remain done. Still open, narrower than before: denied-accept and thrown-network error announcements and
+their focus forms, other uncaptured status announcements, and the partial physical-phone browser
+version. No submission, gate, eligibility or release conclusion follows.
+
 ## 14. Open items before submission
 
 Status as of November 20, 2026 (earlier wording kept where still true):
@@ -925,7 +942,10 @@ Status as of November 20, 2026 (earlier wording kept where still true):
    scope-wording note no longer applies. Still required by contract: error-path and uncaptured-status
    screen-reader announcements (AC12 - the four targeted reader success states are captured in
    `docs/verification.md` §27, and §32 lists the remaining error-path and uncaptured-status scope;
-   only the three sign-in controls' names/roles/required state were user-observed), 200%
+   **November 29, 2026:** one stale-accept error announcement and its DOM alert are now measured,
+   §33, so the remaining error scope is the denied and thrown-network forms plus the other
+   uncaptured status announcements; only the three sign-in controls' names/roles/required state were
+   user-observed), 200%
    zoom/keyboard core actions after a mutation (**November 23 update:** core mutation states now have
    bounded local evidence, §5.3; states not sampled there remain required), and ordinary-text contrast
    >=4.5:1 for the unmeasured

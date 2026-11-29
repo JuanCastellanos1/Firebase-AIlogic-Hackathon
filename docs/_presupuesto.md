@@ -2,6 +2,26 @@
 
 ## Resume allocation — November 29, 2026
 
+Both47e941c exactSHA CI runs green (PR08:30:41Z/push08:31:18Z), draftPR kept.
+Combine actual reader evidence + operational docs in one checkpoint/fullverify,
+then keyed candidate build/stage and independent sealed-artifact review.
+No release/merge/upload/submission while residual gates or approvals unmet.
+
+Fix47e941c full16/16,23E2E clean/stable exactSHA evidence and independent focused
+review approved; bounded6.5 correction closed, finalC/D remain open. Allocate
+delegated exactSHA push/CI and offline retained-NVDA error-path preparation.
+No repeated success-reader checks or extra runtime before safety preflight.
+R2 preflight independently passed16/16/freeze0. Allocate ONE local synthetic
+stale-accept automatic reader capture, strict stop/no retry/restart, safe wrapper,
+no raw output/explicit focus fallback. No AI/cloud/install/publication spend.
+R2 execution consumed at config-module load,0browser/reader; no app evidence.
+One final r3 packaging correction uses retained dependency junction, mandatory
+test-discovery/offline preflight, then ONE replacement runtime. No third attempt.
+R3 succeeded; master read sanitized nonce-proven automatic stale error phrase and
+separate DOMalert/focus facts. End reader execution allocation. Record once,
+checkpoint combined docs, prepare final candidate artifact review; no blanket
+AC12 closure or extra success/error sampling budget.
+
 Checkpoint af76089 full16/16 clean/stable SHA-matched and focused review approved.
 Delegate exact reviewed feature push/CI; no merge/release permission inferred.
 User requests autonomous completion without questions. Prioritize one existing

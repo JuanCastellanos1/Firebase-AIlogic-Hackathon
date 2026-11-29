@@ -4,6 +4,61 @@
 
 ### Verified checkpoint and active continuation
 
+Latest remote/code checkpoint47e941c is fully locally verified, independently
+approved and CI-green on BOTH run46242599289 (PR08:30:41Z) and46242593381
+(push08:31:18Z). DraftPR#1 open/unmerged, five scope groups remain. Reader§33
+documentation and later operational records are outside that immutable evidence.
+Next combined documentation checkpoint includes verification/PUBLISH/CONSTRAINTS,
+HANDOFF/_project/_presupuesto/DEBT/_retro, then one full verifier and candidate
+keyed build/seal preparation only. Review sanitized new artifacts before any
+possible deployment; no automatic final gate/eligibility waiver.
+
+Focused fix checkpoint `47e941c8f1b66b9540790d22197037b7f5179d35` now has
+master-validated full16/16,23E2E clean/stable exact-SHA evidence finished
+`2026-11-29T08:21:24Z`. Reviewer `ses_dd999e3b7ffeF5YIOAD4Fjz9mW`
+APPROVED with no blockers: surviving-trigger rejected accept correction accepted,
+not final C/D. Sanitized secret-scan report has zero findings; the implementer's
+classified-site-key phrase did not describe this keyless checkpoint scan.
+GitHub-sync same session now owns exact47e941c normal push/CI; af76089 push
+was verified, its two runs were pending at the last read.
+
+Implementer `ses_dd99a4e7dffe8eQVdVknJQFCkU` prepares OFFLINE a retained
+NVDA stale-accept error capture under
+`Temp/opencode/shiftrelay-nvda-error-accept-20261129/`, no runtime assigned yet.
+Receive preflight files/freeze/safety report before one bounded execution.
+No duplicate reader success captures, installs, real Auth/cloud/AI or raw output.
+
+Reader preflight r2 accepted after master independently ran offline checker:
+16/16, freezeMismatch0, source combined aa5ba607… on47e941c. Root
+`Temp/opencode/shiftrelay-nvda-error-accept-20261129-r2/`; harness58e3160b…
+and freeze5f293e19…. Automatic stale-error phrase only, DOM conflict proof and
+focus separate; removed explicit focus fallback and contaminated control-speech
+claim. Same implementer now assigned ONE safe-wrapper execution, preflight
+NVDA0/freeports, no restart/retry/repair/deletion/cloud. Receive sanitized
+REPORT/JSON and owned cleanup; typedstop/notcaptured cannot imply app silence
+without channel proof. No blanket reader/gate pass follows one observation.
+
+R2 runtime consumed at config import: missing @playwright/test resolution from
+outside-root config; no test/browser/reader existed. Wrapper emulators stopped,
+no observation JSON, sanitized REPORT only. No app conclusion. Master authorized
+ONE second/final replacement r3 using retained dependency junction pattern;
+offline freeze and nonexecuting test discovery must pass before one runtime.
+Same implementer active, no retry/restart after that run. Preserve r1/r2.
+Current47e941c PR Verification46242599289 succeeded at08:30:41Z; pushrun
+46242593381 pending at lastread. Historicalaf76089 PRfailure genericexit1 cause
+unknown (sanitized artifact unavailable through permitted route); its push passed.
+
+R3 reader execution succeeded (ONE, no retries): exit0/1passed31.3s,
+08:33:28–08:34:10Z, source47e941c/combinedaa5ba607…. Master inspected
+sanitized REPORT/JSON: auto staleAcceptStatus captured in fresh suffix with nonce
+liveness; DOM Conflict alert visible/textmatched and DOMfocusacceptTrigger
+recorded independently. No restored-control speech, Rules rejection, acoustic or
+wholeAC12 claim. Pre/postfreeze0, owned cleanup verified in report, no rawoutput.
+Same implementer records bounded facts in verification/PUBLISH/CONSTRAINTS.
+Next inspect docdiff, combine local operational notes in clean checkpoint/full
+verification/focused review, then prepare keyed sealed artifact for independent
+public-artifact review only. No deployment/publication while final gates open.
+
 `af760899ea8ba86190415afb28c5564d5c51b2d1` saves the eight-path reporting
 batch. Master validated full 16/16 evidence, clean/stable tree, matching SHA,
 finished `2026-11-29T08:05:07Z`; focused reviewer

@@ -73,4 +73,18 @@ focus paths and reader announcements remain unverified, and this fix has no phys
 verification (the previously completed physical core-touch evidence is unchanged). No threshold,
 fixture, requirement or gate is waived or lowered; the broad AC12/Q4 residual stays open.
 
+**Dated measured-result addition — November 29, 2026 (no threshold change).** One local synthetic
+stale-accept rejection on HEAD `47e941c` (app sources combined `aa5ba607…`) now has actual
+reader-channel evidence: the automatic announcement of the `stale_version` conflict was captured on the
+first observation read in a new nonce-proven suffix, the app's `role="alert"` was asserted visible with
+matching text (booleans only), and DOM focus was recorded separately as `acceptTrigger`
+(`docs/verification.md` §33; exit 0, `1 passed (31.3s)`, one reader launch, source freeze mismatch 0).
+This is one error state on one machine: it is not a restored-control-speech, acoustic, WCAG, AC12/Q4 or
+Firestore-Rules/network-rejection result, because the rejection is the client-side `stale_version`
+check before any write. The measurement came from the replacement run after the first attempt failed
+at harness configuration load with 0 browsers and 0 reader launches. The four reader success states and
+core physical touch evidence remain done; denied-accept and thrown-network error announcements and
+focus, other uncaptured status announcements, and the partial physical-phone browser version remain
+unverified and unwaived. No threshold, fixture or gate changed.
+
 Current source may be ahead of that checkpoint during live integration; re-run and inspect evidence before any new gate claim. Product usefulness/user timing claims require actual external evidence if made; the November 23 decision omits that research and forbids validated-impact claims rather than requiring participant sessions for delivery. Final accessibility/model claims still require actual evidence, not mocks or permission alone.
