@@ -194,6 +194,15 @@ E2E_FAILURE_HEADER = re.compile(
     r"(?P<line>[1-9][0-9]{0,4}):"
     r"[1-9][0-9]{0,4} \u203A "
 )
+E2E_FAILURE_START = re.compile(r"^  [1-9][0-9]{0,3}\) ")
+# formatResultFailure indents the error message by four spaces; V8 stack lines already start with
+# four, so a printed footer starts with eight. The raw stack path ends in the allowlisted spec.
+E2E_STACK_LOCATION = re.compile(
+    r"^        at (?P<prefix>.*)"
+    r"(?P<file>e2e[\\/][A-Za-z0-9-]+\.spec\.ts):"
+    r"(?P<line>[1-9][0-9]{0,4}):"
+    r"[1-9][0-9]{0,4}\)?$"
+)
 E2E_FAILURE_TITLE = "verifier e2e failure"
 
 SCOPE = {
@@ -278,9 +287,13 @@ def annotation_lines(data: object) -> list[str]:
 def e2e_failure_annotation(name: str, exit_code: int, output: str) -> str | None:
     """Project one failed CI E2E list-reporter header to a safe file+line annotation.
 
-    The first header-shaped line is authoritative. Its next line must be blank (the list reporter
-    always separates the header from error detail), which rejects a newline injected through a test
-    title. Nothing after the fixed file:line:column prefix is copied.
+    The first header-shaped line is authoritative and its next line must be blank (the list
+    reporter separates the header from error detail). Within that first failure section, the first
+    pinned formatted stack footer for the same allowlisted spec provides the assertion line; if it
+    is absent or not provably formatted, the declaration line remains the fallback.
+
+    Nothing from the title, error, stack text or code frame is copied: only a fixed file and a
+    positive bounded line number leave this function.
     """
     if (
         os.environ.get("GITHUB_ACTIONS") != "true"
@@ -301,6 +314,19 @@ def e2e_failure_annotation(name: str, exit_code: int, output: str) -> str | None
         if path not in E2E_SPEC_FILES:
             return None
         number = int(match.group("line"))
+        end = len(lines)
+        for boundary in range(index + 1, len(lines)):
+            if E2E_FAILURE_START.match(lines[boundary]):
+                end = boundary
+                break
+        for candidate in lines[index + 1:end]:
+            stack = E2E_STACK_LOCATION.match(candidate)
+            if not stack or ".." in stack.group("prefix"):
+                continue
+            if stack.group("file").replace("\\", "/") != path:
+                continue
+            number = int(stack.group("line"))
+            break
         return (
             f"::error file={path},line={number},title={E2E_FAILURE_TITLE}::"
             f"e2e-tests failed at {path}:{number}"

@@ -69,6 +69,55 @@ changed. Unknown/malformedheader safely falls back to fixedcheck annotation.
 Next seven-path checkpoint/fullverify then focusedreview/exactSHA CI; no product
 fix until a failing spec is actually identified. CIcause still unknown.
 
+9a3889a5175754e654100d071ccabeafe350a3d3 full16/16 clean/stable finished
+14:52:18Z validated by master and reviewer `ses_dd83458edffeG9cuUXfHwr80LB`
+APPROVED with no blockers. Pinned reporter source confirms header/blank-line/
+path regex assumptions; check schema and gates intact. GitHub-sync same session
+owns exact9a3889a normalpush/newCI/DRAFTPR update. Receive runIDs then safely
+project file/start_line from known `verifier e2e failure` annotations if a run
+fails. No raw messages/testtitles/errorblocks/artifacts/gh route needed.
+
+Current9a3889a CI: push46275874424 SUCCESS15:05:07Z; PR46275880551
+FAILURE15:04:47Z. Master direct publicannotationprojection identifies
+**e2e/accessibility.spec.ts:21**, checke2e-tests exit1. This is test declaration,
+not failedassertion. Debugger same session source-only diagnoses identifiedspec
+before anyfix. Master read currenttest: its explicit Refresh is BEFOREaccept
+(line83), notafter, so no post-accept refresh-focus-steal assumption is accepted.
+No rate/flakiness/historicalfailedordering claim.
+
+Source diagnosis found all refresh responses apply with only a session-epoch
+guard, no refresh ordering guard. This supports a late pre-transition snapshot
+rewinding the displayed task, but does NOT prove the historical CI ordering.
+Debugger now assigned ONE realApp/emulator controlled RED: hold one completed
+preaccept readTasks result via test-only served-module wrapper, accept normally,
+prove Resolve initiallyfocused, release actualolder result, assert no rewind.
+No fabricatedtaskdata/productionhook/sourceedit; offline syntax/discovery first,
+safe wrapper/capture prevention, no retry. Receive expectedRED or stop; never
+accept a props-only stale rendering test as proof of App's cause.
+
+Controlled refresh RED NOT EVALUATED: fixture held a real read, then waited for
+old "Refresh shared tasks" buttonname while app renders "Refreshing…" and timed
+out before accept/release/assertion. No queue-rewind/product-defect conclusion.
+Debugger disclosed an earlier host-killed wrapper invocation plus effective run;
+both attempts consumed. No further fixture execution assigned without a fresh
+explicit runtime decision; no third automatic attempt or speculativeAppfix.
+Unexpected default error-context outside repo was produced despite prevention
+requirement; left unopened/undeleted, no trace/video/screenshot. This is a process
+deviation, not evidence that private contents were absent.
+
+Instead implementer same session refines existing CI-only safe location metadata:
+known same-spec assertion footer if source-grounded, otherwise declarationline.
+Only fixedfilepath/boundedline emitted; no raw error/testtitle/stack/body output,
+no new report fields or local browser run. Receive TDD/sourceformat proof before
+checkpoint/review/CI. Historical failedassertion/cause still unknown.
+
+Assertion-location refinement actualdiff inspected; master independently passed
+37verifier tests/selftest/diffcheck. Pinned same-spec formattedfooter contributes
+only boundedline; no formattedfooter => existing declarationfallback. Report
+schema/commands/exits/gates and App/E2E assertions untouched. Next seven-path
+checkpoint/fullverify, focusedreview and exactSHA CI. No claim that unitfixture
+line90 is the historicalfailedassertion.
+
 The requested existing-ghCLI diagnostic was rejected by the execution permission
 layer at `gh --version`, before command execution. Agent reported two identical
 denials; the first should have stopped that route. No gh version/auth/download

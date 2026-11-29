@@ -15,6 +15,19 @@ Reviewed source: `dbd217cdb4e38606dc6d39285e0fcfc3f5caec78`, November 19, 2026. 
 
 ## November 20 fix-review reconciliation
 
+November29 — N6 controlledrefreshfixture failed before its intended assertion
+(accessible button name changes to Refreshing while read held). Earlier host
+stderr killed one wrapper invocation; effective run then timedout. No productRED
+or historicalCIcause proven, no third automaticrun. Default error-context was
+created despite required prevention; retained unopened/undeleted. Future harness
+must verify capture-prevention and dynamic accessible names before runtime.
+
+November29 — E2Elocationdiagnostic9a3889a approved no blockers. N8 follow-ups:
+guard its no-project/no-name Playwrightconfig coupling when next changingparser;
+include e2e/focus-regression.spec.ts in REQUIRED_FILES (current allowlistdrifttest
+already catches removal). Firstheader-only/prefix/ANSI fallback stays documented.
+No speculativeproductfix or historicalfailurecausality follows diagnosticapproval.
+
 November29 — safeCIannotation checkpointaa190d2 approved, no blockers. N8
 diagnostic-only follow-ups: a failed-check plus changed-tree report emits named
 checks rather than an additional generic line; silence trusts self-generated ok;

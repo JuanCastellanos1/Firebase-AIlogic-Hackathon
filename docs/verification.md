@@ -4680,3 +4680,55 @@ project prefix, ANSI prefix or a non-blank line after the header yields no locat
 (safe fallback); the existing fixed check annotation remains. Only the first header is attributed,
 so multiple failing specs still produce one location annotation. The PR failure cause remains
 unknown.
+
+## 36. CI E2E assertion-line projection (November 29, 2026)
+
+Scope: bounded attribution refinement only. The annotation `line` now means the first pinned
+same-spec Playwright stack-footer source line within the first known failure section when that
+footer is provably formatted; otherwise it remains the test declaration line. This does not claim
+the historical assertion line number, an exact failed test identity beyond the known accessibility
+spec, or any queue/focus/app cause. No app code, app tests, controls or runtime were changed; no
+browser, emulator, reproduction or CI rerun was performed.
+
+Source grounding:
+
+- `node_modules/playwright/lib/runner/index.js:1510-1528` - `formatResultFailure` indents the
+  formatted error by four spaces.
+- `node_modules/playwright/lib/runner/index.js:1579-1604` - `formatError` appends
+  `parsedStack.stackLines` to the message.
+- `node_modules/playwright/lib/runner/index.js:1422-1432` - `formatFailure` emits the header, a
+  blank line, then the indented error block.
+- `node_modules/playwright-core/lib/coreBundle.js:9618-9626` - stack lines are
+  `    at <function> (<file>:<line>:<column>)` or `    at <file>:<line>:<column>`;
+  `:9635-9652` parses the raw stack.
+
+The captured footer therefore starts with eight spaces + `at `, and its raw path ends in the
+allowlisted spec. `e2e_failure_annotation()` still requires `GITHUB_ACTIONS=true`,
+`name == "e2e-tests"`, a nonzero exit, the first known list header, its blank next line, and the
+fixed 9-file allowlist. Within that first section it accepts the first footer whose path ends in
+the same allowlisted spec, normalizes only the separator, rejects `..`, and requires positive
+bounded line/column integers. Only the fixed file and line plus the fixed title/message are
+emitted; title, error, stack text, code frame, credential-like text and body are never copied. If
+no valid footer exists, the existing declaration fallback is emitted. The report schema and the 16
+checks are unchanged.
+
+RED:
+
+    py -3 -m unittest tests.test_verificar -v
+    ...
+    Ran 37 tests in 12.227s
+    FAILED (failures=5)
+
+GREEN:
+
+    Ran 37 tests in 12.222s
+    OK
+
+The failures were exactly the new assertion-line, foreign/traversal, first-section and
+build-assertion cases; the no-footer fallback and the 32 prior tests passed. `line=90` is a unit
+fixture only; it is not a claim about the historical failure.
+
+Limits: the match depends on the pinned non-ANSI `list` footer shape; an ANSI-prefixed or changed
+footer falls back to the declaration line. Only the first known failure section and its first
+same-spec footer are read. The historical failed assertion line and any queue/focus/app cause remain
+unidentified.

@@ -577,3 +577,28 @@ for the `aa190d2` PR; the failing test and cause remain unknown and are not infe
 Verification: `py -3 -m unittest tests.test_verificar -v` went RED on the new projection cases
 (`Ran 32 tests ... FAILED (failures=1, errors=16)`) and GREEN `Ran 32 tests ... OK`;
 `--self-test` OK and `git diff --check` exit 0. No full verifier, CI rerun, commit or push.
+
+## Dated addition - CI E2E assertion-line projection (November 29, 2026)
+
+Bounded attribution refinement only, after the master confirmed the new PR annotation names the
+known failed accessibility spec's declaration. No app fix, no staleness/queue/focus hypothesis, and
+no historical assertion line is claimed.
+
+- `scripts/verificar.py` - `e2e_failure_annotation()` now treats the first known list header as the
+  first failure section, then reads the first pinned same-spec stack footer inside that section.
+  The annotated `line` is that footer's source line when the footer is provably formatted;
+  otherwise the existing declaration line remains the fallback. The same 9-file allowlist,
+  `GITHUB_ACTIONS=true`, `e2e-tests`, nonzero exit, blank-after-header, positive bounded
+  line/column and `..` rejection apply. Only the fixed file+line plus fixed title/message leave the
+  process; title, error, stack text, code frame, credential-like text and body are never copied.
+- No report schema, check record, command, timeout, order, exit/gate/scope or scanner change; no
+  workflow change.
+- `tests/test_verificar.py` - five new tests: actual pinned Windows/relative footer projection,
+  foreign/traversal/credential text exclusion, first-section-only, no-footer declaration fallback,
+  and build-evidence assertion projection with unchanged report schema. The existing 32 tests
+  remain.
+- `docs/verification.md` §36 - source citations, actual RED/GREEN and limits.
+
+Verification: RED `Ran 37 tests ... FAILED (failures=5)`; GREEN `Ran 37 tests ... OK`;
+`--self-test` OK and `git diff --check` exit 0. No full verifier, commit, push, CI rerun, browser,
+emulator, cloud, AI, install or app modification.

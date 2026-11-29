@@ -782,6 +782,170 @@ class VerifierTest(unittest.TestCase):
             ["::error title=verifier check failed::e2e-tests (exit 1)"],
         )
 
+    def test_e2e_failure_annotation_prefers_same_spec_stack_location(self) -> None:
+        header = "  1) e2e\\accessibility.spec.ts:21:3"
+        expected = (
+            "::error file=e2e/accessibility.spec.ts,line=90,title=verifier e2e failure::"
+            "e2e-tests failed at e2e/accessibility.spec.ts:90"
+        )
+        windows_footer = (
+            "        at Object.<anonymous> "
+            "(C:\\repo\\e2e\\accessibility.spec.ts:90:5)\n"
+        )
+        relative_footer = "        at e2e/accessibility.spec.ts:90:5\n"
+        for footer in (windows_footer, relative_footer):
+            with self.subTest(footer=footer.strip()):
+                output = (
+                    f"{header} \u203A accessible manual workflow\n\n"
+                    "    Error: locator.click failed\n"
+                    f"{footer}"
+                )
+                with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+                    annotation = self.verificar.e2e_failure_annotation(
+                        "e2e-tests", 1, output
+                    )
+                self.assertEqual(annotation, expected)
+
+    def test_e2e_failure_annotation_ignores_foreign_and_traversal_stack_lines(self) -> None:
+        credential = "ghp_" + "a" * 36
+        header = "  1) e2e/accessibility.spec.ts:21:3 \u203A title\n\n"
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            foreign = (
+                header
+                + "    Error: boom\n"
+                "        at C:\\repo\\e2e\\unknown.spec.ts:90:5\n"
+                "        at C:\\repo\\..\\e2e\\accessibility.spec.ts:91:5\n"
+                "        at C:\\repo\\e2e\\reconciliation.spec.ts:92:5\n"
+            )
+            annotation = self.verificar.e2e_failure_annotation(
+                "e2e-tests", 1, foreign
+            )
+            self.assertEqual(
+                annotation,
+                "::error file=e2e/accessibility.spec.ts,line=21,title=verifier "
+                "e2e failure::e2e-tests failed at e2e/accessibility.spec.ts:21",
+            )
+            credential_line = (
+                header
+                + "    Error: boom\n"
+                f"        at {credential} (C:\\repo\\e2e\\accessibility.spec.ts:93:5)\n"
+            )
+            safe = self.verificar.e2e_failure_annotation(
+                "e2e-tests", 1, credential_line
+            )
+        self.assertIsNotNone(safe)
+        self.assertIn("line=93", safe)
+        self.assertNotIn(credential, safe)
+
+    def test_e2e_failure_annotation_uses_only_the_first_failure_section(self) -> None:
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            no_first_footer = (
+                "  1) e2e/accessibility.spec.ts:21:3 \u203A first\n\n"
+                "    Error: first\n"
+                "  2) e2e/accessibility.spec.ts:69:1 \u203A second\n\n"
+                "    Error: second\n"
+                "        at C:\\repo\\e2e\\accessibility.spec.ts:90:5\n"
+            )
+            self.assertEqual(
+                self.verificar.e2e_failure_annotation(
+                    "e2e-tests", 1, no_first_footer
+                ),
+                "::error file=e2e/accessibility.spec.ts,line=21,title=verifier "
+                "e2e failure::e2e-tests failed at e2e/accessibility.spec.ts:21",
+            )
+            first_footer = (
+                "  1) e2e/accessibility.spec.ts:21:3 \u203A first\n\n"
+                "    Error: first\n"
+                "        at C:\\repo\\e2e\\accessibility.spec.ts:90:5\n"
+                "  2) e2e/accessibility.spec.ts:69:1 \u203A second\n\n"
+                "    Error: second\n"
+                "        at C:\\repo\\e2e\\accessibility.spec.ts:95:5\n"
+            )
+            self.assertEqual(
+                self.verificar.e2e_failure_annotation(
+                    "e2e-tests", 1, first_footer
+                ),
+                "::error file=e2e/accessibility.spec.ts,line=90,title=verifier "
+                "e2e failure::e2e-tests failed at e2e/accessibility.spec.ts:90",
+            )
+
+    def test_e2e_failure_annotation_falls_back_without_a_stack_location(self) -> None:
+        output = (
+            "  1) e2e/accessibility.spec.ts:21:3 \u203A title\n\n"
+            "    Error: boom\n"
+            "    at C:\\repo\\e2e\\accessibility.spec.ts:90:5\n"
+        )
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            annotation = self.verificar.e2e_failure_annotation(
+                "e2e-tests", 1, output
+            )
+        self.assertEqual(
+            annotation,
+            "::error file=e2e/accessibility.spec.ts,line=21,title=verifier "
+            "e2e failure::e2e-tests failed at e2e/accessibility.spec.ts:21",
+        )
+
+    def test_build_evidence_emits_assertion_line_and_keeps_report_schema(self) -> None:
+        credential = "ghp_" + "a" * 36
+        output = (
+            "  1) e2e/accessibility.spec.ts:21:3 \u203A private "
+            f"{credential}\n\n"
+            "    Error: sentinel-value\n"
+            "        at Object.<anonymous> "
+            "(C:\\repo\\e2e\\accessibility.spec.ts:90:5)\n"
+        )
+        record = {
+            "name": "e2e-tests",
+            "command": "npm run test:e2e",
+            "exit": 1,
+            "duration_ms": 5,
+            "stdout_sha256": "0" * 64,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            init_repo(root)
+            (root / "a.txt").write_text("a\n", encoding="utf-8")
+            commit_all(root)
+            captured = io.StringIO()
+            with mock.patch.dict(
+                os.environ, {"GITHUB_ACTIONS": "true"}
+            ), mock.patch.object(
+                self.verificar, "run_check", return_value=(record, output)
+            ), contextlib.redirect_stdout(captured):
+                evidence = self.verificar.build_evidence(
+                    root,
+                    [
+                        {
+                            "name": "e2e-tests",
+                            "command": ["npm", "run", "test:e2e"],
+                            "timeout": 60,
+                        }
+                    ],
+                    60,
+                    "full",
+                    self.verificar.SCOPE,
+                )
+        expected = (
+            "::error file=e2e/accessibility.spec.ts,line=90,title=verifier e2e failure::"
+            "e2e-tests failed at e2e/accessibility.spec.ts:90"
+        )
+        annotations = [
+            line
+            for line in captured.getvalue().splitlines()
+            if line.startswith("::error file=")
+        ]
+        self.assertEqual(annotations, [expected])
+        self.assertNotIn(credential, annotations[0])
+        self.assertNotIn("sentinel-value", annotations[0])
+        self.assertEqual(
+            set(evidence["checks"][0]),
+            {"name", "command", "exit", "duration_ms", "stdout_sha256"},
+        )
+        serialized = json.dumps(evidence)
+        self.assertNotIn(credential, serialized)
+        self.assertNotIn("sentinel-value", serialized)
+        self.assertNotIn("failure_location", serialized)
+
 
 if __name__ == "__main__":
     unittest.main()

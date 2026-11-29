@@ -22,6 +22,23 @@ attribution budget is diagnostic change, not retry-until-green/productrepair.
 Master inspected minimalprojection and independentlypassed32tests/selftest.
 Allocate one seven-path checkpoint/fullverify/focusedreview and exactSHA CI;
 preserve schema/gates, stopunexpectedfailure instead of rerun.
+9a3889a local16/16 clean/stable and focusedreviewAPPROVED, zero blockers.
+AllocateexactSHAfeaturepush/CI; useactualsafelocationforrootcausethen boundedfix,
+not morediagnosticframework or nonblockingconfigpolish before results.
+CurrentCI safeannotationidentified accessibility.spec.ts:21; pushgreen/PRred.
+Allocate source-only cause/reproductionproposal beforeanyproductfix; do not
+guessassertionline or infer stale historicalfocusordering.
+AllocateONEactualApp late-refresh controlledRED after sourceanalysis; existing
+serverreadheld/released in testonlymodule, no fabricateddata/productchange.
+No sourcefix before expectedno-rewind assertion failure; no failed-CI attribution
+from this independentlyforcedordering, no retries/trace/privateaccess.
+ControlledREDstoppedatdiagnosticlocator BEFOREaccept; hostkill+effectiveattempt
+consumedbudget. No Appfix/thirdfixtureexecution. Record unexpectederror-context
+preventiondeviation; don'topen/delete it. Refine existingCI numericassertion
+attribution only, no newlocalruntime or speculativeproductchange.
+Master independentlypassed37tests/selftest/diffcheck for boundedassertion
+projection. One checkpoint/fullverify/review/CI; no more localfixtureattempts,
+no guessedproductfix or furtherdiagnosticframework expansion.
 
 Hand-inV2 packaged and independently checked: approvedmediaunchanged, pinnedscan0,
 ZIPCRC/inventory/entryhashes verified. No further asset/copy polish allocated.
