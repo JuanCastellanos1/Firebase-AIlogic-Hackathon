@@ -2,6 +2,24 @@
 
 ## Resume allocation — November 29, 2026
 
+Hand-inV2 packaged and independently checked: approvedmediaunchanged, pinnedscan0,
+ZIPCRC/inventory/entryhashes verified. No further asset/copy polish allocated.
+Only final exactSHA CI result/operational save remains in this bounded preparation;
+hard release/model/accessibility/judging conditions are not waived by packaging.
+STOPLINE: both69ed923 CI runs failed fullverifier. Allocate one safe sanitized
+artifact diagnostic via existing authenticatedghCLI, no tokeninspection/rawlogs.
+No rerun/repairuntilactualfailedcheck identified; no release progression.
+Authenticatedgh diagnostic denied beforeexecution; do not bypass or retry route.
+Close allowed preparation with local operational WIP only, no fullsuite for
+statusnotes/no push. All remaining effort blocked on actualfailedcheck evidence
+and existing release/approval conditions; labor unmeasured, free-tier intact.
+
+69ed923 docs checkpoint/full16/16 and new sealedpublicboundary independently
+approved;8/8artifacthashes verified. Close that bounded artifact-review task.
+Allocate exactSHAfeaturepush/CI and offline approvedasset hand-in packaging,
+not optionalpolish/newcapture/modelcalls or premature release/submission.
+Actual remaining gates stay open; no floor/permission waiver.
+
 Both47e941c exactSHA CI runs green (PR08:30:41Z/push08:31:18Z), draftPR kept.
 Combine actual reader evidence + operational docs in one checkpoint/fullverify,
 then keyed candidate build/stage and independent sealed-artifact review.

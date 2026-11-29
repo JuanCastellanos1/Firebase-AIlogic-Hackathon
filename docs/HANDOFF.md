@@ -4,6 +4,102 @@
 
 ### Verified checkpoint and active continuation
 
+### Hand-in package ready locally — November 29, 2026
+
+### Autonomous preparation stopped at a real permission boundary
+
+The requested existing-ghCLI diagnostic was rejected by the execution permission
+layer at `gh --version`, before command execution. Agent reported two identical
+denials; the first should have stopped that route. No gh version/auth/download
+ran, no token was read and no raw CI log or artifact was obtained. Do not retry
+or switch accounts/tools/credential routes to bypass the denial.
+
+**Current phase/gates:** Phase8; final C/D OPEN. Source47e941c was independently
+approved, locally16/16 and both CI runs green. Docs69ed923 is independently
+approved and locally16/16 but both latest CI runs FAILED; inner check unknown.
+Remote featurehead69ed923; draftPR#1 open/unmerged with accurate failure status.
+Candidate sealed public boundary69ed923 approved; no release/deploy followed.
+Hand-inV2 ZIP checked/scanned, not uploaded/submitted.
+
+**Exact next step:** only after the denied execution permission is explicitly
+resolved, obtain the named sanitized `verification-evidence` artifact from
+run46244490452 through the newly permitted route. Project evidence.json in-process
+to commit/dirty/tree-stable/ok plus fixed check names/exits/durations. Then assign
+root-cause diagnosis of the actual failed check; no rerun/fix before identification.
+No alternative credential route, artifact-auth workaround or raw logs.
+All delegates idle after operational save; no browser/reader/emulator remains
+assigned. Current operational closure edits are outside69ed923 certification and
+may be preserved as local WIP only; resolve WIP identity with `git log -1`.
+
+```powershell
+git status --short
+git log -2 --format="%H %s"
+# NOT authorized to retry while execution denial remains:
+# gh run download 46244490452 --repo JuanCastellanos1/Firebase-AIlogic-Hackathon --name verification-evidence --dir <new-approved-empty-temp-directory>
+```
+
+**No questions sent to the absent user.** No claim that preparation is a completed
+entry; the failed CI/permission boundary and remaining technical/legal/submission
+conditions are explicit. Do not merge, deploy, upload, accept terms or submit.
+
+**STOP THE LINE: latest checkpoint CI is RED.** Both exact69ed923 runs failed
+in `Run full verifier`: push46244490452 completed08:55:20Z and
+PR46244494373 completed08:54:46Z. Local16/16 remains historical local evidence,
+not CI equivalence. No merge/deploy/release; do not label flakiness or infer cause.
+Master assigned GitHub-sync `ses_dd9a4fc8bffeYnWZq4197dlI93` one new bounded
+existing-ghCLI download of the named sanitized verifier artifact (no login/token
+inspection/raw logs/alternate bypass) after MCP artifact retrieval proved absent.
+Output must be projected to fixed check names/exits and evidence metadata only.
+Receive failed-check identity before any debugger/fix/rerun. V2 ZIP remains a
+candidate with unknown-at-packaging CI, not an approved released entry.
+
+Final credential-free package:
+`C:\Users\acer\AppData\Local\Temp\opencode\shiftrelay-handin-package-20261129-v2.zip`
+SHA-256 `d44069e9822dd9111e05cd6354f3d971e06d700694c4dfa19b5cee95ccc84198`.
+Sibling directory holds the approved v006 MP4, unchanged matching SRT/VTT/
+transcript, authored README/submission/judge-placeholder drafts and hash manifests.
+Sibling `-v2-scan.json` records pinned scanner exit0/zero findings, no allowlist.
+Master independently verified ZIP SHA, CRC, exact9-file inventory, every archived
+entry against disk, approved demo hash and corrected public-copy statements.
+One master text assertion initially failed on a Markdown line wrap; normalized
+whitespace check then passed, no package content changed by master.
+No credentials, keyed stage, raw logs/reader buffers/profiles or accepted terms.
+V1 preserved; V2 supersedes its stale copy, not its media approval.
+
+This is a usable **local candidate package**, not a completed hackathon entry.
+Do not upload, submit, accept terms, enter private judge credentials, merge or
+deploy from it while the recorded gates/approval conditions remain unmet.
+No actual-account information should be added to the public ZIP.
+
+**Current delivery state:** `69ed92321312b29aff848e823a584294363c2aff` is the
+latest fully locally verified and independently approved checkpoint (16/16,
+clean/stable, `08:43:23Z`); app source is reviewed47e941c. Candidate stage
+`Temp/opencode/shiftrelay-release-candidate-20261129-69ed923/` has independent
+**public-artifact boundary approval**, with master-verified8/8 hashes/inventory.
+Sanitized report/manifest/keyless scan/keyed classification are in sibling
+`-evidence/`. This closes that bounded artifact-review task, not final release.
+Manifest review.sha47e941c was a preparation-time snapshot; master subsequently
+regenerated the review bundle for69ed923 in the correct post-verifier order.
+GitHub-sync owns exact69ed923 push/CI and draftPR update; receive actual result.
+
+Independent contract interpretation confirms no variant-by-variant reader matrix
+is written into AC12. The new stale-error capture is real evidence, but remaining
+unsupported status/error capabilities and partial phone-browser identification
+must be reconciled explicitly; neither SCOPE prose nor added sampling creates a
+new threshold. No blanket accessibility/eligibility pass.
+
+An offline credential-free hand-in package is assigned to implementer
+`ses_dd98067a2ffenyKVU5RcI8By02`: approved hash-checked v006 and existing copy/
+captions/judge placeholders only. No upload, submission, terms or new media.
+
+**Hard remaining limits:** final Gates C/D remain open; failed token predicate/
+unknown wire value, model/machine record gaps, remaining accessibility record/
+capability gaps, authenticated final-origin console/CSP/banner smoke, approved
+recovery drill/final-source CI/merge/release, quota headroom/judging recheck and
+publication/private judge entry/submission/legal steps. Completed measurements
+and the new artifact approval must not be reopened solely by stale static labels.
+No further live AI request or destructive recovery is assigned.
+
 Latest remote/code checkpoint47e941c is fully locally verified, independently
 approved and CI-green on BOTH run46242599289 (PR08:30:41Z) and46242593381
 (push08:31:18Z). DraftPR#1 open/unmerged, five scope groups remain. Reader§33

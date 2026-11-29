@@ -11,6 +11,12 @@ not optional polish or repeated completed checks.
 
 ## Verified progress
 
+- `69ed923` documentation checkpoint passed local16/16 and focused independent
+  review; its sealed eight-file candidate public boundary was approved, all
+  hashes/sizes verified independently. No deployment followed.
+- Credential-free hand-in V2 ZIP includes approved unchanged media/captions and
+  accurate drafts; pinned scan found zero patterns and master verified ZIP CRC,
+  complete inventory and every entry hash. No publication or submission followed.
 - Reporting reconciliation and surviving-trigger rejected-accept focus repair
   independently reviewed; exact `47e941c` local verifier and both CI runs passed.
 - One automatic stale-accept NVDA error announcement captured with nonce-proven
@@ -19,6 +25,10 @@ not optional polish or repeated completed checks.
 
 ## What failed and what changes
 
+- Latest `69ed923` push and PR CI both failed inside `Run full verifier`; the
+  inner check is unknown. Local16/16 does not overrule CI. The authenticated
+  sanitized-artifact diagnostic was denied before gh executed; stop at that
+  boundary, do not bypass it or retry the same denied operation.
 - An outside-root reader config omitted dependency resolution. Require
   nonexecuting test discovery before a new runtime permit.
 - Focus repair's first candidate failed. The disabled-trigger guard corrected the
@@ -35,5 +45,6 @@ not optional polish or repeated completed checks.
 ## Remaining limits
 
 Final Gates C/D, model/token-record gaps, remaining reader/device evidence,
-new sealed-artifact review and release/judging conditions are not closed by these
-checks. `docs/HANDOFF.md` carries the exact next action and permission boundaries.
+CI diagnosis and release/judging conditions are not closed by these checks.
+The new sealed candidate's public-artifact boundary was approved, not its final
+release. `docs/HANDOFF.md` carries the exact next action and permission boundaries.

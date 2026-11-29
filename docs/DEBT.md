@@ -15,6 +15,12 @@ Reviewed source: `dbd217cdb4e38606dc6d39285e0fcfc3f5caec78`, November 19, 2026. 
 
 ## November 20 fix-review reconciliation
 
+November29 — N6 permission discipline: gh diagnostic rejected beforeexecution;
+same agent repeated the identical denied presence check once. No command/auth/
+artifact ran. First permission denial must stop the route; never reassign the
+same credential operation to another agent/tool to evade it. Latest69ed923 CI
+inner failure remains unknown and is a blocker, not deferred as acceptable debt.
+
 November 29 — focused reporting review approved af76089 without blockers.
 Group follow-ups in N6/N8, not new debt groups: pair contrast "done" wording with
 verification §25's scope limits on the next substantive docs pass; actual
@@ -23,6 +29,14 @@ scan copy for final sealed-artifact review; update mirrored SCOPE/prose together
 N8 retains verifier tree-stability's known commit+porcelain limitation: an
 intermediate byte-identical restoration is invisible; no stronger integrity claim.
 No final Gate C/D or eligibility approval follows this focused review.
+November 29 — focused docs69ed923 and its sealedpublicartifactboundary approved.
+N6 follow-ups: nonce liveness and later speech baseline are separate reads, not
+the same suffix; prior stale-reader "unverified" ledger note is pre-r3 and now
+superseded for verification§33's single capture; cite validation415–416 precisely.
+N8 traceability: stage manifest's review47e941c is a preparation snapshot before
+the correctly regenerated69ed923 review bundle. Any future deploy must pass
+explicit --project; stage's emulator config is inert for Hosting. These are
+nonblocking notes, not new execution requirements or release approval.
 
 November 29 — rejected-accept candidate extends restoration to the surviving
 open-task trigger and guards disabled-node consumption. Durable baseline RED,
