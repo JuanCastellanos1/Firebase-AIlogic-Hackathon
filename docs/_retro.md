@@ -11,6 +11,10 @@ not optional polish or repeated completed checks.
 
 ## Verified progress
 
+- Latest `d3316d5` passed local16/16, focused independent review, and both
+  exact-SHA CI events. Safe diagnostic annotations now expose fixed check
+  identifiers and bounded known E2E source locations without new raw output.
+  Earlier intermittent CI failures are not called repaired or flaky.
 - `69ed923` documentation checkpoint passed local16/16 and focused independent
   review; its sealed eight-file candidate public boundary was approved, all
   hashes/sizes verified independently. No deployment followed.
@@ -25,6 +29,10 @@ not optional polish or repeated completed checks.
 
 ## What failed and what changes
 
+- A controlled refresh reproduction stopped at a fixture locator before the
+  intended assertion; it did not establish an App defect. Its unexpected default
+  error-context generation is a capture-prevention deviation, not proof of clean
+  contents. No speculative queue fix followed and no third attempt was assigned.
 - Latest `69ed923` push and PR CI both failed inside `Run full verifier`; the
   inner check is unknown. Local16/16 does not overrule CI. The authenticated
   sanitized-artifact diagnostic was denied before gh executed; stop at that

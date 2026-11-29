@@ -39,6 +39,22 @@ attribution only, no newlocalruntime or speculativeproductchange.
 Master independentlypassed37tests/selftest/diffcheck for boundedassertion
 projection. One checkpoint/fullverify/review/CI; no more localfixtureattempts,
 no guessedproductfix or furtherdiagnosticframework expansion.
+d3316d5 local16/16 clean/stable and focusedreviewapprovedzero blockers.
+Allocate exactSHA CI attribution then actualassertionsourcediagnosis; endparser
+expansion afterthiscut. Defernonblockingwording/stack-prefixhardening.
+d3316d5 pushedexactSHA; pushCI46279637576 pendinginitialread, PRrunnotyetseen.
+No newsourcechangeswhilewaitingforactualfailurelocation, no gatewaiver.
+Actualfinalread: d3316d5 BOTH CIgreen(push15:44:47Z,PR15:45:36Z).
+Closeboundeddiagnosticcut, no more parserexpansion/historicalfailure-rateclaim.
+Remainingeffort belongs to genuinefinalconditions, not completedcheckreplays;
+finalC/Dremainopen and no merge/deploy/submission authorized by CIalone.
+
+User requested remainingrequirements verification. Rebaseline to minimumwritten
+checks: offline exacttoken projection preflight/machineprovenance, physicalbrowser
+metadata preflight (consumed0devices, no repeats), recoverytarget documentation/
+artifact integrity (no destructive drillrequired), and distinctreader carrier map.
+Retaincompletedmeasurements. No freshAI/Auth/QAdeploy/rollback budget inferred
+before reviewedplan and actualpermission/consent boundary.
 
 Hand-inV2 packaged and independently checked: approvedmediaunchanged, pinnedscan0,
 ZIPCRC/inventory/entryhashes verified. No further asset/copy polish allocated.

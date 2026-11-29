@@ -1,5 +1,96 @@
 # ShiftRelay — closure handoff (November 19, 2026)
 
+## SESSION CLOSED — November 29, 2026, orderly closure at explicit user confirmation
+
+One local WIP documentation commit preserves the final operational records. No push, merge,
+deploy, upload, submission, terms acceptance, visibility change, deletion or branch cleanup was
+performed. Every branch, artifact and the approved local hand-in package are retained.
+
+### Repository state at closure
+
+- Branch `feat/hackathon-ideation`; remote feature head `d3316d5`; `main` unchanged and unmerged.
+- Draft PR #1: https://github.com/JuanCastellanos1/Firebase-AIlogic-Hackathon/pull/1 — open/draft.
+- Exact-SHA CI for `d3316d51b699b234b389e690d8d249f65c7004c0`: push run `46279637576` success
+  `15:44:47Z`; pull_request run `46279641347` success `15:45:36Z`.
+- Local verifier on that SHA: `ok=true`, `dirty=false`, `tree_stable=true`, 16/16 checks exit 0,
+  finished `15:33:32Z`; independent focused review approved with no blockers.
+- This closure commit is operational documentation only and is **not** covered by that evidence.
+
+### Phase and gates
+
+- Phase 8 delivery. Gates 0/A/B previously closed; **final Gates C/D remain OPEN**
+  (`gate_c_eligible=false`, five residual scope groups).
+- App source of record is the reviewed `47e941c` content, carried forward unchanged; later commits
+  are diagnostics and documentation. `main` has no reviewed source and must not be treated as
+  released.
+
+### Decisions this session
+
+- A destructive rollback drill is **not** required by the cited merge contract; recovery is
+  documented and its targets verified instead. Containment/restoration deploys remain unapproved.
+- The `generationConfig.maxOutputTokens === 2048` predicate is a genuine written requirement; the
+  historical result stays `false` with the wire scalar unmeasured and cause unknown. No
+  retrospective inference, no automatic retry.
+- Historical Nano 4 compatibility provenance for the named runs remains owner-accepted; no new
+  served-model-ID requirement was invented.
+- Reader/focus evidence is judged by distinct capabilities, not by every failure permutation.
+
+### Verified this session (bounded)
+
+- Canonical deny-all reference: 690 bytes, `a217d884…63dd9`; application Rules LF `0b877ada…76d9`
+  equal to `00c2b2e:firestore.rules`. No cloud mutation.
+- Recovery copy `Temp/opencode/shiftrelay-recovery-copy-20261129-e5544ce0/`: five deployed public
+  assets matched all historical pins over 5 unauthenticated same-origin GETs; master re-verified
+  5/5 hashes, sizes and inventory.
+- Token preflight r2 (`…shiftrelay-token-verification-preflight-20261129-r2/`): offline self-check
+  34/34 with truthful `not_observed|pending|projected|unprojectable|error` states; **not executed
+  live**, so the predicate is still unmeasured.
+- Reader carrier plan r1 (`…shiftrelay-reader-carriers-20261129-r1/`): three distinct carriers
+  prepared offline with 18/18 self-checks and freeze mismatch 0; **not executed**.
+- Phone metadata probe: retained adb present, 0 attached devices, no fields read; exact physical
+  browser version remains unverified. Prior physical touch/zoom/contrast evidence stands.
+- Earlier stale-accept NVDA error capture (§33) and rejected-accept focus fix remain valid.
+
+### Open questions
+
+- Token wire scalar and cause; requires a fresh single-call permit, approved served-asset identity
+  and human packet consent.
+- Hosted authenticated console/CSP and mode-banner smoke; existing helpers are not safe unchanged
+  and need an in-process fail-closed classifier.
+- Minimum unrepresented reader carriers (workspace error, queue refresh, cloud confirmed).
+- Exact physical-phone Chrome version; a device must be attached.
+- Whether the remaining residuals justify merge under the retained approval, or defer to the
+  judging window.
+
+### Exact next step
+
+If work resumes, the smallest safe increment is **not** a new feature: obtain approved served-asset
+identity for `https://shiftrelay-hybridai-2026.web.app`, then decide on one bounded token call
+(one POST, projection installed before the click, human consent, abort on first failure, no retry)
+and/or execute the prepared reader-carrier run through the safe wrapper. Otherwise treat this
+repository as a prepared candidate: review the five residual groups and decide merge explicitly.
+
+```powershell
+git status --short
+git log -3 --format="%H %s"
+git rev-list --left-right --count HEAD...origin/feat/hackathon-ideation
+node "C:/Users/acer/AppData/Local/Temp/opencode/shiftrelay-token-verification-preflight-20261129-r2/selfcheck.mjs"
+node "C:/Users/acer/AppData/Local/Temp/opencode/shiftrelay-reader-carriers-20261129-r1/offline-check.cjs"
+# NOT authorized while no permit: live AI call, deploy, rollback, merge, upload, submission
+```
+
+Suggested skills on resume: `verification-before-completion`, `git-workflow-and-versioning`,
+`handoff`.
+
+### Retained artifacts
+
+- Hand-in package: `Temp/opencode/shiftrelay-handin-package-20261129-v2.zip`
+  (`d44069e9…4198`), approved v006 demo `dcbbdac0…4d8` with unchanged captions.
+- Sealed candidate genuinely built from reviewed app bytes: `69ed923` stage, public-artifact
+  boundary approved (not a release).
+- Sanitized evidence and reports under `Temp/opencode/`; repository evidence in `.git/opencode/`
+  certifies `d3316d5`, not this closure commit.
+
 ## Active resume — November 29, 2026
 
 ### Verified checkpoint and active continuation
@@ -117,6 +208,84 @@ only boundedline; no formattedfooter => existing declarationfallback. Report
 schema/commands/exits/gates and App/E2E assertions untouched. Next seven-path
 checkpoint/fullverify, focusedreview and exactSHA CI. No claim that unitfixture
 line90 is the historicalfailedassertion.
+
+d3316d51b699b234b389e690d8d249f65c7004c0 master-validatedfull16/16
+clean/stablefinished15:33:32Z and independentreviewer
+`ses_dd80eb018ffedok8xoW0YnIIQ6` APPROVEDzero blockers. GitHub-sync same
+session owns exactnormalpush/newCI/DRAFTPR. Read safe assertion-location metadata
+on completedfailure, distinguish footer-derivedline from fallbackdeclaration.
+No more diagnosticframework expansion or uncontrolledlocalfixture. Once actual
+assertionknown, route precise source diagnosis and one bounded regression/fix.
+Ordinary existingCIlog still contains usualcheckoutput; only the new projection
+excludes raw titles/errors/stacks. No claim of suppressing all existingCIlogs.
+
+d3316d5 remoteverified afternormalpush. PushCI46279637576 started15:39:30Z,
+pendingatfirstread; PRrunnotyetcreatedatthatread, do notinferabsencepermanent.
+DraftPR#1 exactheadd3316d5/open/unmerged, restrictions preserved. Nextpublic
+metadataread must locate anymatchingPRrun and exactconclusions, project only
+knownspecpath/numericline from new failureannotations; no gh/artifactroute.
+
+**Latest exactCI outcomes:** d3316d5 push46279637576 SUCCESS15:44:47Z and
+PR46279641347 SUCCESS15:45:36Z (masterdirectpublicAPIverified), local16/16 and
+independent focusedreview alreadyapproved. Github-sync same session updates
+DRAFTPR conclusions. Reviewedwork and priorlocalhandoffhistory are on feature
+branch; main still gated/unmerged. Currentlateroperationalnotes are outside that
+immutable checkpoint, not certified by its report.
+
+End bounded CI-attribution expansion: check/spec/assertion diagnostics shipped,
+no historicalcause/repair claim. Earlier failedaccessibility assertion remains
+unknown; controlledrefreshfixture did not establish an Appbug. On recurrence use
+the nowavailable safe assertion annotation for precise diagnosis, do not rerun
+blindly or use the failedfixture as proof.
+
+Next substantive delivery action must target actual remaining written conditions,
+not repeat completed artifact/reader/contrast/touch checks or blindly merge.
+Known blockers remain tokenpredicatefalse/wireunknown and model/machine record,
+unrepresented requiredstatus/error capabilities/phone-browser metadata, final
+hosted smoke/recovery/release flow and judging/publication/legal conditions.
+No newliveAI/runtimebudget/destructive recovery/publication assigned. Full
+project/release/submission completion is NOT established by the latestCIgreen.
+
+### User-requested remaining-requirements verification
+
+User explicitly asks to verify the remaining requirements. Planner
+`ses_dd7fbc1e9ffe84CnCkZq51qxQX` mapped actual citations: executed destructive
+rollback drill is NOT a documented merge prerequisite; verify recovery targets/
+steps, don't perform deny-all/restoration automatically. The failed token
+predicate is a written requirement, not invented; historical Nano4 provenance
+accepted, no new served-model-ID requirement. Fresh livecall/packet consent
+still requires bounded reviewed execution, not automaticquota/retry.
+
+Phone preflight `ses_dd7faae1effefr5kEiqmssASeB` ran once: retainedadb present,
+0device rows, no fields queried. Safeprojection fixture passed, no serials
+emitted. Exactphonebrowser version remains unverified; priorphysicaltouch done.
+Report: `Temp/opencode/shiftrelay-physical-browser-metadata-20261129/`.
+
+Master verified canonicaldenyall reference690bytes/a217d884… and current
+RulesLF0b877ada… equal reviewed00c2b2e source, no cloud mutation. The old
+stage directory exists but dist/index.html and firestore.rules are missing.
+Do not claim a complete retained recovery target. Implementer
+`ses_dd7f7cdbbffehQrnkfFFrCvgpq` checks known sanitized historicalhashrecords,
+and may retrieve max5pinnedpublicsame-origin assets only if fullpins available;
+no rebuild/deploy/restore/privateconfig/unknown-body tooloutput.
+
+Implementer `ses_dd7f9c0bbffe9VaUpO2l3qKOY5` prepares OFFLINE token equality
+projection fixtures+contemporaneous nonidentifying machine metadata plan; no
+AI/browser/auth call assigned. Debugger `ses_dd7f7403dffenbJzMcKKqUEw8b`
+maps minimum remainingdistinct reader carriers, not exhaustivefailurevariants,
+before a single safe consolidated local validation plan.
+Next receive these evidence/preflight reports, verify safety and assign only
+actually missing authorized checks. No main merge or release claimed.
+
+Token preflight r1 is source-grounded but not execution-approved: its unknown/
+error path could leave a pendingpromise without a truthful result; UA-CH is not
+exactOSbuild and desktopmodel mayempty; localSDKpin alone is not servedprovenance.
+Master assigned offline r2 explicitstatus/count/fivebooleans, safeWindowsmetadata
+plan and mandatoryservedidentity preflight, preview-deriveddigest and scoped
+cleanup. No actualscalar/body/headers/privatevalues may leaveprocess. Current
+requestmaxTokens false remains historical; no freshcall/humanconsent inferred.
+Recovery-stage completeness issue remains an actual target-readiness check, NOT
+a requirement to execute destructive containment/restoration before merge.
 
 The requested existing-ghCLI diagnostic was rejected by the execution permission
 layer at `gh --version`, before command execution. Agent reported two identical

@@ -15,6 +15,12 @@ Reviewed source: `dbd217cdb4e38606dc6d39285e0fcfc3f5caec78`, November 19, 2026. 
 
 ## November 20 fix-review reconciliation
 
+November29 — d3316d5 assertionprojection approvednoblockers. N6 phrasing:
+rawtitles/errors are excluded from the new projection, not from pre-existing
+ordinaryCIlog output. N8 pin formattercitations toPlaywright1.65.1; greedy
+prefix/section-boundary ambiguity safely fallsback/boundedline, optionalhardening
+when nexttouchingparser. No nextparser-expansion budget allocated.
+
 November29 — N6 controlledrefreshfixture failed before its intended assertion
 (accessible button name changes to Refreshing while read held). Earlier host
 stderr killed one wrapper invocation; effective run then timedout. No productRED

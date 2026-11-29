@@ -2,6 +2,27 @@
 
 ## Resume — November 29, 2026
 
+**Requirements verification clarification:** an executed destructive recovery
+drill is not established as a merge prerequisite by PUBLISH§6/workflowD;
+previous broad summaries overstated that condition. Recovery documentation and
+usable retained targets must still be verified. Canonical690-byte deny-all
+reference and reviewedRules identities checked; the original local QA stage is
+currently incomplete, so recovery-copy verification remains open, no cloud
+rollback authorized. Phone metadata probe found0devices; prior touch evidence
+stands and exactbrowser record remains incomplete. Token exact-match preflight
+is offline only; no new AI request or retrospective wire-value inference.
+
+Latest reviewed/pushed checkpoint is
+`d3316d51b699b234b389e690d8d249f65c7004c0`: full local16/16 clean/stable,
+independent review approved, pushCI46279637576 success15:44:47Z and
+PRCI46279641347 success15:45:36Z. It includes safe failure-check/spec/assertion
+metadata diagnostics; App source remains the previously reviewed47e941c.
+Earlier CI accessibility failures are not causally resolved or called flaky.
+The controlled refresh fixture never reached its RED assertion; no speculative
+queue/focus product repair was made. Main remains unmerged; draftPR#1 contains
+the source and exactCI links. Final C/D/model/accessibility/release conditions
+remain open; hand-inV2 and approved sealedpublicboundary remain candidates only.
+
 Reviewed fix `47e941c8f1b66b9540790d22197037b7f5179d35` passed local full16/16
 and both exact-SHA CI runs: PR46242599289 success08:30:41Z and
 push46242593381 success08:31:18Z. PR#1 remains draft/open/unmerged.
