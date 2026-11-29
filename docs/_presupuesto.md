@@ -2,6 +2,18 @@
 
 ## Resume allocation — November 29, 2026
 
+Checkpoint af76089 full16/16 clean/stable SHA-matched and focused review approved.
+Delegate exact reviewed feature push/CI; no merge/release permission inferred.
+User requests autonomous completion without questions. Prioritize one existing
+failed-accept focus blocker: one durable RED, minimal shared-mechanism correction,
+one combined success/failure regression command and local static/unit checks.
+No optional polish/new live AI spend; no retry-until-green or weakened bar.
+
+Repair candidate/documentation inspected; two factual reporting errors corrected.
+Record overwritten failed-run artifacts and extra combined command as deviations.
+Allocate one eight-path fix commit, one full verifier and focused review; stop on
+new failure. No extra reproduction or artifact reconstruction budget.
+
 Retain completed gates and original deadline; do not repeat framing/build.
 Allocate one bounded pass for the five handoff wording notes, targeted tooling
 tests/self-test/diff check, then a clean checkpoint/full verifier/focused review.

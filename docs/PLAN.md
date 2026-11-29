@@ -494,3 +494,34 @@ command with the original accessibility spec plus the new regression (`--retries
 23.1 s, exit 0), plus typecheck, lint and unit checks all exit 0. No new dependency, no test id, no
 production test hook. Denied/stale/error focus paths, speech and reader evidence remain open, and
 the diff needs review before commit.
+
+## Dated addition - rejected-accept focus repair (November 29, 2026)
+
+Existing-mechanism repair of the rejected-acceptance failure form. The §31 success-path correction
+was approved as-is; a read-only diagnosis identified this separate, previously uncovered path: with
+the server rejection committed while the task stayed `open`, the surviving `Accept task` trigger
+re-enabled without focus, and it had no entry in `triggerRefs`.
+
+Files in this cut (two, plus evidence docs):
+
+- `src/Handover.tsx` - the accept target matches task id plus `open` or `accepted` and is no longer
+  cleared when `onAction` resolves `false`; the target is consumed only when focus lands (existing
+  `activeElement` guard retained), a `disabled` node short-circuits the attempt, and the accept
+  control now registers its ref. No new state, timeout, polling or abstraction; `feedback` remains a
+  dependency.
+- `e2e/focus-regression.spec.ts` - one appended test using the existing fixture: keyboard accept,
+  pending commit (disabled), error commit with the unchanged open task (enabled), `settleAccept(false)`,
+  then accept focused and no resolve button. The original success test and assertions are unchanged.
+- `docs/verification.md` §31.8 and `CONSTRAINTS.md` - dated measured-result record only.
+
+Verification: one targeted RED via the safe wrapper (exit 1; only the new focus assertion failed),
+then combined `focus-regression` + `accessibility` specs `--retries=0`. The first combined execution
+failed 3/3 focus assertions; after the `node.disabled` correction a second combined execution passed
+`3 passed` (24.5 s). Typecheck, lint and 121 unit tests exit 0. Both combined executions are recorded
+because the requested budget was one.
+
+Limits: one forced ordering, one machine. Post-refresh absent-own-trigger retention, other accept
+failure forms, denied/stale/error focus and reader announcements remain unverified, and this fix has
+no physical-device verification (the previously completed physical core-touch evidence is
+unchanged); the broad AC12/Q4 residual is open. No threshold, fixture, requirement or gate was
+lowered or waived, and the diff still needs review before commit.

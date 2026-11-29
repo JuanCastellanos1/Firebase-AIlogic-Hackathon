@@ -77,25 +77,27 @@ export function Handover({
   const [form, setForm] = useState<OpenForm | null>(null);
   const [text, setText] = useState("");
   const triggerRefs = useRef(new Map<string, HTMLButtonElement>());
-  const focusAfterSubmit = useRef<{ taskId: string; state: Task["state"] } | null>(null);
+  const focusAfterSubmit = useRef<{ taskId: string; states: readonly Task["state"][] } | null>(null);
 
   const pending = feedback?.tone === "pending";
 
-  // Resolve/reopen/accept replace the trigger; wait until the task state that renders the surviving
+  // Resolve/reopen/accept replace the trigger; wait until a task state that renders the surviving
   // trigger has committed before focusing it, so the focus cannot land on the removed button. While
   // the acceptance is still pending that trigger renders disabled and cannot take focus, so keep the
   // target until focus actually lands: consuming it there would strand focus on BODY for the
-  // confirmed commit that enables the same button. `feedback` is a dependency for that commit.
+  // confirmed or rejected commit that enables the same button. `feedback` is a dependency for
+  // those commits.
   useEffect(() => {
     const target = focusAfterSubmit.current;
     if (target === null || form !== null) {
       return;
     }
-    if (!tasks.some((task) => task.id === target.taskId && task.state === target.state)) {
+    if (!tasks.some((task) => task.id === target.taskId && target.states.includes(task.state))) {
       return;
     }
     const node = triggerRefs.current.get(target.taskId);
-    if (node === undefined) {
+    if (node === undefined || node.disabled) {
+      // A disabled trigger cannot take focus; keep the target for the commit that enables it.
       return;
     }
     node.focus();
@@ -120,11 +122,11 @@ export function Handover({
   }
 
   async function submitAccept(task: Task): Promise<void> {
-    // Record before awaiting: the confirmed task state can commit before this promise resumes.
-    focusAfterSubmit.current = { taskId: task.id, state: "accepted" };
-    if (!(await onAction(task, "accept"))) {
-      focusAfterSubmit.current = null;
-    }
+    // Record before awaiting: the outcome can commit before this promise resumes. An acceptance ends
+    // either open (rejected) or accepted (confirmed), so both states keep the surviving trigger
+    // eligible; the target stays until focus actually lands.
+    focusAfterSubmit.current = { taskId: task.id, states: ["open", "accepted"] };
+    await onAction(task, "accept");
   }
 
   async function submitForm(task: Task, action: "resolve" | "reopen"): Promise<void> {
@@ -132,7 +134,7 @@ export function Handover({
     if (confirmed) {
       focusAfterSubmit.current = {
         taskId: task.id,
-        state: action === "resolve" ? "resolved" : "accepted",
+        states: [action === "resolve" ? "resolved" : "accepted"],
       };
       setForm(null);
       setText("");
@@ -213,6 +215,13 @@ export function Handover({
                         aria-label={`Accept task: ${task.title}`}
                         onClick={() => void submitAccept(task)}
                         disabled={pending || busy}
+                        ref={(node) => {
+                          if (node === null) {
+                            triggerRefs.current.delete(task.id);
+                          } else {
+                            triggerRefs.current.set(task.id, node);
+                          }
+                        }}
                       >
                         {busy ? "Accepting…" : "Accept task"}
                       </button>

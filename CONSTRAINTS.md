@@ -62,4 +62,15 @@ statements are superseded.
 | Q5 | Verified pinnedGitleaks8.30.1 reports no source/build leaks and npm productionaudit reports0vulnerabilities after scopedgRPC fix. **November 25, 2026:** the redacted scan for `6e19b6a` (no allowlist, 0 findings, exit 0) was accepted by the independent reviewer and the `00c2b2e` sealed-stage approval is retained; the final new sealed-artifact review remains pending. Finalpublicartifact review and independentreview closure remain open. Private devconfiguration is stored outside repository, never excluded through a scan allowlist. |
 | Q6 | One genuine FirebaseAI Logic ONLY_ON_DEVICE localhost generation reported with sourceon_device. No genuine cloud or intended-hosted-origin completion yet; downloaded component namednano_v3_gpu_component, so exactNano4 compatibility remains unproven. **November 25, 2026:** the owner accepted the historical ADR 0006/FAQ mapping for the named localhost/hosted runs; a new payload identity is unknown, which limits only future identity claims, and no served-model ID or literal SDK field is required. |
 
+**Dated measured-result addition - November 29, 2026 (no threshold change).** The rejected-acceptance
+form is now measured: with the server rejection committed while the task stays `open`, the surviving
+`Accept task` trigger re-enables and receives focus, and no `Resolve task` trigger exists
+(`docs/verification.md` §31.8). In the same combined run the original confirmed-accept focus test and
+the `e2e/accessibility.spec.ts` keyboard path still pass (`3 passed`, `--retries=0`), with typecheck,
+lint and 121 unit tests exit 0. That is one forced browser ordering plus the existing automated
+checks: the post-refresh absent-own-trigger retention case, other accept failure forms, denied/stale
+focus paths and reader announcements remain unverified, and this fix has no physical-device
+verification (the previously completed physical core-touch evidence is unchanged). No threshold,
+fixture, requirement or gate is waived or lowered; the broad AC12/Q4 residual stays open.
+
 Current source may be ahead of that checkpoint during live integration; re-run and inspect evidence before any new gate claim. Product usefulness/user timing claims require actual external evidence if made; the November 23 decision omits that research and forbids validated-impact claims rather than requiring participant sessions for delivery. Final accessibility/model claims still require actual evidence, not mocks or permission alone.

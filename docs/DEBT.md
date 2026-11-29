@@ -15,6 +15,27 @@ Reviewed source: `dbd217cdb4e38606dc6d39285e0fcfc3f5caec78`, November 19, 2026. 
 
 ## November 20 fix-review reconciliation
 
+November 29 — focused reporting review approved af76089 without blockers.
+Group follow-ups in N6/N8, not new debt groups: pair contrast "done" wording with
+verification §25's scope limits on the next substantive docs pass; actual
+checkpoint supersedes pre-commit HANDOFF snapshots; preserve a durable hashed
+scan copy for final sealed-artifact review; update mirrored SCOPE/prose together.
+N8 retains verifier tree-stability's known commit+porcelain limitation: an
+intermediate byte-identical restoration is invisible; no stronger integrity claim.
+No final Gate C/D or eligibility approval follows this focused review.
+
+November 29 — rejected-accept candidate extends restoration to the surviving
+open-task trigger and guards disabled-node consumption. Durable baseline RED,
+initial candidate combined failure and corrected combined 3-pass result are
+reported; full clean-checkpoint verification/review still required. Post-refresh
+absent-own-trigger retention and resolve/reopen form failure paths remain explicit,
+not passed or waived. Two combined executions exceeded the requested one-command
+limit; retain that process deviation even though the second followed a causal fix.
+Metadata subsequently showed RED/first-candidate failure artifacts were overwritten
+by later commands; no unique per-run copy existed. Console outcomes remain but raw
+failure artifacts cannot be audited. Preserve unique artifacts before any future
+execution; no retrospective reconstruction or stronger evidence claim.
+
 November 25 — N6 focus-retention correction: a later tasks or feedback commit can
 focus a retained target if the own enabled trigger did not render at the matching
 commit. The successful-accept fix retains this scoped limitation; no denial/error

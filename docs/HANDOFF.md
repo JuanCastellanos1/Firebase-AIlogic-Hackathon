@@ -2,6 +2,48 @@
 
 ## Active resume — November 29, 2026
 
+### Verified checkpoint and active continuation
+
+`af760899ea8ba86190415afb28c5564d5c51b2d1` saves the eight-path reporting
+batch. Master validated full 16/16 evidence, clean/stable tree, matching SHA,
+finished `2026-11-29T08:05:07Z`; focused reviewer
+`ses_dd9a9291bffeyCFs1qOCr6x9Lz` APPROVED with no blockers. Final C/D remain
+open (`gate_c_eligible=false`, five residual groups). Later edits are excluded.
+
+User requests autonomous completion without questions, deadline under a day.
+No optional polish or new live AI budget; existing legal/publication/free-tier
+boundaries remain. GitHub-sync `ses_dd9a4fc8bffeYnWZq4197dlI93` owns normal
+push of exact reviewed af76089 and exact-SHA CI/retained draft PR, never local
+uncommitted work. Receive its result; do not poll or duplicate the push.
+
+Implementer `ses_dd9a8f1a0ffe1Jb1Xy4k1T142X` owns one RED/GREEN repair of
+rejected accept with a surviving open-task trigger, using the existing ref/effect
+mechanism. No docs/commit/full verifier assigned yet. Receive expected RED and
+combined success/failure GREEN before accepting code. Post-refresh absent-trigger
+scope stays explicit. Read-only diagnosis: `ses_dd9ab9944ffeLkYzeWedWPI9ca`.
+Next: inspect repair evidence, record bounded results and review/verify a clean
+fix checkpoint; preserve reporting approval independently from final release.
+
+Repair candidate received and actual diff inspected: existing target supports
+open/accepted, accept ref registered, disabled-node guard retains pending target.
+Baseline RED failed at new focus assertion; first combined candidate had three
+focus failures, then corrected combined command passed three tests; typecheck,
+lint and 121 units reported passed. Two combined runs exceeded the assigned
+single-command scope and are not erased by causal correction. Durable evidence
+recording in verification/PLAN/CONSTRAINTS is active with the same implementer.
+No full-verifier/current-fix approval yet. Original accessibility/success tests
+and fixture unchanged. Known absent-own-trigger and failure-form limits remain.
+
+Durable record corrected after master inspection: earlier success-path correction
+was approved, never rejected; this is a separate uncovered failure path. Metadata
+inspection found only `.last-run.json` after later tests: RED/first-candidate
+failure artifacts were not uniquely saved and are no longer retained. Console
+results remain the only run record; baseline backup covers earlier checkpoint
+artifacts only. No raw failure contents were opened. This loss and the extra
+combined execution are explicit process deviations, not waived or reconstructed.
+Next save exactly eight dirty paths as one local fix checkpoint, run full verifier
+once, and obtain independent focused review before accepting/pushing the fix.
+
 - Phase 8 retained; final Gates C/D open. No completed framing/build gate reopened.
 - Initial state confirmed: HEAD `1319b94b80196782517e8620f5221f39e88da57b`,
   branch `feat/hackathon-ideation`, only this file dirty. Fetch succeeded; feature

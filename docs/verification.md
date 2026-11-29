@@ -4257,6 +4257,115 @@ denied, stale and error accept paths remain unexercised. The raw RED artifacts
 opened, read or parsed; the original failure directory under `.git/opencode/playwright/` was
 untouched.
 
+### 31.8 Dated continuation - rejected-accept focus repair evidence (November 29, 2026)
+
+Scope: repair of one previously uncovered acceptance failure form in `src/Handover.tsx` and one
+durable assertion appended to `e2e/focus-regression.spec.ts`, following approval of the §31
+success-path correction. This entry records measurements already taken
+in the Phase 6.5 step; it ran no browser, emulator, verifier, Auth, cloud, AI or Git action, and it
+edited no earlier record or artifact. `docs/HANDOFF.md`, `docs/DEBT.md`, `docs/_project.md` and
+`docs/_presupuesto.md` are master's concurrent edits and were left untouched. No threshold, fixture,
+requirement or gate changed.
+
+Trigger: a read-only diagnosis identified the rejected-acceptance form, which §31.2 had not covered;
+the approved §31 success-path correction and its records stand. With `onAction` resolving `false`
+and the task still `open`, `submitAccept` had matched only `accepted` and cleared the one-shot
+target, so the re-enabled `Accept task` trigger never received focus; that control was also absent
+from `triggerRefs`. §31.2's sentences "the target is still matched on task id and state" and
+"`submitAccept`/`submitForm`, the clear-on-failure path ... unchanged" are superseded for
+`submitAccept`/the target match by this continuation only. The §31.1-31.7 RED/GREEN records and
+their limits stand unchanged.
+
+Baseline was the clean tree at `af760899ea8ba86190415afb28c5564d5c51b2d1`; `HEAD` was unchanged
+after the work. Exact identities:
+
+| path | baseline sha256 | final sha256 |
+|---|---|---|
+| `src/Handover.tsx` | `F4E3D1A83B9AEB29237E00508C0393FD5FF3D4395A00CA1869D3ADCF46E445AD` | `AF1864FDEBE41A12454303C489EEB573B8F937A3432F63D060E9254AC4FA626F` |
+| `e2e/focus-regression.spec.ts` | `35138B9E160E2B80E2BA5AA3500B341D4D4BF53E491E0496C61546D60C83C194` | `0C1F1FFCC8486A8E101A1553540027BE909605D0F5BE64C4A8030F82377FF9F3` |
+| `e2e/fixtures/handover-focus-harness.tsx` | `FF6A2EE735507CAC2D60C3CA4D1B2990244FF9F00AED5BDAFA5B8FDC33C90C2C` | unchanged |
+| `e2e/accessibility.spec.ts` | `0932DBF23C3B5D4125CE49B178685675C21F27E5C53D1A22FB9BD7C0EEAE4FB0` | unchanged |
+
+**RED - one targeted execution against the pre-fix source.** The appended test uses the existing
+fixture and forces: keyboard `Enter` on the real accept control; pending feedback commit (accept
+disabled); error feedback commit with the task unchanged and still `open` (accept enabled); then
+`settleAccept(false)`. Every wrapper command below was preceded by
+`$env:PATH = "$PWD\node_modules\.bin;$env:PATH"`.
+
+| item | value |
+|---|---|
+| command | `py -3 scripts/firebase_safe.py emulators:exec --project demo-shiftrelay --only auth,firestore "playwright test e2e/focus-regression.spec.ts --retries=0"` |
+| result | exit **1**; original success test passed (1.4 s); new test failed (10.8 s) |
+| failure | only line 98 `await expect(accept).toBeFocused()`: `Expected: focused`, `Received: inactive`, target present and enabled |
+| fences | pending `accept` disabled, error commit `accept` enabled, `resolve` count 0: all passed; no setup or unrelated failure |
+
+**First combined GREEN - failed; deviation recorded.** The requested budget was one combined
+execution. The first combined execution was:
+
+```powershell
+py -3 scripts/firebase_safe.py emulators:exec --project demo-shiftrelay --only auth,firestore "playwright test e2e/focus-regression.spec.ts e2e/accessibility.spec.ts --retries=0"
+```
+
+Exit **1**, `3 failed`: accessibility line 90 (21.5 s), original focus regression line 66 (11.0 s),
+new regression line 98 (11.0 s); each asserted trigger was present and enabled and every failure was
+`Received: inactive`.
+
+A second combined execution was therefore run after one source-grounded correction. That correction
+was derived from the failure, not a blind retry, but this does not erase the deviation: **two**
+combined executions were run where one was requested, and the first one failed.
+
+**Correction - existing mechanism only.** The failure is consistent with the focused `Accept task`
+button remaining `document.activeElement` while it is `disabled`, so the `activeElement === node`
+consume guard consumed the target on the pending commit before meaningful focus landed. The repair,
+still with no new state, timeout, polling or abstraction:
+
+- the accept target matches task id plus either `open` or `accepted` (`states` list), and it is no
+  longer cleared when `onAction` resolves `false`;
+- the target is consumed only when focus lands (existing `document.activeElement === node` guard,
+  retained), and the effect short-circuits on `node.disabled` because a disabled trigger cannot take
+  focus;
+- the accept control registers its ref like resolve/reopen; `feedback` remains a dependency.
+
+**Final combined GREEN and static checks.** Same combined command as above, after the correction:
+
+| item | value |
+|---|---|
+| result | exit **0**, `3 passed` (24.5 s): accessibility 15.2 s, original focus regression 753 ms, new rejected-accept regression 715 ms |
+| static/unit | `npm run typecheck` exit 0; `npm run lint` exit 0; `npm run test:unit` 7 files / 121 tests exit 0 |
+
+The original success test and every existing assertion are unchanged: the spec diff is 33
+insertions, 0 deletions. The fixture and `e2e/accessibility.spec.ts` are byte-unchanged
+(`FF6A2EE7…`, `0932DBF2…` above). `git diff --numstat` for this cut: `20 11 src/Handover.tsx`,
+`33 0 e2e/focus-regression.spec.ts`.
+
+**Artifact retention - metadata only.** Before any test, `.git/opencode/evidence.json`
+(`7888CB43…`), `review.sha` (`58D0D2DD…`), `review.patch` (`98A90D04…`) and the prior Playwright
+output were byte-copied to `%TEMP%\shiftrelay-focus-baseline\`; all three hashes were identical after
+the work. That pre-copy proves only the earlier checkpoint artifacts, not the RED or first-combined
+failure files.
+
+After all runs, metadata listing (no file contents opened) shows `.git/opencode/playwright/`
+contains only `.last-run.json`, **45 bytes**, SHA-256
+`91D1C43004802CD49950D78EB11C8FA7D05DA8FFFFE219A8B13B2F561BC00903`, last write
+`2026-11-29 03:10:48` local, identical in size and hash to
+`%TEMP%\shiftrelay-focus-baseline\playwright\.last-run.json`. The failure directories named in the
+RED and first-combined console output are **not present**; they were not copied before the later
+runs, and the shared per-run output directory did not durably preserve them. No `error-context.md`,
+screenshot or `trace.zip` from those runs was opened, read or parsed, and their absence is a
+retention limit of this record, not proof they did not exist. No verifier run, `evidence.json`
+regeneration, commit or push occurred.
+
+**Limits (not waivers).** One machine, loopback only, one forced rejection ordering: no failure-rate,
+recurrence-absence, soak or scheduler-ordering claim follows. The post-refresh absent-own-trigger
+case is explicit and unverified: if a matching task state commits but no own enabled trigger ever
+renders, the target stays and a later feedback commit could focus that trigger; no refresh workaround
+was added. Other accept failure forms (denied membership, stale version, thrown network error),
+denied/stale/error focus, resolve/reopen pending windows, acceptance speech and real-reader
+reconfirmation remain unexercised; the §26 and §31.6 limits stand. The RED and first-combined
+failure artifacts were not durably retained, so only the console result strings above record those
+runs. No WCAG, Q4, AC12, privacy, eligibility or gate verdict follows; the broad AC12/Q4 residual
+remains open and nothing is waived.
+
 ## 32. Durable verification record - newest V1 cloud result, bounded acceptances and residual-only scope (November 25, 2026)
 
 Scope: documentation and reporter metadata only. No runtime, network, browser, model, Rules,

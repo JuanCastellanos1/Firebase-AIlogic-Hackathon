@@ -65,3 +65,36 @@ test("accepted task committed while accept feedback is pending must not strand f
 
   await expect(resolve).toBeFocused();
 });
+
+test("rejected accept returns focus to the surviving open-task trigger", async ({ page }) => {
+  await page.route("**/__handover-focus-harness.html", (route) =>
+    route.fulfill({ status: 200, contentType: "text/html", body: HARNESS_HTML }),
+  );
+  await page.goto("/__handover-focus-harness.html");
+
+  const accept = page.getByRole("button", { name: "Accept task: Fixture task" });
+  const resolve = page.getByRole("button", { name: "Resolve task: Fixture task" });
+  await expect(accept).toBeVisible();
+
+  await accept.focus();
+  await page.keyboard.press("Enter");
+
+  await page.evaluate(() => {
+    window.__fixture.commit({
+      feedback: { taskId: "fixture-task-1", tone: "pending", message: "Sending" },
+    });
+  });
+  await expect(accept).toBeDisabled();
+
+  // The server rejects: the task stays open, so the accept trigger itself survives and re-enables.
+  await page.evaluate(() => {
+    window.__fixture.commit({
+      feedback: { taskId: "fixture-task-1", tone: "error", message: "Rejected by the server." },
+    });
+  });
+  await expect(accept).toBeEnabled();
+  await page.evaluate(() => window.__fixture.settleAccept(false));
+
+  await expect(accept).toBeFocused();
+  await expect(resolve).toHaveCount(0);
+});
