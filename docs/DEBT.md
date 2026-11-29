@@ -15,6 +15,23 @@ Reviewed source: `dbd217cdb4e38606dc6d39285e0fcfc3f5caec78`, November 19, 2026. 
 
 ## November 20 fix-review reconciliation
 
+November29 — stale-refresh real-App regression preflight approved for ONE controlled
+RED, not final Gate C or historical-CI attribution. Grouped N6/N8 followups:
+immediate freeze/free-port check adopted in master runtime assignment; post-hard-
+assert server/count checks cannot be claimed executed in RED; incoming route.fetch
+re-entry and outgoing-context guard asymmetry are harness limits; one-rAF released
+metadata may lag assertions; task-id wording and arm-consumer calls-delta precision
+may be tightened only when next touching the harness. No focus assertion removed,
+no clock/timeout weakened, no cumulative source approval or production fix implied.
+
+November29 — focused docs checkpoint5846cac APPROVED/no blockers after16/16
+clean/stable exactSHA verification. N6 grouped followups: name run-local console
+classifier PLAN§6 path explicitly in verification§38; add missing trailing newline
+on next verification touch; newest HANDOFF now names checkpoint/pendingCI.
+Reader two-attempt and smoke setup stops remain blocking evidence gaps, not debt
+waivers. New10KB smoke orchestration is unreviewed, not covered by capture runner
+review and not auto-runnable; review before renewedAuth. No finalC/D approval.
+
 November29 — d3316d5 assertionprojection approvednoblockers. N6 phrasing:
 rawtitles/errors are excluded from the new projection, not from pre-existing
 ordinaryCIlog output. N8 pin formattercitations toPlaywright1.65.1; greedy

@@ -1,5 +1,17 @@
 # ShiftRelay — Three-slice implementation plan
 
+## Bounded correction — stale refresh ordering (November 29, 2026)
+
+- `src/App.tsx`: monotonic refresh generation gates success/error/finally alongside
+  the auth epoch; an older completed read cannot overwrite a newer acknowledged state.
+- `e2e/focus-regression.spec.ts`: append a real-App/emulator held-read regression,
+  reusing reviewed served-session wrapper control, without changing existing tests.
+- `docs/verification.md` and `docs/PUBLISH.md`: bounded controlled RED/GREEN evidence,
+  not retrospective attribution of the historical CI failure.
+- Controlled outside-root same-harness RED/GREEN measured the defect and correction.
+  Durable suite regression, full clean-commit verification, fix review and exact-SHA
+  CI remain required before accepting/pushing the correction.
+
 ## Current scope change — November 23, 2026
 
 Delivery preparation artifact: `docs/demo/README.md` will hold the English narration,

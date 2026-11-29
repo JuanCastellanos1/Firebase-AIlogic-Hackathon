@@ -931,6 +931,43 @@ readiness wait before the held-read precondition) is not executed. The `§27` re
 stale-accept state, physical-Android touch, 200% zoom and contrast records stand; AC12/Q4, WCAG and
 every gate are unmoved.
 
+**Dated follow-up — November 29, 2026 (third attempt, zero announcements).** Under an explicit user
+permit and after reviewer `ses_dd73a5090ffe5SCSZbHSeAEOx2` GO with master's 18/18 and freeze-0 replay,
+one final local run (`20:12:37Z–20:13:24Z`, exit 1) reached every preparation fact, launched NVDA once
+(known Speech Viewer window) and proved the queue carrier's channel liveness, but its trigger did not
+complete: the typed stop was `uncaught_error`/`uncaught`, so **0 announcements and 0 focus facts** exist
+and the other two carriers were not reached. Record
+`941e75753bcecf95b1fddb57cc3bd72c47fa2eccd2a832bd49637d2a4b5d1d49`; `docs/verification.md` §37.6.
+This is not evidence of app silence or a defect, and the third attempt is spent: the three
+announcements stay unmeasured, no fourth run follows without a new user decision, and AC12/Q4, WCAG and
+every gate remain unmoved.
+
+**Dated follow-up — November 29, 2026 (fourth attempt: queue refresh and cloud status captured).** Under
+an explicit user permission, reviewer GO and master's 18/18/freeze-0 replay, one local run
+(`20:27:16Z–20:28:05Z`, exit 1) launched NVDA once and captured **two of the three** target
+announcements, each with nonce-proven liveness, a DOM text match and a separate focus enum: the Handover
+queue refresh failure (`refreshErrorStatus`, nonce `bd2c02f005af7225`, focus `refreshTrigger`) and the
+cloud `status-confirmed` status (`cloudConfirmStatus`, nonce `4cbbb9a02433b197`, focus enum `body` only,
+not a focus pass). The workspace `error` observation stopped at liveness with `document_value_absent`
+before its trigger — observer unreadability, not app silence — so that announcement stays unmeasured and
+the earlier blanket "all three unmeasured" wording no longer describes the current status. Record
+`34b2291a063be157fa9511363ad2a36a31594c0096b61c86b9b73efacb024c58`; `docs/verification.md` §37.7.
+Whole AC12/Q4, WCAG and every gate remain open, the other required error/focus limits are not waived, and
+the fourth attempt is spent: no fifth run without a new user decision.
+
+**Dated follow-up — November 29, 2026 (durable stale-refresh regression: RED on baseline, GREEN on
+the fix).** One controlled local synthetic pair was measured with the same frozen durable spec and
+outside-root config, after the minimal `src/App.tsx` read-generation guard. RED restored the exact
+`5846cac` App blob (`e2fbfc9...`) for one run: exit 1, `1 failed (23.1 s)`, failing at the post-release
+`expect(resolve).toBeEnabled()` (spec line 278) as the older completed read rewound the acknowledged
+task. GREEN restored the exact candidate bytes (`75087251...`): exit 0, `1 passed (13.0 s)`, with the
+server still `accepted` v2, `Resolve` enabled and focused and `Accept` gone. The test holds one actual
+completed pre-accept server read through the reviewed served-module wrapper; the existing focus-harness
+tests and `accessibility.spec.ts` are unchanged. Offline: typecheck 0, targeted lint 0, one discovered
+test, 26 contract checks 0 failures. No full e2e suite, full verifier, commit, push, deploy or merge
+follows, and no CI or release claim is made. Record: `docs/verification.md` §39, artifacts
+`Temp/opencode/shiftrelay-stale-refresh-durable-20261129-r1/`.
+
 ## 14. Open items before submission
 
 Status as of November 20, 2026 (earlier wording kept where still true):

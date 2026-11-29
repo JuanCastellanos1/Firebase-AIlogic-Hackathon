@@ -1,6 +1,195 @@
 # ShiftRelay — closure handoff (November 19, 2026)
 
+## Current fix checkpoint preparation — November 29, 2026
+
+Proven stale-refresh defect fixed in App.tsx (refresh generation; candidate hash
+75087251…), durable real-App test appended to existing focus-regression.spec.ts.
+Controlled original-source RED / unchanged-harness candidate GREEN and durable
+baseline RED / candidate GREEN are retained; final semantic count/comment refinement
+is unexecuted until the full verifier. Historical CI ordering remains unproven.
+
+Master inspected actual source/test diff. Next: exactly9 owned paths in one local
+fix checkpoint, ONE full verifier on clean committed SHA, then independent fix
+review and delegated feature push/CI. Resolve actual SHA/result from Git/evidence.
+No retry on unexpected verifier failure; no main merge yet.
+
+Reader now has2 new target announcements captured (queue/cloud), workspace observer
+unreadable. Fourth budget spent, no fifth assigned. AI helper reviewed GO with
+master91/91 offline replay; permit unused because paired browser remains offline.
+User must open paired profile, then fresh probe/preview and USER in-app consent+Send.
+Other device/runtime/mode/hosted current-source/final release conditions stay open.
+
+## Renewed continuation — explicit user permission, November 29, 2026
+
+User requested completion/main and answered **Authorize both checks**: ONE corrected
+THIRD reader attempt and ONE live AI token check, with separate real in-app packet
+consent before AI send and no retries. Prior stop/budget statements below remain
+history; this is the explicit new runtime decision, NOT a gate waiver.
+
+- Reader implementer `ses_dd74a8835ffeyyNtPejGd8xalZ` prepares minimum r3 readiness
+  wait correction OFFLINE, real helper RED/GREEN/freeze/discovery; no third runtime
+  until reviewed and separately assigned.
+- Token implementer `ses_dd715d186ffejDhQxtLV7z4CDC` prepares minimum reviewed-helper
+  integration and offline privacy/one-shot proof; NO Auth/AI until preflight GO.
+- GitHub-sync `ses_dd71f9d65ffepWfQzX0WBhG6cU` reads5846cac exactCI conclusions once
+  and may update draft body only; no push/merge.
+- Master browser status read: paired-offline,0browsers. User must open correct paired
+  profile/enable extension; no reconnect polling, pairing workaround or browser launch.
+  This metadata-only connection check did not execute either newly permitted runtime.
+
+CurrentHEAD5846cac;4 master operational docs dirty from post-checkpoint notes.
+Receive the three assigned results, review supported corrections, then bounded
+execution/human handoff. Never treat current CI or consent authorization as proof.
+
+CI conclusion received: exact5846cac run46303825171 FAILURE20:02:32Z and
+46303829910 SUCCESS20:04:13Z; PR#1 open/draft exacthead. NOT green; no merge.
+Same GitHub agent now owns ONE targeted run-event/check-annotation projection
+(fixed check names/exits and allowlisted spec/numericline only), plus truthful
+mixed-CI draftbody update. No status polling/rerun/rawlogs/artifacts/gh route.
+Cause/check unknown until actual safe metadata; no historicalfailure inference.
+
+Reader r3 offline received/master-replayed:18/18,failures[],freeze28mismatch0,
+harness18885fc6…,checker59091c57…,freeze8290d2fd…,appaa5ba607… unchanged.
+Minimal15s bounded helper waits for heldread armed instead of immediatecheck;
+agent recorded source-bound fakecontrol RED-A/RED-B/GREEN. Same reader reviewer
+re-reviews newdiff before ONE user-authorized third runtime; no execution yet.
+
+Reader r3 reviewerGO/no blockers received; master now assigned exactTHIRD
+safe-wrapperruntime to sameimplementer,immediatefreeze/ownedprocesspreflight,
+0retry/restart/cloud/AI/captureleak. Setupfailure consumes. No fourth run or
+speculative repair. Receive sanitized carrier/cleanup result; don'tpoll.
+
+Token offlineintegration22/22 received,projection unchangedr2 3a2ba6cb…,
+mutationtests caughtmissinglatch/leakedrequest. No livehelperyet: oldpreviewhelper
+uses bodies:true capture, not permitted. Master assigned minimum preserved-copy
+delta to preview/finish helpers: installprojectionbeforehumanSend,allowlistedread
+thenuninstall,removebodycapture; actualchangedbranchesOFFLINEstubtests+review
+beforeAuth/runtime. StaticdeployedmaxTokens2048 fact is not wireproof.
+
+Third reader returned:20:12:37–20:13:24Z,exit1,uncaught_error/uncaught. Allprep
+true,NVDA1,queuechannelnonce/baselineproved;queue triggerdidnotcomplete,0automatic
+announcements/0DOMfocus,other2notreached. NO appsilence/defect inference;all3remain
+unmeasured. Captureaudit reports0unexpectedartifacts,ownedgracefulNVDAquit and
+0ownedports/processes. Thirdpermitspent,no fourthwithoutUSERdecision.
+Source-onlydebugger now narrows queue triggerexception;readerimplementer records
+concise result inverification/PUBLISH. No runtime/helperrepair assigned.
+Artifact `Temp/opencode/shiftrelay-reader-carriers-20261129-r3-execution/`.
+
+CI safeattribution received:failedrun46303825171 eventpush,exact5846cac,
+e2e-tests exit1,allowlisted e2e/accessibility.spec.ts:90;footer/fallbackunknown.
+Masterread90=Resolvebuttonfocus afteracceptsuccess89,notcauseproof. PRbody now
+mixedCI accurate,draft/open,mainunchanged. Freshdebugger
+`ses_dd70d185affebX51oLfw2rAuX4` owns source-onlyfocus/refreshdiagnosis and
+deterministicrealAppregressionproposal. No runtime/repair/assertionweakening yet.
+
+Readerdiagnosisestablished captureState calls trigger() withoutrequiredpage,
+blockingall3callbacks. User explicitlyauthorizedONEFOURTHcorrectedrun viaquestion.
+Sameimplementerprepares preservedr4 awaittrigger(page),actualfunctionoffline
+regression andremainingtrigger/probe staticaudit before review;no runtimeyet.
+
+CIfocusdebugger source-supportedstale-refresh overwrite reachable;masterdoesNOT
+acceptuniquehistoricalcause/inferredrunordering asproved. Same debugger prepares
+OFFLINErealApp held-actualread-result regression using knownserved-modulewrapper,
+notunverifiedRunQuerytransport,notpropsfixture. Semanticcontrolbeforeoldresult
+release;no productionfix/runtime untilfrozenpreflightreview andoneREDassignment.
+Existingapprovedfocusregressions remainapprovedwiththeirboundedclaims.
+
+Tokenhelperintegrationreceived,preserved-copyactualflow/Pythonbranchtests60/60
+masterindependentlyreplayedexit0. Reviewer `ses_dd7064e56ffeMb9vhkuG85Tu8l`
+assessesfullpreview/finishrawchannelremoval/latch/digest/identity/cleanup before
+runtime. Agent's Copy-Itemoldprobe-asfresh command rejected;docsclarification
+assigned, actualfresh6GEThardgate required. No liveAuth/AI yet.
+Artifact `Temp/opencode/shiftrelay-token-onepass-helper-20261129-r1/`.
+
+Readerr4received/masterreplayed18/18/freeze28mismatch0:trigger(page)minimalfix,
+realcaptureState dependencyseam regression RED-Bcaughtmissingargumentbeforepoll,
+GREENexactpage/probe/focus. Harnessca5b391b…,checkerf80eab19…,freeze6691fc63….
+Same reviewerchecksnewdiffbeforeONEuser-authorizedFOURTHruntime. No runtimeyet.
+
+TokenreviewNO-GO:oldshape-valididentityrecordcouldpassasfresh;previous60suite
+stubbedgate. SameimplementerminimumOFFLINEfix nowrequiresactualtimestamp<=5min,
+origin/exactapprovedpath/hash/size,consumeoncebyrenameperrun,norecorddeletion.
+Realgateadversarialtestsadded,notstubbed. Alsofixedtypedparsefailure+ownedcleanup,
+firstfinishattemptlatch/perrunmediafilename safetyrequirements;no liveAuth/probe/AI.
+Same reviewerre-review after masterreplay beforehumanhandoff.
+
+Readerr4reviewGO/noblockers;masterassignedexactFOURTHsafe-wrapperruntime,
+immediate18/freeze/ownedresourcespreflight,1worker0retry,captureprevention and
+ownedgracefulcleanup. Userpermitnowassigned,setupfailureconsumes,no fifth.
+Receiveactual3carrierresultbeforeclaiminganyAC12progress;don'tpoll.
+
+Fourth reader result: master inspected report.json, 20:27:16–20:28:05Z, exit1
+partial/document_value_absent/liveness. Queue refreshErrorStatus captured with
+fresh nonce + matched DOM alert, focus refreshTrigger. Cloud cloudConfirmStatus
+captured with fresh nonce + matched DOM status, focus BODY (not a focus pass).
+Workspace observer unreadable before trigger, nonce unproved: not app silence.
+Now 2 target announcements measured, 1 unmeasured. Owned NVDA gracefully quit,
+ports0, freeze0, capture audit0 unexpected. Fourth spent, no fifth assigned.
+Same implementer records verification/PUBLISH; do not repeat completed captures.
+Artifact: `Temp/opencode/shiftrelay-reader-carriers-20261129-r4-execution/`.
+
+Token binding r2 received; master replayed 91/91 exit0: actual fresh-gate adversarial
+fixtures, rename-once/hash session binding, finish atomic marker, typed owned cleanup
+and per-run recording. Baseline-r1 preserved; flow/projection unchanged. Same
+reviewer checks fixes before one fresh probe/preview/human-consent/finish.
+No live connection/probe/Auth/AI executed.
+
+Token fix-only reviewer GO/no blockers; master91/91 replay already satisfies
+offline precondition. Separate metadata-only browse.status now still paired-offline,
+0 browsers. Live permit NOT assigned/spent: user must connect paired profile first.
+Do not probe/Auth/preview/Send or poll connection while absent. After user ready,
+one fresh6GET/preview may be assigned; USER alone consents/clicks Send; finish once.
+
+CIcontrolledREDreviewGO/noblockers;masterassignedONEfrozenrealAppsafe-wrapperRED
+afterimmediate13/freeze/srcidentity/freeportscheck.Readerportsreleased.
+ExpectedproductREDonlyafterheldopenv1/controlResolvefocus/serveracceptedv2/fresh
+refreshsettledthenoldrelease. Setupfailureconsumes,no retry/sourcefix/GREENyet.
+Reviewer'sglobalworkflowpathcorrectionrequested(phasefilesarenotinrepo);
+boundedGO—notformalC. Receive actualsanitizedcontrol/assertions beforeguardfix.
+
+CONTROLLED RED reproduced and master inspected evidence.json: heldactualopenv1;
+acceptedserverv2+Resolvefocused;afteroldreleaseDOMResolve0/Accept1/BODYwhile
+serveracceptedv2. Softenabled +hardfocusfailed,posthardassertcrosschecksNOTexecuted
+(servervaluesfrompreassertreleasedrecord). Exit1,1attempt,45.1s,baselineunchanged.
+Reviewerconfirmedglobalinstructions,boundedGOstands. HistoricalCIcauseunknown.
+Master now assigns src/App.tsx-onlymonotonicrefreshgenerationguard +ONEsamefrozen
+harnessGREEN;candidateApphashdeltaexplicit,otherapp/harness/configunchanged,
+NO reblessingbaseline/noassertionweakening. No fullverify/commit/pushyet.
+
+AppminimalgenerationguardGREENpassed;masteractualAppdiff+evidence-green.json
+inspected:oldreleaseResolve1/Accept0/focusResolve/serveracceptedv2,finishnonlocal0.
+Samefrozenharness/configbytes;onlyAppbaselinehashdeltaexpected,notreblessed.
+Static typecheck/lint/unit121passedreported. Productionfixnotyetaccepted/committed.
+Implementer `ses_dd6f38636ffesti42H6B4Di7vL` now appendsdurablerealAppregression
+toexistingfocus-regression.spec.ts,realbaselineRED/candidateGREENmax2runswith
+guaranteedAppbyterestoration,uniqueevidence/captureprevention,thendocsrecord.
+PLANupdatedforthesepaths. No fullsuite/commit/pushuntilactualdurableevidence.
+
+Durableregressionreceived/masterinspectedactualApp+testdiff:existingfocusfile
+append183lines,actualoldreadrealAppcontrol,baselineREDatpostreleaseResolveenabled,
+candidateGREENallassertions;App75087251restoredverified. Existingtestsunchanged.
+Two finalprecisioneditsassigned:historicalorderingunprovencomment,semanticlocator
+countwaitsafterfocusinsteadofone-shotcounts. No targetedrerun;fullpostcommit
+verifierwillcoverfinalexactbytes. Verification/PUBLISHboundedproofrecordpresent.
+Next inspectfinaldiff,combine9ownedpathscheckpoint,ONEfullverifier,fixreview,
+thenfeatureCI. No mainmerge/finalgatesfromtargetedGREEN.
+
+CIregressionfrozenr1received/masterreplayed13/13,wrapperidentity/capture/release
+tests+transformshape/discoverygreen,harness/baselinemismatch0. Sourceunchanged.
+Reviewer `ses_dd701238effeuAi3j70nzKpbDw` checksdeterministicacceptcontrolbefore
+oldreadrelease/safety beforeONEcontrolledRED. Mustwaitreaderownedportsreleased.
+No sourcefix/runtime yet. Artifact `Temp/opencode/shiftrelay-stale-refresh-focus-20261129-r1/`.
+
 ## Current stop — November 29, 2026, user-action boundaries
+
+**Latest checkpoint:** `5846cac84123c0949399257a524c86bafa0958f5` is now on origin
+feature branch and draft PR #1. Master verified local16/16 clean/stable evidence
+finished19:51:44Z, matching post-verifier review.sha; independent docs-only review
+APPROVED/no blockers. Normal delegated push succeeded, remote exactSHA verified.
+CI runs46303825171 and46303829910 were in_progress on the single read; NOT yet
+green. PR https://github.com/JuanCastellanos1/Firebase-AIlogic-Hackathon/pull/1
+remains open/draft, main unchanged. These later operational notes are outside that
+immutable checkpoint. No automatic CI polling/rerun.
 
 **Not ready / not merged.** User approved main merge conditional on gates, not a
 quality waiver. Current app source remains reviewed47e941c; served assets remain
@@ -22,11 +211,12 @@ old00c2b2e (fresh6GET hashes matched19:40:05Z). Final C/D remain OPEN.
 - No push, merge, deployment, publication, terms acceptance or submission performed.
   Phone exact-browser metadata/runtime records and required mode evidence remain open.
 
-Exact next step: receive the pending smoke docs/report corrections from
-`ses_dd749eb02ffe1rtAJnoqXNtuc0`, inspect actual additive diff, then preserve one
-bounded documentation checkpoint if authorized/permitted. Do not start another
-browser/reader/AI attempt. On user return explain these blockers rather than
-presenting the candidate as ready. Existing approved demo/hand-in package retained.
+Exact next step: user opens/pairs the correct browser and decides on renewed
+bounded checks (including third-reader decision and actual AI packet consent).
+Before another authenticated run, review the new orchestration helper source/tests.
+A later single exactSHA CI conclusion read may record5846cac outcomes; no rawlogs,
+gh/artifact workaround or blind rerun. Do not start another browser/reader/AI
+attempt automatically. Existing approved demo/hand-in package retained.
 
 Smoke corrections received; master read verification§38 and inspected combined
 reader/PUBLISH diff. Corrected consumed execution and unreviewed orchestration are

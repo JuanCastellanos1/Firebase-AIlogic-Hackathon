@@ -1,6 +1,27 @@
 # ShiftRelay — Project State
 
+## Proven refresh correction — November 29, 2026
+
+Stale read ordering defect reproduced on real App/emulators; minimal App.tsx
+generation guard and durable regression delivered with RED/GREEN evidence.
+Final exact test bytes await one post-commit full verifier and independent fix
+review; no current-source release/main merge claim. Existing5846cac mixed CI is
+not waived by targeted GREEN. Two additional reader statuses now measured;
+workspace observer unreadable remains a gap. AI permit unused/browser offline.
+
+## Renewed explicit checks — November 29, 2026
+
+User authorized ONE corrected third reader attempt and ONE live AI token check;
+AI send still waits for separate in-app packet consent. No retries/quality waiver.
+Offline correction/integration preparation assigned before review/runtime.
+Master status confirms paired browser offline; user opening correct profile is
+required before hosted work. Merge remains conditional on actual gates/CI.
+
 ## Current release stop — November 29, 2026
+
+Checkpoint5846cac is pushed to feature/draftPR#1: local16/16 clean/stable and
+focused docs-only review approved. ExactSHA CI46303825171/46303829910 pending at
+single read, no greenclaim; main unchanged. Later operational notes uncertified.
 
 No merge/release: reader two-attempt budget exhausted before any reader; required
 three carriers still unmeasured. Hosted smoke execution stopped beforeAuth because

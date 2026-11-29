@@ -155,6 +155,8 @@ function WorkspaceHeader({
 
 export default function App() {
   const guard = useRef(createSessionGuard());
+  // Monotonic read generation: a refresh started before a confirmed transition must not apply after it.
+  const refreshGeneration = useRef(0);
   const [phase, setPhase] = useState<Phase>("starting");
   const [user, setUser] = useState<User | null>(null);
   const [membership, setMembership] = useState<Membership | null>(null);
@@ -248,22 +250,23 @@ export default function App() {
 
   async function refresh(): Promise<void> {
     const epoch = guard.current.snapshot();
+    const generation = ++refreshGeneration.current;
     setRefreshing(true);
     setRefreshError(null);
     try {
       const [nextTasks, nextActivities] = await Promise.all([readTasks(db), readActivities(db)]);
-      if (!guard.current.current(epoch)) {
+      if (!guard.current.current(epoch) || generation !== refreshGeneration.current) {
         return;
       }
       setTasks(nextTasks);
       setActivities(nextActivities);
     } catch (error) {
-      if (!guard.current.current(epoch)) {
+      if (!guard.current.current(epoch) || generation !== refreshGeneration.current) {
         return;
       }
       setRefreshError(describeFailure(error));
     } finally {
-      if (guard.current.current(epoch)) {
+      if (guard.current.current(epoch) && generation === refreshGeneration.current) {
         setRefreshing(false);
       }
     }

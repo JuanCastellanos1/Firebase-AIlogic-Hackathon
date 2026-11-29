@@ -1,6 +1,67 @@
 # ShiftRelay — Time and Scope Budget
 
+## User-authorized new bounded checks — November 29, 2026
+
+Explicit question answer grants ONE corrected third reader attempt and ONE live
+token check, no retries; actual packet consent separate. Allocate minimum offline
+source-bound readiness repair/integration tests + safety review first. Browser
+currently paired-offline; no reconnect loop. Exact checkpoint CI read once only.
+No new feature/helper platform/billing/legal/publication/submission budget.
+Exact5846cac CI mixed: onefailure/onesuccess. Allocate ONE safeannotation
+failure-attribution read, then source diagnosis of identified check only.
+No blind CIrerun/guessrepair or mainmerge budget while red.
+Thirdreader r3 minimumwait offline18/18/freeze0 independentlyreplayed; allocate
+fix-only safetyreview then oneuser-authorizedruntime ifGO. No unbounded waits,
+newcarriers or retry budget.
+Reader r3 independentGO:ONE user-authorizedTHIRD runtime assigned,preflight
+freezecheckfirst,setupconsumes. No fourthrun/runtimefix/automaticretrybudget.
+Token22/22offlineproofreceived;minimaloldhelperintegration/removalofbodycapture
+assignedOFFLINEwithactualbranchtests. No liveexecutionuntilsafetyreview, no
+newcaptureplatform or claimhistoricaltokenresolved.
+Thirdreader consumed:NVDAchannelproved butuncaughtqueue-triggerstop,0announcements.
+Endreaderexecution;source-onlynarrowdiagnosis+concisedurableadditiononly.
+No fourthbudget inferred;tokenintegration/CIattributionremainactive.
+CI identifiedaccessibility:90accept->Resolvefocusassertion. Allocate source-only
+rootcause/regressionplan beforeboundedRED/GREEN,no guessedAppfix/noCIrerun.
+UserexplicitlygrantedONEFOURTHreaderafterdefinitemissingpageargumentdiagnosis.
+Allocateoneargument+actualfunctionregression/preflightreviewbeforeexecution.
+CIfocusreachableoverwritehypothesis getsOFFLINErealAppregressionprep only;
+historicalcauseunknown,no productionrepairbeforeexpectedcontrolledRED.
+Tokenactualhelper60/60independentlyreplayed;allocateboundedfullhelperprivacyreview.
+Rejectoldidentitycopyasfreshness;actualnewprobe required. No runtimebeforeGO.
+Readerr4actualfunctionoffline18/18/freeze0masterreplayed;fix-onlyreviewbefore
+ONEauthorizedfourthrun. No extraAppfeature/harnessdiagnosticplatformscope.
+TokengateNO-GOoldrecordaccepted;minimalactualfreshness/pins/origin/one-usefix
+withrealgatetests(notstub)andtypedcleanup assignedOFFLINE. No livebudgetspent.
+Readerfourthfix-onlyGOreceived:ONEFOURTHruntimeassigned,setupconsumes,no fifth
+budget. TokenandCIregressionremainseparate,no concurrentemulatorruntime.
+Fourth reader consumed: 2 captures (queue/cloud), workspace observer unreadable.
+Retain measurements; end reader budget, no fifth. Owned ports released for CI RED.
+Token binding r2: master replayed91/91; fix-only review before GO + connected browser.
+No additional helper expansion or live execution yet.
+Token GO received,master91replaydone;connectionpreflightpaired-offline0browsers.
+HoldunusedONEAIpermituntilUSERconnects;no probe/Auth/connectionretryloop.
+CIregressionGO:ONEcontrolledREDassignedserializedafterreadercleanup,immediate
+freezecheckfirst.No productionfix/GREENuntilactualexpectedfailure.
+ControlledREDexpectedfocus/state-rewindreproduced;masterinspectedevidence.
+AllocateminimalApprefreshgenerationguard +ONEunchangedharnessGREEN,staticchecks;
+no retry/secondfix/fullverify/checkpointuntilactualGREENandreview.
+ControlledsameharnessGREENpassedandmasterinspectedminimalAppdiff/evidence.
+Allocatedurableregressioninexistingfocusfile+max2baselineRED/candidateGREENruns,
+noCIallowlist/newfixtures. Then onecombinedcheckpoint/fullverify/fixreview/CI,
+notretryuntilgreen. Otherreleasegapsremainindependent.
+DurablebaselineRED/candidateGREENpassed2targetruns;masterdiffinspected.
+Finalsemanticcount/commentprecision(noextraRT);allocateonecombined9path
+checkpoint/fullverifier/fixreview/featureCI,next realreleasegaps independent.
+CIrealAppregression13offlinechecksindependentlygreen;boundedpreflightreview
+beforeONEcontrolledRED,serializeafterreadercleanup. No productionfixbeforeRED.
+
 ## Current stop allocation — November 29, 2026
+
+Bounded checkpoint5846cac saved, master16/16 clean/stable evidence verified and
+independent docs-only approval received. Delegated normalfeaturepush succeeded;
+draftPR updated, exactSHA CI2runs pending at single read. Stop runtime/helper
+expansion; no merge/mainpush/release budget while actual gates unmet.
 
 Hosted smoke execution spent at browser-disconnected preflight,0Auth/capture.
 No automatic retry; report "permit not consumed" rejected. Newly created10KB

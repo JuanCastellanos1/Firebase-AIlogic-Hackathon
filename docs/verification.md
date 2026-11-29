@@ -4845,6 +4845,81 @@ Roots (outside the repository): `Temp/opencode/shiftrelay-reader-carriers-202611
   held-read precondition — is **not executed**, and no speculative repair or harness change is made
   here.
 
+### 37.6 Third attempt under explicit user permission: typed uncaught stop, zero announcements
+
+Authorization and review: one third execution under an explicit user permit (resolving the two-attempt
+rule for this attempt only), reviewer `ses_dd73a5090ffe5SCSZbHSeAEOx2` GO with no blockers, and master
+replay of the offline checker 18/18 with freeze mismatch 0. Pre-run recheck passed on the saved fixture
+(HEAD `5846cac`, app sources `aa5ba60702798739f23c120a9b7c31b0c5221ad87f92f1a0e4bf29876c76ef4a`,
+harness `18885fc62569cfed5870fe0e1ab2ed6b563ffe4edd7b619a930ee74e24af2f50`, checker
+`59091c57…`, freeze `8290d2fd17a1c6866e0c95802bea7f44fde260db52336f13c51096a084c5b34e`), with
+0 NVDA processes, six owned ports free and no browser running.
+
+One local synthetic run through the approved wrapper, `20:12:37Z`–`20:13:24Z`, exit **1**,
+`1 failed (31.1s)`; record `20:12:51.470Z`–`20:13:23.047Z`, `partial` / **`uncaught_error`** /
+`uncaught`. All seven preparation facts were true, including `workspaceHeldBeforeReader`, so the
+awaited held-read correction worked. NVDA launched **once** (`20:13:07.437Z`, 159 ms after prep) with
+one known Speech Viewer window (`w-656874`, title SHA-16 `a2a6f7a5123d5328`, length 27, envelope 2.6).
+
+| Carrier | Reached | Liveness nonce | Auto | DOM / focus |
+|---|---|---|---|---|
+| `queue-refresh-error` | yes | proved, 1 read, `9354922f976af0e2` (baseline 975 chars) | `captured=false`, `reads=0` | `carrier="none"`, `visible=false`, `textMatched=false`, `triggerOk=false`, focus `none` |
+| `cloud-confirmed` | no | — | — | — |
+| `workspace-load-error` | no | — | — | — |
+
+The queue trigger did not complete: an exception outside the typed waits ended the run and the fixed
+enum recorded `uncaught_error`/`uncaught` without naming the sub-step (no raw error, page or reader
+content was read). So **0 announcements and 0 focus facts** exist for these carriers; this is not
+evidence of app silence or of an app defect, and the other two carriers were never reached.
+
+Capture audit and owned cleanup: gate `663` with `envVarSet=true`, trace/screenshot/video off,
+`preserveOutput:"never"`, 1 worker, 0 retries, 0 unexpected artifacts, error context absent and never
+opened; graceful NVDA `-q` issued (0 processes after), emulators/dev server stopped, six owned ports 0,
+repository unchanged, nothing deleted. Record
+`941e75753bcecf95b1fddb57cc3bd72c47fa2eccd2a832bd49637d2a4b5d1d49` (3631 B), log `68ddaa5c…`;
+sanitized `Temp/opencode/shiftrelay-reader-carriers-20261129-r3-execution/REPORT.md`
+`83befd33ed39fb7d64d4ddd0ca58aa28a0d284470bc596889eea0b276beb2645` and `report.json`
+`46e675f6e7deaeeeaa28ca23ce47d7deabe03bcc11f70eaa6d360425b7f6d976`.
+
+All three required announcements remain unmeasured. The third attempt is spent; no fourth run, repair
+or retry follows without a new explicit user decision. Gates and every earlier reader, phone, zoom and
+contrast record are unchanged.
+
+### 37.7 Fourth attempt under explicit user permission: queue and cloud announcements captured
+
+One fourth execution under an explicit user question-permission with reviewer
+`ses_dd73a5090ffe5SCSZbHSeAEOx2` GO and master's 18/18 and freeze-0 replay. Pre-run: HEAD `5846cac`,
+sources `aa5ba60702798739f23c120a9b7c31b0c5221ad87f92f1a0e4bf29876c76ef4a`, harness
+`ca5b391be04af91a6b8ff80a234a32ae08700ec6b87ce5c9b99cefb2ad7bcbde`, freeze
+`6691fc63b395565d4c29d1ec51f5cd84f463b79c5b87af80a4c63c9562e54db4` (checker `f80eab19…`), 0 NVDA,
+six ports free, empty r4 evidence.
+
+Run `20:27:16Z`–`20:28:05Z`, exit **1**, `1 failed (32.8s)`; record `20:27:30.266Z`–`20:28:03.524Z`;
+prep `20:27:45.275Z`; one NVDA launch `20:27:45.467Z` (`w-722410`, title SHA-16 `a2a6f7a5123d5328`/27,
+envelope 2.6). All seven preparation facts true.
+
+| Carrier | Liveness (nonce) | Auto speech | DOM | Focus |
+|---|---|---|---|---|
+| `queue-refresh-error` | proved, 1 read, `bd2c02f005af7225` | `refreshErrorStatus`, 1 read | `queueAlert` visible, text matched | `refreshTrigger` |
+| `cloud-confirmed` | proved, 1 read, `4cbbb9a02433b197` | `cloudConfirmStatus`, 1 read | `cloudStatusConfirmed` visible, text matched | `body` (enum only, not a focus pass) |
+| `workspace-load-error` | stopped at liveness `document_value_absent` before its trigger | — | — | — |
+
+The third stop is observer unreadability, not app silence or an app defect; that announcement remains
+unmeasured. **Two of the three target carriers are captured** (one local text-channel observation each),
+so heading 37.6's "all three unmeasured" status is superseded for the current state.
+
+Audit and cleanup: gate `663` `envVarSet=true`, trace/screenshot/video off, `preserveOutput:"never"`, 1
+worker, 0 retries, 0 unexpected artifacts, error context absent and never opened; graceful NVDA `-q`
+(0 processes after), emulators stopped, six owned ports 0, repository unchanged, nothing deleted. Record
+`34b2291a063be157fa9511363ad2a36a31594c0096b61c86b9b73efacb024c58` (4679 B); report
+`Temp/opencode/shiftrelay-reader-carriers-20261129-r4-execution/REPORT.md`
+`1459286783d0a62c064e18f1e9ab0ce58cb8e32cd672dcf43d8988186a3ff188` and `report.json`
+`0e9255346ee2878627e4b258c62c3a60947fd3d08f38ffb29797938230d99434`.
+
+Whole AC12/Q4, WCAG and every gate remain open: the workspace `error` announcement, the remaining
+explicitly required error/focus forms and other recorded reader limits are unchanged and not waived. The
+fourth attempt is spent; no fifth run without a new explicit user decision.
+
 ## 38. Hosted console/CSP smoke preflight - typed stop before Auth (November 29, 2026)
 
 - Authorization: ONE bounded read-only smoke against the old deployment `00c2b2e` under PLAN section 6.
@@ -4880,3 +4955,56 @@ Roots (outside the repository): `Temp/opencode/shiftrelay-reader-carriers-202611
 - Still unmet: hosted authenticated console/CSP behaviour, the runtime-mode banner, and any served
   identity for the current reviewed source `47e941c`. No gate, release or eligibility claim follows,
   and the reader evidence in section 37 is unchanged.
+
+## 39. Durable stale-refresh regression - controlled RED on the baseline, GREEN on the fix (November 29, 2026)
+
+- Scope: one durable regression appended to the existing `e2e/focus-regression.spec.ts` (no new spec
+  file, no CI allowlist change). The two existing deterministic harness tests and
+  `accessibility.spec.ts` are unchanged, including its Refresh click, assertions and timeouts.
+- What the added test controls: one synthetic task is published through the real UI; the incoming
+  session signs in through the real Auth emulator (the initial read applies open v1); the real
+  Vite-served `src/session.ts` is served once with the reviewed appended wrapper around the live
+  `readTasks` binding, which runs the real server read to completion and holds only that completed
+  actual result in-process. The wrapper keeps `[id, state, version]`; no task is fabricated, no props
+  are injected and production code has no test path. An explicit Refresh click holds one completed
+  pre-accept read of open v1; real keyboard accept; the server confirms accepted v2 and `Resolve` is
+  enabled and focused (control); the app's own post-accept refresh settles (`/^Refresh/` enabled
+  again); the held actual result is released. The accepted server state must then be unchanged,
+  `Resolve` must stay enabled and focused, and `Accept` must be gone.
+- Source identity: candidate `src/App.tsx` SHA-256 `75087251...486f`; for the RED run only, the file
+  was replaced with the exact `5846cac` blob (`3b876697...`, file SHA-256 `e2fbfc9e...`) and the exact
+  candidate bytes were restored afterwards and verified. RED and GREEN used the same frozen spec
+  (`00c03b50...`) and the same frozen outside-root config (`2fd7b825...`: env gate on the first line,
+  `preserveOutput:"never"`, trace/screenshot/video off, 1 worker, 0 retries, `forbidOnly`, 180 s test
+  and 10 s expect, `grep` selecting the one new test).
+- RED (original App, one run, no retry): exit 1, `1 failed (23.1 s)`. The run reached the release and
+  failed at the post-release `expect(resolve).toBeEnabled()` (line 278 of the executed spec bytes
+  `00c03b50...`), because the older completed read rewound the acknowledged task. The server
+  cross-checks that precede it (accepted v2 read from the emulator) passed. Historical causality for
+  the earlier CI failure is still not claimed.
+- GREEN (candidate App, same spec and config, one run, no retry): exit 0, `1 passed (13.0 s)`; every
+  post-release assertion ran.
+- Post-run refinement (not executed): the final spec carries two test-precision edits made after both
+  runs - the comment now says "a controlled ordering relevant to `accessibility.spec.ts:90`; historical
+  CI ordering is unproven", and the pre-wait `count()` snapshots were replaced with semantic
+  `toHaveCount(1)` / `toHaveCount(0)` assertions at the end of the test (no new timeout or retry; same
+  invariant). RED and GREEN therefore ran the earlier bytes and the current spec has not been
+  re-executed; the unchanged candidate goes to the full verifier once after commit.
+- Offline before the runs: `tsc --noEmit` exit 0, targeted ESLint exit 0, `playwright test --list`
+  showed exactly one discovered test, the extracted wrapper module passes `node --check`, and 26
+  offline contract checks passed with 0 failures. Typecheck and lint were run once; this is not a
+  full-suite result, and the original full e2e suite was not run.
+- Capture prevention and cleanup: raw reporter output was written outside the repository and never
+  opened or returned; only the sanitized projection (counts, the synthetic title, failing
+  line/column, coarse kind) was emitted. `pw-output` holds only `.last-run.json` (no error context,
+  trace or media); six owned ports 0, `java=0`, `firebase=0`; no artifact was overwritten or deleted.
+- Artifacts (outside the repository, sanitized):
+  `Temp/opencode/shiftrelay-stale-refresh-durable-20261129-r1/` - `pw.config.cjs` `2fd7b825...`,
+  `offline-check.cjs` `c9bd8b8b...`, `project.cjs` `288292d9...`, `run-red.cmd` `18b15a4f...`,
+  `run-green.cmd` `c8b2e763...`, `baseline-App.tsx` `e2fbfc9e...`, `candidate-App.tsx` `75087251...`,
+  `raw-red.json` `7d7261f2...` (10273 B), `raw-red.err.txt` `60781cc7...`, `raw-green.json`
+  `544b1dba...` (5541 B), `raw-green.err.txt` `f9352c28...`, `evidence-red.json` `25dda25e...`,
+  `evidence-green.json` `4889a4d1...`, `wrapper.check.mjs` `359d26df...`.
+- Limits: this is one controlled local synthetic RED/GREEN pair on HEAD `5846cac` plus the dirty fix.
+  It is not a commit, full verifier, CI or release result; the durable suite still needs its full e2e
+  run before merge.
