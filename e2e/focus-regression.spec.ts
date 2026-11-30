@@ -112,6 +112,44 @@ test("rejected accept returns focus to the surviving open-task trigger", async (
   await expect(resolve).toHaveCount(0);
 });
 
+test("an enabled open-task refresh cannot consume accept focus before its outcome", async ({ page }) => {
+  await page.route("**/__handover-focus-harness.html", (route) =>
+    route.fulfill({ status: 200, contentType: "text/html", body: HARNESS_HTML }),
+  );
+  await page.goto("/__handover-focus-harness.html");
+
+  const accept = page.getByRole("button", { name: "Accept task: Fixture task" });
+  const resolve = page.getByRole("button", { name: "Resolve task: Fixture task" });
+  await accept.focus();
+  await page.keyboard.press("Enter");
+
+  // Keep the still-open trigger enabled while a read updates the queue before pending feedback.
+  await page.evaluate(() => {
+    window.__fixture.commit({ tasks: [{ ...window.__fixture.openTask, detail: "Refreshed detail." }] });
+  });
+  await expect(page.getByText("Refreshed detail.", { exact: true })).toBeVisible();
+  await expect(accept).toBeEnabled();
+  await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
+
+  await page.evaluate(() => {
+    window.__fixture.commit({
+      feedback: { taskId: "fixture-task-1", tone: "pending", message: "Sending" },
+    });
+  });
+  await expect(accept).toBeDisabled();
+
+  await page.evaluate(() => {
+    window.__fixture.commit({
+      tasks: [window.__fixture.acceptedTask],
+      feedback: { taskId: "fixture-task-1", tone: "confirmed", message: "Accepted" },
+    });
+    window.__fixture.settleAccept(true);
+  });
+  await expect(resolve).toBeEnabled();
+  await expect(accept).toHaveCount(0);
+  await expect(resolve).toBeFocused();
+});
+
 /**
  * Real App + emulator regression for a controlled ordering relevant to `accessibility.spec.ts:90`;
  * historical CI ordering is unproven (verification §39).

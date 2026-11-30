@@ -29,6 +29,7 @@ const OPEN = {
 const ACCEPTED = { ...OPEN, state: "accepted", ownerId: "uid-incoming", version: 2 };
 
 interface FixtureApi {
+  readonly openTask: typeof OPEN;
   readonly acceptedTask: typeof ACCEPTED;
   commit(patch: Record<string, unknown>): void;
   settleAccept(value: boolean): void;
@@ -76,6 +77,7 @@ function draw(): void {
 draw();
 
 window.__fixture = {
+  openTask: OPEN,
   acceptedTask: ACCEPTED,
   commit(patch: Record<string, unknown>): void {
     props = { ...props, ...patch };
