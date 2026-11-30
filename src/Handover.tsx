@@ -34,6 +34,11 @@ interface OpenForm {
   readonly action: "resolve" | "reopen";
 }
 
+type FocusTarget = { readonly taskId: string } & (
+  | { readonly kind: "accept"; readonly previousFeedback: ActionFeedback | null }
+  | { readonly kind: "form"; readonly state: Task["state"] }
+);
+
 const STATE_LABEL = {
   open: "Open · unassigned",
   accepted: "Accepted",
@@ -77,22 +82,31 @@ export function Handover({
   const [form, setForm] = useState<OpenForm | null>(null);
   const [text, setText] = useState("");
   const triggerRefs = useRef(new Map<string, HTMLButtonElement>());
-  const focusAfterSubmit = useRef<{ taskId: string; states: readonly Task["state"][] } | null>(null);
+  const focusAfterSubmit = useRef<FocusTarget | null>(null);
 
   const pending = feedback?.tone === "pending";
 
-  // Resolve/reopen/accept replace the trigger; wait until a task state that renders the surviving
-  // trigger has committed before focusing it, so the focus cannot land on the removed button. While
-  // the acceptance is still pending that trigger renders disabled and cannot take focus, so keep the
-  // target until focus actually lands: consuming it there would strand focus on BODY for the
-  // confirmed or rejected commit that enables the same button. `feedback` is a dependency for
-  // those commits.
+  // Focus the surviving trigger once the task and feedback confirm the outcome. A refresh can
+  // commit before acceptance feedback arrives, while the old Accept button can still take focus.
   useEffect(() => {
     const target = focusAfterSubmit.current;
     if (target === null || form !== null) {
       return;
     }
-    if (!tasks.some((task) => task.id === target.taskId && target.states.includes(task.state))) {
+    let state: Task["state"];
+    if (target.kind === "accept") {
+      if (
+        feedback?.taskId !== target.taskId ||
+        feedback === target.previousFeedback ||
+        feedback.tone === "pending"
+      ) {
+        return;
+      }
+      state = feedback.tone === "confirmed" ? "accepted" : "open";
+    } else {
+      state = target.state;
+    }
+    if (!tasks.some((task) => task.id === target.taskId && task.state === state)) {
       return;
     }
     const node = triggerRefs.current.get(target.taskId);
@@ -122,10 +136,9 @@ export function Handover({
   }
 
   async function submitAccept(task: Task): Promise<void> {
-    // Record before awaiting: the outcome can commit before this promise resumes. An acceptance ends
-    // either open (rejected) or accepted (confirmed), so both states keep the surviving trigger
-    // eligible; the target stays until focus actually lands.
-    focusAfterSubmit.current = { taskId: task.id, states: ["open", "accepted"] };
+    // The outcome can commit before the promise resumes. Save the existing feedback so a previous
+    // rejection for this task cannot be mistaken for the outcome of a new attempt.
+    focusAfterSubmit.current = { taskId: task.id, kind: "accept", previousFeedback: feedback };
     await onAction(task, "accept");
   }
 
@@ -134,7 +147,8 @@ export function Handover({
     if (confirmed) {
       focusAfterSubmit.current = {
         taskId: task.id,
-        states: [action === "resolve" ? "resolved" : "accepted"],
+        kind: "form",
+        state: action === "resolve" ? "resolved" : "accepted",
       };
       setForm(null);
       setText("");
